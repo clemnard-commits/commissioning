@@ -42,7 +42,7 @@
 
   .btn-unsaved { background: #FFFBEB !important; border-color: var(--ep-orange) !important; color: #B45309 !important; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
 
-  .content-area { padding: 28px 24px; max-width: 1140px; width: 100%; margin: 0 auto; }
+  .content-area { padding: 28px 24px; max-width: 1160px; width: 100%; margin: 0 auto; }
   .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
   .page-title { font-size: 22px; font-weight: 600; color: var(--ep-text); margin: 0; word-break: break-word; }
   .page-subtitle { font-size: 13px; color: var(--ep-muted); margin: 4px 0 0 0; }
@@ -59,23 +59,31 @@
   .stat-label { font-size: 12px; color: var(--ep-muted); font-weight: 600; text-transform: uppercase; }
   .stat-val { font-size: 24px; font-weight: 700; color: var(--ep-navy); margin-top: 4px; }
 
-  /* LAYOUT WIZARD */
-  .wizard-layout { display: flex; gap: 28px; align-items: flex-start; }
-  .stepper { width: 230px; flex-shrink: 0; padding-top: 6px; position: sticky; top: 82px; }
-  .step-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; cursor: pointer; font-size: 13px; color: var(--ep-muted); border-radius: 8px; transition: 0.15s; margin-bottom: 2px; border: 1px solid transparent; line-height: 1.25; }
+  /* LAYOUT WIZARD : 3 GRANDS GROUPES VISUELS A GAUCHE */
+  .wizard-layout { display: flex; gap: 26px; align-items: flex-start; }
+  .stepper { width: 255px; flex-shrink: 0; position: sticky; top: 76px; }
+  .step-group-box { background: #fff; border: 1px solid var(--ep-border); border-radius: 10px; padding: 8px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+  .step-group-box.grp-elec { border-left: 3.5px solid var(--ep-blue); }
+  .step-group-box.grp-final { border-left: 3.5px solid var(--ep-green); }
+  .step-group-box.grp-boat { border-left: 3.5px solid var(--ep-navy); }
+  .step-group-header { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ep-navy); padding: 4px 8px 6px 8px; border-bottom: 1px solid #F1F5F9; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+  .step-item { display: flex; align-items: center; gap: 9px; padding: 7px 8px; cursor: pointer; font-size: 12.5px; color: var(--ep-muted); border-radius: 7px; transition: 0.15s; margin-bottom: 2px; border: 1px solid transparent; line-height: 1.25; }
   .step-item:hover { background: rgba(30,115,190,0.06); color: var(--ep-text); }
-  .step-item.active { background: #fff; border-color: var(--ep-border); color: var(--ep-text); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .step-item.active { background: var(--ep-blue-light); border-color: #BFDBFE; color: var(--ep-navy); font-weight: 700; }
 
   /* PASTILLES DYNAMIQUES */
-  .step-circle { width: 25px; height: 25px; border-radius: 50%; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; transition: 0.2s; }
+  .step-circle { width: 23px; height: 23px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; transition: 0.2s; }
   .step-item.status-empty .step-circle { background: var(--ep-red); }
   .step-item.status-partial .step-circle { background: var(--ep-orange); }
   .step-item.status-complete .step-circle { background: var(--ep-green); }
-  .step-item.active .step-circle { box-shadow: 0 0 0 3px rgba(30, 115, 190, 0.3); }
+  .step-item.active .step-circle { box-shadow: 0 0 0 2.5px rgba(30, 115, 190, 0.35); }
 
-  .legend-box { margin-top: 14px; padding: 10px; border-top: 1px solid var(--ep-border); font-size: 11.5px; color: var(--ep-muted); display: flex; flex-direction: column; gap: 6px; }
-  .legend-row { display: flex; align-items: center; gap: 8px; }
-  .dot-mini { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .legend-box { padding: 8px 10px; font-size: 11px; color: var(--ep-muted); display: flex; justify-content: space-between; gap: 6px; background: #fff; border: 1px solid var(--ep-border); border-radius: 8px; }
+  .legend-row { display: flex; align-items: center; gap: 5px; }
+  .dot-mini { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* BADGE DE GROUPE EN HAUT DE LA CARTE */
+  .card-group-pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 4px; background: var(--ep-blue-light); color: var(--ep-navy); margin-bottom: 8px; border: 1px solid #BFDBFE; }
 
   /* CARTE PRINCIPALE */
   .card { background: #fff; border: 1px solid var(--ep-border); border-radius: 10px; padding: 28px; flex: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.03); min-width: 0; width: 100%; }
@@ -208,12 +216,13 @@
     .page-title { font-size: 18px; }
 
     .wizard-layout { flex-direction: column; gap: 12px; }
-    .stepper { position: static; width: 100%; background: #fff; border: 1px solid var(--ep-border); border-radius: 8px; padding: 8px; }
-    #stepperContainer { display: flex; overflow-x: auto; gap: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .stepper { position: static; width: 100%; }
+    #stepperContainer { display: flex; overflow-x: auto; gap: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
     #stepperContainer::-webkit-scrollbar { display: none; }
-    .step-item { white-space: nowrap; padding: 7px 10px; margin: 0; font-size: 12.5px; flex-shrink: 0; background: #F8FAFC; }
-    .step-item.active { background: var(--ep-blue-light); border-color: var(--ep-blue); }
-    .legend-box { flex-direction: row; justify-content: space-around; margin-top: 8px; padding-top: 8px; font-size: 11px; }
+    .step-group-box { display: flex; align-items: center; gap: 4px; margin: 0; padding: 6px; flex-shrink: 0; }
+    .step-group-header { border-bottom: none; margin: 0 4px 0 0; padding: 2px 6px; background: #F1F5F9; border-radius: 4px; white-space: nowrap; }
+    .step-item { white-space: nowrap; padding: 6px 9px; margin: 0; font-size: 12px; flex-shrink: 0; background: #F8FAFC; }
+    .legend-box { margin-top: 6px; justify-content: space-around; }
 
     .card { padding: 16px 14px; border-radius: 8px; }
     .card-title { font-size: 16.5px; }
@@ -334,7 +343,7 @@
   <main class="content-area">
 
     <!-- ECRAN DE CONNEXION ADMIN -->
-    <div id="loginScreen" class="login-box hidden no-print">
+    <div id="loginScreen" class="login-box no-print">
       <h2 style="margin-top:0; color:var(--ep-navy);">ePropulsion France • Admin</h2>
       <p style="font-size:13px; color:var(--ep-muted);">Saisissez le mot de passe administrateur pour accéder au suivi des mises en service.</p>
       <input type="password" id="adminPwdInput" placeholder="Mot de passe Admin" onkeypress="if(event.key==='Enter') checkAdminLogin()">
@@ -428,7 +437,7 @@
       </div>
     </div>
 
-    <!-- VUE FORMULAIRE WIZARD (9 ETAPES) -->
+    <!-- VUE FORMULAIRE WIZARD (3 GRANDS GROUPES • 10 ETAPES) -->
     <div id="projectForm" class="hidden">
 
       <!-- BANDEAU CLIENT LORSQUE LE DOSSIER EST VALIDE : ACCES RAPPORT & TELECHARGEMENT ZIP -->
@@ -452,7 +461,7 @@
       <div class="page-header no-print">
         <div>
           <h1 class="page-title" id="displayProjName">Installation & Commissioning Form</h1>
-          <p class="page-subtitle">ID Dossier : <strong id="displayProjId"></strong> • Stockage illimité activé</p>
+          <p class="page-subtitle">ID Dossier : <strong id="displayProjId"></strong></p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a id="projectDriveLinkBtn" href="#" target="_blank" class="btn btn-green btn-sm hidden">
@@ -464,21 +473,26 @@
       </div>
 
       <div class="wizard-layout">
-        <!-- PASTILLES D'ETAPES -->
+        <!-- COLONNE GAUCHE : 3 GRANDS GROUPES VISUELS -->
         <div class="stepper no-print">
           <div id="stepperContainer"></div>
           <div class="legend-box">
-            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-green);"></span> Complet (100%)</div>
+            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-green);"></span> Complet</div>
             <div class="legend-row"><span class="dot-mini" style="background:var(--ep-orange);"></span> En cours</div>
-            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-red);"></span> Non rempli</div>
+            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-red);"></span> Vide</div>
           </div>
         </div>
 
         <!-- CARTE CENTRALE DU FORMULAIRE -->
         <div class="card">
 
+          <!-- ===============================================================
+               GROUPE 1 : INSTALLATION & INFOS BATEAU (ETAPES 1 A 5)
+               =============================================================== -->
+
           <!-- ETAPE 1 : VESSEL & INSTALLATION INFO -->
           <div class="step-section" data-step="1">
+            <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
             <h2 class="card-title">1. Vessel & Installation Info</h2>
             <p class="card-desc">Renseignez les caractéristiques du navire et le système de propulsion installé.</p>
 
@@ -528,6 +542,7 @@
 
           <!-- ETAPE 2 : SYSTEM INFO & SERIAL NUMBERS -->
           <div class="step-section hidden" data-step="2">
+            <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
             <h2 class="card-title">2. System Info & Serial Numbers</h2>
             <p class="card-desc">Ajoutez chaque équipement et scannez ou saisissez son numéro de série (détection automatique des doublons).</p>
 
@@ -541,6 +556,7 @@
 
           <!-- ETAPE 3 : INSTALLATION CHECK (1 TO 21) -->
           <div class="step-section hidden" data-step="3">
+            <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
             <h2 class="card-title">3. Installation Check (1 to 21)</h2>
             <p class="card-desc">Vérifiez individuellement chaque point mécanique et électrique avant la mise sous tension.</p>
             <div id="installChecksContainer"></div>
@@ -548,10 +564,31 @@
             <textarea id="installComments" rows="2"></textarea>
           </div>
 
-          <!-- ETAPE 4 : TEST D'ISOLEMENT ET DE RESISTANCE -->
+          <!-- ETAPE 4 : PHOTOS BATEAU, POSTE DE PILOTAGE & MOTEUR (6 POINTS) -->
           <div class="step-section hidden" data-step="4">
-            <h2 class="card-title">4. Test d'isolement et de résistance</h2>
-            <p class="card-desc">Mesures d'isolement 96V (&ge; 250 k&Omega;), résistance de terre (&lt; 1 &Omega;) et terminaisons bus EPCAN.</p>
+            <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
+            <h2 class="card-title">4. Photos Bateau & Propulsion (6 points)</h2>
+            <p class="card-desc">Ajoutez les photos du navire, du poste de barre, de l'écran et de la motorisation. Cochez <strong>N/A</strong> si un point ne concerne pas ce bateau.</p>
+            <div id="boatPhotoSectionsContainer"></div>
+          </div>
+
+          <!-- ETAPE 5 : TECHNICAL PLANS & BOAT MANUAL -->
+          <div class="step-section hidden" data-step="5">
+            <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
+            <h2 class="card-title">5. Plans & Manual</h2>
+            <p class="card-desc">Ajoutez les schémas électriques, plans mécaniques/3D et le manuel du bateau (classés dans <strong>02_Documents</strong> sur Drive).</p>
+            <div id="docSectionsContainer"></div>
+          </div>
+
+          <!-- ===============================================================
+               GROUPE 2 : INSTALLATION ELECTRIQUE (ETAPES 6 A 7)
+               =============================================================== -->
+
+          <!-- ETAPE 6 : TEST D'ISOLEMENT ET DE RESISTANCE -->
+          <div class="step-section hidden" data-step="6">
+            <span class="card-group-pill" style="background:#DBEAFE; border-color:#93C5FD;">Groupe 2 • Installation Électrique</span>
+            <h2 class="card-title">6. Test d'isolement et de résistance</h2>
+            <p class="card-desc">Mesures d'isolement 96V (&ge; 250 k&Omega;), continuité de terre (&lt; 1 &Omega;) et terminaisons bus EPCAN.</p>
             
             <div class="section-label">Conditions ambiantes</div>
             <div class="grid">
@@ -614,32 +651,32 @@
             </div>
           </div>
 
-          <!-- ETAPE 5 : 15 RUBRIQUES PHOTOS OBLIGATOIRES + CASE N/A -->
-          <div class="step-section hidden" data-step="5">
-            <h2 class="card-title">5. Required Commissioning Photos (15 points)</h2>
-            <p class="card-desc">Ajoutez les photos demandées par rubrique (archivées dans <strong>01_Photos</strong> sur Drive en haute définition). Si un élément ne concerne pas ce bateau, cochez <strong>N/A</strong>.</p>
-            <div id="photoSectionsContainer"></div>
-          </div>
-
-          <!-- ETAPE 6 : TECHNICAL PLANS & BOAT MANUAL -->
-          <div class="step-section hidden" data-step="6">
-            <h2 class="card-title">6. Technical Plans, Schematics & Boat Manual</h2>
-            <p class="card-desc">Ajoutez les schémas électriques, plans mécaniques/3D et le manuel du bateau (classés dans <strong>02_Documents</strong> sur Drive • max 45 Mo par fichier).</p>
-            <div id="docSectionsContainer"></div>
-          </div>
-
-          <!-- ETAPE 7 : POWER-ON & OPERATION CHECK -->
+          <!-- ETAPE 7 : PHOTOS INSTALLATION ELECTRIQUE (9 POINTS) -->
           <div class="step-section hidden" data-step="7">
-            <h2 class="card-title">7. Power-On & Operation Check (1 to 16)</h2>
+            <span class="card-group-pill" style="background:#DBEAFE; border-color:#93C5FD;">Groupe 2 • Installation Électrique</span>
+            <h2 class="card-title">7. Photos Installation Électrique (9 points)</h2>
+            <p class="card-desc">Ajoutez les photos du câblage 96V, des boîtiers 96V/220V, des batteries, chargeurs, réseau CAN et mise à la terre. Cochez <strong>N/A</strong> si non applicable.</p>
+            <div id="elecPhotoSectionsContainer"></div>
+          </div>
+
+          <!-- ===============================================================
+               GROUPE 3 : COMMISSIONING FINAL (ETAPES 8 A 10)
+               =============================================================== -->
+
+          <!-- ETAPE 8 : POWER-ON & OPERATION CHECK -->
+          <div class="step-section hidden" data-step="8">
+            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 3 • Commissioning Final</span>
+            <h2 class="card-title">8. Power-On & Operation Check (1 to 16)</h2>
             <p class="card-desc">Contrôles fonctionnels après mise sous tension du système eSSA.</p>
             <div id="powerChecksContainer"></div>
             <label>Power-On Comments</label>
             <textarea id="powerComments" rows="2"></textarea>
           </div>
 
-          <!-- ETAPE 8 : SEA TRIAL + GRAPHIQUE -->
-          <div class="step-section hidden" data-step="8">
-            <h2 class="card-title">8. Sea Trial (Runs A & B - 0% to 100%)</h2>
+          <!-- ETAPE 9 : SEA TRIAL + GRAPHIQUE -->
+          <div class="step-section hidden" data-step="9">
+            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 3 • Commissioning Final</span>
+            <h2 class="card-title">9. Sea Trial (Runs A & B - 0% to 100%)</h2>
             <p class="card-desc">Sélectionnez la puissance nominale pour calculer automatiquement les moyennes aller/retour et tracer les courbes.</p>
 
             <div class="section-label">Motor Series & Power</div>
@@ -706,9 +743,10 @@
             <textarea id="seaData" rows="2"></textarea>
           </div>
 
-          <!-- ETAPE 9 : HANDOVER, SIGNATURES & SECTION STRICTEMENT RESERVEE ADMIN -->
-          <div class="step-section hidden" data-step="9">
-            <h2 class="card-title">9. Handover & Signatures</h2>
+          <!-- ETAPE 10 : HANDOVER, SIGNATURES & SECTION STRICTEMENT RESERVEE ADMIN -->
+          <div class="step-section hidden" data-step="10">
+            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 3 • Commissioning Final</span>
+            <h2 class="card-title">10. Handover & Signatures</h2>
             <p class="card-desc">Validation de la prise en main avec le propriétaire et signatures électroniques.</p>
             <div id="handoverChecksContainer"></div>
             <label>Customer Comments</label>
@@ -768,7 +806,7 @@
 
           <!-- PIED DE NAVIGATION WIZARD -->
           <div class="wizard-footer no-print">
-            <span style="font-size:12.5px; color:var(--ep-muted);" id="stepIndicatorText">Step 1 of 9</span>
+            <span style="font-size:12.5px; color:var(--ep-muted);" id="stepIndicatorText">Step 1 of 10</span>
             <div class="wizard-footer-btns">
               <button type="button" class="btn btn-outline" id="prevStepBtn" onclick="changeStep(-1)">← BACK</button>
               <button type="button" class="btn" id="nextStepBtn" onclick="changeStep(1)">CONTINUE →</button>
@@ -829,6 +867,14 @@
   window.addEventListener('online', updateOnlineStatus);
   window.addEventListener('offline', updateOnlineStatus);
   updateOnlineStatus();
+
+  function esc(str) {
+    return String(str || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function escAttr(str) {
+    return String(str || "").replace(/"/g, "&quot;");
+  }
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -1001,10 +1047,6 @@
     renderStepper();
   }
 
-  function escAttr(str) {
-    return String(str || "").replace(/"/g, "&quot;");
-  }
-
   window.updateSerialField = (idx, field, val) => {
     serialItems[idx][field] = val;
     if (field === 'sn') renderSerialRows();
@@ -1127,24 +1169,31 @@
     renderStepper();
   };
 
-  // 15 RUBRIQUES PHOTOS ORDONNEES & STRICTES
-  const photoCategories = [
+  // =========================================================================
+  // PHOTOS SEPAREES EN 2 GROUPES : BATEAU & PROPULSION (6) + ELECTRICITE (9)
+  // =========================================================================
+  const boatPhotoCategories = [
     { id: "boat_views", drivePrefix: "01_Vues_Exterieures_Bateau", label: "1. Vues extérieures du bateau", hint: "Vue de face, vue arrière, vue de côté et vue à 45°" },
     { id: "helm_station", drivePrefix: "02_Poste_de_Pilotage", label: "2. Poste de pilotage", hint: "Vue d'ensemble du poste de barre et des commandes" },
     { id: "device_list", drivePrefix: "03_Device_List_Ecran", label: "3. Device List sur l'écran système", hint: "Photo nette de la liste des équipements et numéros de série affichés" },
     { id: "motor_outboard", drivePrefix: "04_Moteur_Hors_Bord", label: "4. Moteur hors-bord", hint: "Vue moteur, fixation et étanchéité de la gaine" },
     { id: "motor_inboard", drivePrefix: "05_Moteur_Inboard", label: "5. Moteur inboard", hint: "Châssis, fixation, accouplement d'arbre, hélice, système de refroidissement (filtres et vanne d'isolement)" },
-    { id: "motor_pod", drivePrefix: "06_Moteur_Pod_Saildrive", label: "6. Moteur Pod / Saildrive", hint: "Châssis Pod / Saildrive, module de direction (Steering) et hélice" },
-    { id: "hv_crimping", drivePrefix: "07_Sertissage_Cables_96V", label: "7. Sertissage des câbles puissance 96V", hint: "Gros plan sur les cosses serties et gaines thermo haute tension" },
-    { id: "box_96v", drivePrefix: "08_BusBox_96V_Int_Ext", label: "8. Bus Box / Boîte 96V DC (Intérieur & Extérieur)", hint: "Vue capot fermé et capot ouvert montrant les connexions internes, barres et fusibles HV" },
-    { id: "bat_isolator", drivePrefix: "09_Isolateur_Batterie", label: "9. Isolateur batterie (Vue externe & interne)", hint: "Vue externe du coupe-batterie et vue interne des raccordements" },
-    { id: "bat_96v", drivePrefix: "10_Parc_Batteries_96V", label: "10. Parc batteries principal (96V) & Arrimage", hint: "Vue d'ensemble des batteries haute tension et de leur fixation" },
-    { id: "bat_12v", drivePrefix: "11_Batterie_12V_Fusible", label: "11. Batterie auxiliaire 12V & Fusible", hint: "Batterie 12V dédiée au contrôle et sa protection fusible" },
-    { id: "chargers_dcdc", drivePrefix: "12_Chargeurs_DCDC_MPPT", label: "12. Chargeur(s), Convertisseur(s) DC-DC & MPPT", hint: "Vue d'ensemble des chargeurs, convertisseurs DC-DC et régulateurs MPPT installés" },
-    { id: "box_220v", drivePrefix: "13_Boite_220V_AC_Ext_Int", label: "13. Boîte de distribution 220V AC (Extérieur & Intérieur)", hint: "Coffret 220V AC externe, disjoncteurs différentiels, prise de quai et photo interne" },
-    { id: "can_network", drivePrefix: "14_Reseau_Noeuds_CAN_GPS_4G", label: "14. Réseau & Nœuds CAN", hint: "Nœuds, tés et terminaisons CAN, antennes GPS et 4G" },
-    { id: "earthing_sys", drivePrefix: "15_Systeme_Mise_a_la_Terre", label: "15. Système de mise à la terre", hint: "Mise à la terre batterie, mise à la terre moteur, mise à la terre devices et plaque de mise à la terre" }
+    { id: "motor_pod", drivePrefix: "06_Moteur_Pod_Saildrive", label: "6. Moteur Pod / Saildrive", hint: "Châssis Pod / Saildrive, module de direction (Steering) et hélice" }
   ];
+
+  const elecPhotoCategories = [
+    { id: "hv_crimping", drivePrefix: "07_Sertissage_Cables_96V", label: "1. Sertissage des câbles puissance 96V", hint: "Gros plan sur les cosses serties et gaines thermo haute tension" },
+    { id: "box_96v", drivePrefix: "08_BusBox_96V_Int_Ext", label: "2. Bus Box / Boîte 96V DC (Intérieur & Extérieur)", hint: "Vue capot fermé et capot ouvert montrant les connexions internes, barres et fusibles HV" },
+    { id: "bat_isolator", drivePrefix: "09_Isolateur_Batterie", label: "3. Isolateur batterie (Vue externe & interne)", hint: "Vue externe du coupe-batterie et vue interne des raccordements" },
+    { id: "bat_96v", drivePrefix: "10_Parc_Batteries_96V", label: "4. Parc batteries principal (96V) & Arrimage", hint: "Vue d'ensemble des batteries haute tension et de leur fixation" },
+    { id: "bat_12v", drivePrefix: "11_Batterie_12V_Fusible", label: "5. Batterie auxiliaire 12V & Fusible", hint: "Batterie 12V dédiée au contrôle et sa protection fusible" },
+    { id: "chargers_dcdc", drivePrefix: "12_Chargeurs_DCDC_MPPT", label: "6. Chargeur(s), Convertisseur(s) DC-DC & MPPT", hint: "Vue d'ensemble des chargeurs, convertisseurs DC-DC et régulateurs MPPT installés" },
+    { id: "box_220v", drivePrefix: "13_Boite_220V_AC_Ext_Int", label: "7. Boîte de distribution 220V AC (Extérieur & Intérieur)", hint: "Coffret 220V AC externe, disjoncteurs différentiels, prise de quai et photo interne" },
+    { id: "can_network", drivePrefix: "14_Reseau_Noeuds_CAN_GPS_4G", label: "8. Réseau & Nœuds CAN", hint: "Nœuds, tés et terminaisons CAN, antennes GPS et 4G" },
+    { id: "earthing_sys", drivePrefix: "15_Systeme_Mise_a_la_Terre", label: "9. Système de mise à la terre", hint: "Mise à la terre batterie, mise à la terre moteur, mise à la terre devices et plaque de mise à la terre" }
+  ];
+
+  const photoCategories = [...boatPhotoCategories, ...elecPhotoCategories];
 
   const docCategories = [
     { id: "elec_schema", drivePrefix: "Schema_Electrique", label: "1. Schémas électriques d'installation" },
@@ -1153,17 +1202,41 @@
   ];
   const allCategories = [...photoCategories, ...docCategories];
 
-  const stepNames = [
-    "Vessel & Info",
-    "System & S/N",
-    "Install Check",
-    "Test d'isolement et de résistance",
-    "Photos (15)",
-    "Plans & Manual",
-    "Power-On Check",
-    "Sea Trial",
-    "Handover & Sign"
+  // =========================================================================
+  // STRUCTURE DES 3 GRANDS GROUPES VISUELS & 10 ETAPES
+  // =========================================================================
+  const stepGroups = [
+    {
+      title: "1. Installation & Infos Bateau",
+      cssClass: "grp-boat",
+      steps: [
+        { num: 1, name: "Vessel & Info" },
+        { num: 2, name: "System & S/N" },
+        { num: 3, name: "Install Check" },
+        { num: 4, name: "Photos Bateau (6)" },
+        { num: 5, name: "Plans & Manual" }
+      ]
+    },
+    {
+      title: "2. Installation Électrique",
+      cssClass: "grp-elec",
+      steps: [
+        { num: 6, name: "Test d'isolement & résistance" },
+        { num: 7, name: "Photos Électricité (9)" }
+      ]
+    },
+    {
+      title: "3. Commissioning Final",
+      cssClass: "grp-final",
+      steps: [
+        { num: 8, name: "Power-On Check" },
+        { num: 9, name: "Sea Trial" },
+        { num: 10, name: "Handover & Sign" }
+      ]
+    }
   ];
+
+  const allStepItems = stepGroups.flatMap(g => g.steps);
 
   function getStepStatus(stepNum) {
     const val = id => { const el = document.getElementById(id); return el && el.value && el.value.trim() !== ""; };
@@ -1191,34 +1264,39 @@
       return count === 21 ? 'complete' : 'partial';
     }
     if (stepNum === 4) {
+      const completedCount = boatPhotoCategories.filter(c => photoNaState[c.id] || projectFiles.some(f => f.cat === c.id)).length;
+      if (completedCount === 0) return 'empty';
+      return completedCount === boatPhotoCategories.length ? 'complete' : 'partial';
+    }
+    if (stepNum === 5) {
+      const docCount = projectFiles.filter(f => ['elec_schema', 'mech_3d', 'boat_manual'].includes(f.cat)).length;
+      return docCount > 0 ? 'complete' : 'empty';
+    }
+    if (stepNum === 6) {
       const fields = ['ambientTemp', 'ambientHumidity', 'insulPosVal', 'insulNegVal', 'earthMotorTest', 'earthBatTest', 'canTest'];
       const count = fields.filter(val).length;
       if (count === 0) return 'empty';
       return count === fields.length ? 'complete' : 'partial';
     }
-    if (stepNum === 5) {
-      const completedCount = photoCategories.filter(c => photoNaState[c.id] || projectFiles.some(f => f.cat === c.id)).length;
-      if (completedCount === 0) return 'empty';
-      return completedCount === photoCategories.length ? 'complete' : 'partial';
-    }
-    if (stepNum === 6) {
-      const docCount = projectFiles.filter(f => ['elec_schema', 'mech_3d', 'boat_manual'].includes(f.cat)).length;
-      return docCount > 0 ? 'complete' : 'empty';
-    }
     if (stepNum === 7) {
+      const completedCount = elecPhotoCategories.filter(c => photoNaState[c.id] || projectFiles.some(f => f.cat === c.id)).length;
+      if (completedCount === 0) return 'empty';
+      return completedCount === elecPhotoCategories.length ? 'complete' : 'partial';
+    }
+    if (stepNum === 8) {
       let count = 0;
       for (let i = 0; i < 16; i++) if (val(`pwr_${i}`)) count++;
       if (count === 0) return 'empty';
       return count === 16 ? 'complete' : 'partial';
     }
-    if (stepNum === 8) {
+    if (stepNum === 9) {
       const conds = val('seaConditions') && val('seaDatePers');
       const fullThrottle = val('runA_kw_100') && val('runA_kts_100') && val('runB_kw_100') && val('runB_kts_100');
       const anyFilled = val('seaConditions') || val('seaDatePers') || val('runA_kw_100') || val('runA_kw_50');
       if (!anyFilled) return 'empty';
       return (conds && fullThrottle) ? 'complete' : 'partial';
     }
-    if (stepNum === 9) {
+    if (stepNum === 10) {
       let checks = 0;
       for (let i = 0; i < 5; i++) if (val(`hnd_${i}`)) checks++;
       if (checks === 0 && !sigInstSigned && !sigCustSigned) return 'empty';
@@ -1230,18 +1308,25 @@
   window.renderStepper = () => {
     const container = document.getElementById('stepperContainer');
     if (!container) return;
-    container.innerHTML = "";
-    stepNames.forEach((name, idx) => {
-      const stepNum = idx + 1;
-      const status = getStepStatus(stepNum);
-      const isActive = stepNum === currentStep ? "active" : "";
-      const icon = status === 'complete' ? "✓" : stepNum;
-      container.innerHTML += `
-        <div class="step-item status-${status} ${isActive}" onclick="goToStep(${stepNum})">
-          <span class="step-circle">${icon}</span>
-          <span>${name}</span>
+    container.innerHTML = stepGroups.map(grp => {
+      const stepsHtml = grp.steps.map(st => {
+        const status = getStepStatus(st.num);
+        const isActive = st.num === currentStep ? "active" : "";
+        const icon = status === 'complete' ? "✓" : st.num;
+        return `
+          <div class="step-item status-${status} ${isActive}" onclick="goToStep(${st.num})">
+            <span class="step-circle">${icon}</span>
+            <span>${st.name}</span>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="step-group-box ${grp.cssClass}">
+          <div class="step-group-header">${grp.title}</div>
+          ${stepsHtml}
         </div>`;
-    });
+    }).join('');
+
     const activeEl = container.querySelector('.step-item.active');
     if (activeEl && window.innerWidth <= 768) {
       activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -1249,14 +1334,15 @@
   };
 
   window.goToStep = (stepNum, autoSave = true) => {
-    if (stepNum < 1 || stepNum > 9) return;
+    if (stepNum < 1 || stepNum > 10) return;
     currentStep = stepNum;
     document.querySelectorAll('.step-section').forEach(sec => {
       sec.classList.toggle('hidden', parseInt(sec.dataset.step) !== currentStep);
     });
-    document.getElementById('stepIndicatorText').innerText = `Step ${currentStep} of 9 • ${stepNames[currentStep - 1]}`;
+    const currentObj = allStepItems.find(s => s.num === currentStep);
+    document.getElementById('stepIndicatorText').innerText = `Step ${currentStep} of 10 • ${currentObj ? currentObj.name : ''}`;
     document.getElementById('prevStepBtn').style.visibility = currentStep === 1 ? "hidden" : "visible";
-    document.getElementById('nextStepBtn').style.display = currentStep === 9 ? "none" : "inline-flex";
+    document.getElementById('nextStepBtn').style.display = currentStep === 10 ? "none" : "inline-flex";
     renderStepper();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (projectId && autoSave && hasUnsavedChanges) saveForm(null, true);
@@ -1392,29 +1478,33 @@
   };
   recalcSeaTrial();
 
-  // Rendu des 15 blocs Photos avec case N/A
-  const photoContainer = document.getElementById('photoSectionsContainer');
-  photoCategories.forEach(cat => {
-    photoContainer.innerHTML += `
-      <div class="photo-req-block" id="block_${cat.id}">
-        <div class="photo-req-head">
-          <div>
-            <div class="photo-req-title">${cat.label}</div>
-            <div class="photo-req-hint">${cat.hint}</div>
+  // Rendu des blocs Photos dans leurs 2 conteneurs dédiés (Bateau & Électricité)
+  function renderPhotoBlocks(catList, containerId) {
+    const container = document.getElementById(containerId);
+    catList.forEach(cat => {
+      container.innerHTML += `
+        <div class="photo-req-block" id="block_${cat.id}">
+          <div class="photo-req-head">
+            <div>
+              <div class="photo-req-title">${cat.label}</div>
+              <div class="photo-req-hint">${cat.hint}</div>
+            </div>
+            <label class="na-toggle no-print">
+              <input type="checkbox" id="na_${cat.id}" onchange="togglePhotoNa('${cat.id}', this.checked)">
+              N/A
+            </label>
           </div>
-          <label class="na-toggle no-print">
-            <input type="checkbox" id="na_${cat.id}" onchange="togglePhotoNa('${cat.id}', this.checked)">
-            N/A
-          </label>
-        </div>
-        <div class="no-print" id="inputWrap_${cat.id}">
-          <input type="file" accept="image/*" multiple onchange="uploadToDrive(this.files, '${cat.id}')">
-          <div id="status_${cat.id}" class="upload-status"></div>
-        </div>
-        <div id="naPrintNote_${cat.id}" class="hidden" style="font-size:12px; color:#64748B; font-style:italic;">Non applicable sur ce navire (N/A)</div>
-        <div id="gal_${cat.id}" class="photo-gallery"></div>
-      </div>`;
-  });
+          <div class="no-print" id="inputWrap_${cat.id}">
+            <input type="file" accept="image/*" multiple onchange="uploadToDrive(this.files, '${cat.id}')">
+            <div id="status_${cat.id}" class="upload-status"></div>
+          </div>
+          <div id="naPrintNote_${cat.id}" class="hidden" style="font-size:12px; color:#64748B; font-style:italic;">Non applicable sur ce navire (N/A)</div>
+          <div id="gal_${cat.id}" class="photo-gallery"></div>
+        </div>`;
+    });
+  }
+  renderPhotoBlocks(boatPhotoCategories, 'boatPhotoSectionsContainer');
+  renderPhotoBlocks(elecPhotoCategories, 'elecPhotoSectionsContainer');
 
   window.togglePhotoNa = (catId, isChecked) => {
     photoNaState[catId] = isChecked;
@@ -1655,13 +1745,6 @@
     window.location.href = `mailto:${encodeURIComponent(instEmail || '')}?subject=${subject}&body=${body}`;
   };
 
-  // =========================================================================
-  // CONSTRUCTION DU RAPPORT TECHNIQUE HTML (UTILISE POUR PDF & ARCHIVE ZIP)
-  // =========================================================================
-  function esc(str) {
-    return String(str || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
   function formatAnswerPill(val) {
     if (val === "YES") return `<span class="pill-yes">YES</span>`;
     if (val === "NO") return `<span class="pill-no">NO</span>`;
@@ -1686,23 +1769,8 @@
       </table>`;
   }
 
-  function buildFullReportHtml(useZipRelativePaths = false) {
-    recalcSeaTrial();
-    const g = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
-    const posVal = g('insulPosVal'), posUnit = g('insulPosUnit') === 'MOhm' ? 'MΩ' : 'kΩ';
-    const negVal = g('insulNegVal'), negUnit = g('insulNegUnit') === 'MOhm' ? 'MΩ' : 'kΩ';
-    const posK = posVal ? (g('insulPosUnit') === 'MOhm' ? parseFloat(posVal) * 1000 : parseFloat(posVal)) : null;
-    const negK = negVal ? (g('insulNegUnit') === 'MOhm' ? parseFloat(negVal) * 1000 : parseFloat(negVal)) : null;
-    const eMot = g('earthMotorTest'), eBat = g('earthBatTest');
-    const isValidated = currentProjectStatus.includes("Validé");
-
-    const buildCheckRows = (list, prefix) => list.map((txt, i) => `
-      <tr>
-        <td>${esc(txt)}</td>
-        <td style="width:90px; text-align:center;">${formatAnswerPill(g(`${prefix}_${i}`))}</td>
-      </tr>`).join('');
-
-    const photoSectionsHtml = photoCategories.map(cat => {
+  function buildPhotoReportList(catList, useZipRelativePaths) {
+    return catList.map(cat => {
       const isNa = !!photoNaState[cat.id];
       const files = projectFiles.filter(f => f.cat === cat.id && f.type === 'image');
       let bodyHtml = "";
@@ -1733,6 +1801,23 @@
           ${bodyHtml}
         </div>`;
     }).join('');
+  }
+
+  function buildFullReportHtml(useZipRelativePaths = false) {
+    recalcSeaTrial();
+    const g = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
+    const posVal = g('insulPosVal'), posUnit = g('insulPosUnit') === 'MOhm' ? 'MΩ' : 'kΩ';
+    const negVal = g('insulNegVal'), negUnit = g('insulNegUnit') === 'MOhm' ? 'MΩ' : 'kΩ';
+    const posK = posVal ? (g('insulPosUnit') === 'MOhm' ? parseFloat(posVal) * 1000 : parseFloat(posVal)) : null;
+    const negK = negVal ? (g('insulNegUnit') === 'MOhm' ? parseFloat(negVal) * 1000 : parseFloat(negVal)) : null;
+    const eMot = g('earthMotorTest'), eBat = g('earthBatTest');
+    const isValidated = currentProjectStatus.includes("Validé");
+
+    const buildCheckRows = (list, prefix) => list.map((txt, i) => `
+      <tr>
+        <td>${esc(txt)}</td>
+        <td style="width:90px; text-align:center;">${formatAnswerPill(g(`${prefix}_${i}`))}</td>
+      </tr>`).join('');
 
     const docFiles = projectFiles.filter(f => f.type === 'doc');
     const docsListHtml = docFiles.length === 0
@@ -1771,7 +1856,7 @@
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">1. Informations Navire & Installation</div>
+        <div class="rpt-sec-title">Groupe 1 • Informations Navire, S/N & Contrôles Installation</div>
         <div class="rpt-grid">
           <div class="rpt-field"><strong>Modèle Navire :</strong> ${esc(g('vesselModel'))}</div>
           <div class="rpt-field"><strong>Chantier / Constructeur :</strong> ${esc(g('makeBuilder'))}</div>
@@ -1789,12 +1874,12 @@
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">2. Équipements & Numéros de Série</div>
+        <div class="rpt-sec-title">Équipements & Numéros de Série</div>
         ${buildSerialTableHtml()}
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">3. Contrôles d'Installation (Points 1 à 21)</div>
+        <div class="rpt-sec-title">Contrôles d'Installation (Points 1 à 21)</div>
         <table class="rpt-table">
           <thead><tr><th>Point de contrôle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
           <tbody>${buildCheckRows(installItems, 'inst')}</tbody>
@@ -1803,7 +1888,17 @@
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">4. Test d'isolement et de résistance (96V, Terre & CAN)</div>
+        <div class="rpt-sec-title">Documents Techniques & Plans Annexés</div>
+        <div style="border:1px solid #CBD5E1; padding:8px; border-radius:6px; background:#FAFCFF;">${docsListHtml}</div>
+      </div>
+
+      <div style="page-break-before: always;">
+        <div class="rpt-sec-title">Photos Bateau & Propulsion (6 points)</div>
+        ${buildPhotoReportList(boatPhotoCategories, useZipRelativePaths)}
+      </div>
+
+      <div class="rpt-sec" style="page-break-before: always;">
+        <div class="rpt-sec-title">Groupe 2 • Installation Électrique (Isolement 96V, Terre & CAN)</div>
         <div class="rpt-grid">
           <div class="rpt-field"><strong>Température ambiante :</strong> ${g('ambientTemp') ? esc(g('ambientTemp')) + ' °C' : '-'}</div>
           <div class="rpt-field"><strong>Humidité ambiante :</strong> ${g('ambientHumidity') ? esc(g('ambientHumidity')) + ' %' : '-'}</div>
@@ -1815,8 +1910,13 @@
         </div>
       </div>
 
-      <div class="rpt-sec">
-        <div class="rpt-sec-title">5. Contrôles Mise sous Tension (Points 1 à 16)</div>
+      <div>
+        <div class="rpt-sec-title">Photos Installation Électrique (9 points)</div>
+        ${buildPhotoReportList(elecPhotoCategories, useZipRelativePaths)}
+      </div>
+
+      <div class="rpt-sec" style="page-break-before: always;">
+        <div class="rpt-sec-title">Groupe 3 • Commissioning Final (Power-On Check 1 à 16)</div>
         <table class="rpt-table">
           <thead><tr><th>Point de contrôle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
           <tbody>${buildCheckRows(powerItems, 'pwr')}</tbody>
@@ -1825,7 +1925,7 @@
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">6. Essais en Mer (Sea Trial — Runs A & B)</div>
+        <div class="rpt-sec-title">Essais en Mer (Sea Trial — Runs A & B)</div>
         <div class="rpt-grid" style="margin-bottom:8px;">
           <div class="rpt-field"><strong>Puissance Nominale :</strong> ${esc(g('seaModel'))} kW</div>
           <div class="rpt-field"><strong>Date & Équipage :</strong> ${esc(g('seaDatePers'))}</div>
@@ -1844,17 +1944,7 @@
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">7. Documents Techniques & Plans Annexés</div>
-        <div style="border:1px solid #CBD5E1; padding:8px; border-radius:6px; background:#FAFCFF;">${docsListHtml}</div>
-      </div>
-
-      <div style="page-break-before: always;">
-        <div class="rpt-sec-title">8. Dossier Photographique de Contrôle (Points 1 à 15)</div>
-        ${photoSectionsHtml}
-      </div>
-
-      <div class="rpt-sec">
-        <div class="rpt-sec-title">9. Prise en Main, Signatures & Validation</div>
+        <div class="rpt-sec-title">Prise en Main, Signatures & Validation</div>
         <table class="rpt-table" style="margin-bottom:10px;">
           <thead><tr><th>Point de remise au client</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
           <tbody>${buildCheckRows(handoverItems, 'hnd')}</tbody>
@@ -2412,12 +2502,21 @@
     }
   };
 
-  function initApp() {
-    const isAuthAdmin = isStrictAdmin();
-    document.getElementById('userRoleLabel').innerText = isAuthAdmin ? "Administrateur" : "Installateur";
-    if (projectId) loadProject(projectId, isAuthAdmin);
-    else if (isAuthAdmin) loadDashboard();
-    else document.getElementById('loginScreen').classList.remove('hidden');
+  async function initApp() {
+    try {
+      const isAuthAdmin = isStrictAdmin();
+      document.getElementById('userRoleLabel').innerText = isAuthAdmin ? "Administrateur" : "Installateur";
+      if (projectId) {
+        await loadProject(projectId, isAuthAdmin);
+      } else if (isAuthAdmin) {
+        await loadDashboard();
+      } else {
+        document.getElementById('loginScreen').classList.remove('hidden');
+      }
+    } catch (err) {
+      console.error(err);
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
   }
 
   initApp();
