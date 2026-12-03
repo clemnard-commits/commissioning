@@ -61,7 +61,7 @@
 
   /* LAYOUT WIZARD : 3 GRANDS GROUPES VISUELS A GAUCHE */
   .wizard-layout { display: flex; gap: 26px; align-items: flex-start; }
-  .stepper { width: 255px; flex-shrink: 0; position: sticky; top: 76px; }
+  .stepper { width: 265px; flex-shrink: 0; position: sticky; top: 76px; }
   .step-group-box { background: #fff; border: 1px solid var(--ep-border); border-radius: 10px; padding: 8px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
   .step-group-box.grp-elec { border-left: 3.5px solid var(--ep-blue); }
   .step-group-box.grp-final { border-left: 3.5px solid var(--ep-green); }
@@ -89,7 +89,7 @@
   .card { background: #fff; border: 1px solid var(--ep-border); border-radius: 10px; padding: 28px; flex: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.03); min-width: 0; width: 100%; }
   .card-title { font-size: 18px; font-weight: 600; color: var(--ep-text); margin: 0 0 6px 0; }
   .card-desc { font-size: 13px; color: var(--ep-muted); margin: 0 0 18px 0; }
-  .section-label { font-size: 12px; font-weight: 600; color: var(--ep-muted); margin: 16px 0 8px 0; text-transform: uppercase; letter-spacing: 0.4px; }
+  .section-label { font-size: 12px; font-weight: 700; color: var(--ep-navy); margin: 20px 0 10px 0; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--ep-border); padding-bottom: 4px; }
 
   /* GRILLE DIMENSIONS NAVIRE (5 CHAMPS SEPARES) */
   .dims-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -126,7 +126,7 @@
   .check-photo-hint { font-size: 12px; color: var(--ep-muted); margin-top: 6px; padding: 6px 10px; background: #F8FAFC; border-radius: 5px; border-left: 3px solid var(--ep-blue); }
   .check-card.chk-missing-photo .check-photo-hint { background: #fff; border-left-color: var(--ep-red); color: #991B1B; font-weight: 600; }
 
-  /* BLOCS PHOTO AUTONOMES (EX: VUES BATEAU & PREUVES ISOLEMENT) */
+  /* BLOCS PHOTO AUTONOMES (VUES BATEAU & PREUVES ISOLEMENT) */
   .photo-req-block { border: 1px solid var(--ep-border); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #FAFCFF; transition: 0.2s; }
   .photo-req-block.req-done { border-left: 4px solid var(--ep-green); background: #fff; }
   .photo-req-block.req-missing { border-left: 4px solid var(--ep-red); background: #FEF2F2; }
@@ -444,7 +444,7 @@
       </div>
     </div>
 
-    <!-- VUE FORMULAIRE WIZARD (MODE HYBRIDE • 3 GRANDS GROUPES • 8 ETAPES) -->
+    <!-- VUE FORMULAIRE WIZARD (3 GRANDS GROUPES • 8 ETAPES) -->
     <div id="projectForm" class="hidden">
 
       <!-- BANDEAU CLIENT LORSQUE LE DOSSIER EST VALIDE : ACCES RAPPORT & TELECHARGEMENT ZIP -->
@@ -561,19 +561,19 @@
             </button>
           </div>
 
-          <!-- ETAPE 3 : INSTALLATION CHECK & PREUVES PHOTO FUSIONNEES -->
+          <!-- ETAPE 3 : INSTALLATION MECANIQUE & PREUVES PHOTO (1 A 11) -->
           <div class="step-section hidden" data-step="3">
             <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
-            <h2 class="card-title">3. Installation Check & Preuves Photo (1 à 21)</h2>
-            <p class="card-desc">Les photos obligatoires sont directement liées aux points de contrôle concernés. Si un point est coché <strong>NO</strong>, une photo justificative devient automatiquement obligatoire.</p>
+            <h2 class="card-title">3. Installation Mécanique & Photos (1 à 11)</h2>
+            <p class="card-desc">Contrôles mécaniques, fixation, étanchéité et propulsion. Si un point est coché <strong>NO</strong>, une photo justificative devient automatiquement obligatoire.</p>
 
             <div class="section-label">Vues générales obligatoires du navire</div>
             <div id="generalBoatPhotosContainer"></div>
 
-            <div class="section-label">Points de contrôle installation (1 à 21) & Photos liées</div>
-            <div id="installChecksContainer"></div>
+            <div class="section-label">Points de contrôle mécanique (1 à 11) & Photos liées</div>
+            <div id="mechChecksContainer"></div>
 
-            <label>Installation Comments</label>
+            <label>Observations Installation Mécanique</label>
             <textarea id="installComments" rows="2"></textarea>
           </div>
 
@@ -589,13 +589,19 @@
                GROUPE 2 : INSTALLATION ELECTRIQUE (ETAPE 5)
                =============================================================== -->
 
-          <!-- ETAPE 5 : TEST D'ISOLEMENT, RESISTANCE DE TERRE & PREUVES PHOTO -->
+          <!-- ETAPE 5 : RACCORDEMENT ET INSTALLATION ELECTRIQUE (CHECKLIST 1 A 10 + TESTS ISOLEMENT & TERRE) -->
           <div class="step-section hidden" data-step="5">
             <span class="card-group-pill" style="background:#DBEAFE; border-color:#93C5FD;">Groupe 2 • Installation Électrique</span>
-            <h2 class="card-title">5. Test d'isolement, résistance de terre & Preuves Photo</h2>
-            <p class="card-desc">Mesures électriques obligatoires (&ge; 250 k&Omega; en isolement 96V, &lt; 1 &Omega; en continuité de terre) accompagnées des photos de contrôle.</p>
-            
-            <div class="section-label">Conditions ambiantes (Obligatoire)</div>
+            <h2 class="card-title">5. Raccordement et Installation Électrique</h2>
+            <p class="card-desc">Contrôlez le câblage haute/basse tension (points 1 à 10) puis renseignez les mesures d'isolement et de terre avec leurs preuves photo.</p>
+
+            <div class="section-label">A. Checklist Raccordement & Câblage (1 à 10)</div>
+            <div id="elecChecksContainer"></div>
+
+            <label>Observations Raccordement Électrique</label>
+            <textarea id="elecComments" rows="2"></textarea>
+
+            <div class="section-label">B. Conditions ambiantes (Obligatoire)</div>
             <div class="grid">
               <div>
                 <label>Température (°C) *</label>
@@ -607,7 +613,7 @@
               </div>
             </div>
 
-            <div class="section-label">Tests d'isolement circuit 96V (Seuil minimum : 250 k&Omega; — Obligatoire)</div>
+            <div class="section-label">C. Tests d'isolement circuit 96V (Seuil minimum : 250 k&Omega; — Obligatoire)</div>
             <div class="grid">
               <div>
                 <label>96V (+) / Terre (DC+ to Earth) *</label>
@@ -633,7 +639,7 @@
               </div>
             </div>
 
-            <div class="section-label">Continuité de terre (&lt; 1 &Omega; — Obligatoire)</div>
+            <div class="section-label">D. Continuité de terre (&lt; 1 &Omega;) & Bus CAN (Obligatoire)</div>
             <div class="grid">
               <div>
                 <label>Bus de terre général / Moteur (&Omega;) *</label>
@@ -646,8 +652,6 @@
                 <div id="earthBatMsg" class="insul-msg"></div>
               </div>
             </div>
-
-            <div class="section-label">Bus de communication (Obligatoire)</div>
             <div class="grid">
               <div>
                 <label>EPCAN Termination (120&Omega; / 360&Omega;) *</label>
@@ -655,7 +659,7 @@
               </div>
             </div>
 
-            <div class="section-label">Preuves photo obligatoires des mesures & mise à la terre</div>
+            <div class="section-label">E. Preuves photo obligatoires des mesures & mise à la terre</div>
             <div id="elecTestPhotosContainer"></div>
           </div>
 
@@ -1169,7 +1173,9 @@
   };
 
   // =========================================================================
-  // CONFIGURATION HYBRIDE : CHECKLISTS FUSIONNEES + PHOTOS OBLIGATOIRES
+  // CONFIGURATION HYBRIDE RENUMEROTEE :
+  // PARTIE A : INSTALLATION MECANIQUE (1 A 11) -> GROUPE 1
+  // PARTIE B : RACCORDEMENT & INSTALLATION ELECTRIQUE (1 A 10) -> GROUPE 2
   // =========================================================================
 
   // 1. Vues générales obligatoires du bateau (Étape 3)
@@ -1178,38 +1184,42 @@
     { id: "helm_station", drivePrefix: "02_Poste_de_Pilotage", label: "Poste de pilotage", hint: "Obligatoire : Vue d'ensemble du poste de barre et de la manette", required: true }
   ];
 
-  // 2. Checklist Installation (1 à 21) avec questions critiques obligatoires + preuves photo liées
-  const installChecksConfig = [
+  // 2. Partie A : Installation Mécanique & Composants (1 à 11 renumérotés) -> Étape 3
+  const mechChecksConfig = [
     { text: "1. Components match packing list", required: true },
-    { text: "2. Installed in clean dry area", required: true, photoCat: "box_96v", drivePrefix: "08_BusBox_96V_Int_Ext", photoHint: "Photo obligatoire : Bus Box / Boîte 96V DC (capot fermé et capot ouvert montrant barres et fusibles HV)", photoRequiredIfYes: true },
-    { text: "3. Structurally safe mounting", required: true, photoCat: "bat_96v", drivePrefix: "10_Parc_Batteries_96V", photoHint: "Photo obligatoire : Parc batteries principal (96V) et son arrimage structurel", photoRequiredIfYes: true },
+    { text: "2. Installed in clean dry area", required: true },
+    { text: "3. Structurally safe mounting", required: true, photoCat: "bat_96v", drivePrefix: "10_Parc_Batteries_96V", photoHint: "Photo obligatoire : Fixation mécanique du châssis moteur et arrimage structurel du parc batteries", photoRequiredIfYes: true },
     { text: "4. No potential leaks", required: true },
     { text: "5. Oil / Coolant levels match", required: false },
-    { text: "6. Power cables wired per drawing", required: true, photoCat: "hv_crimping", drivePrefix: "07_Sertissage_Cables_96V", photoHint: "Photo obligatoire : Sertissage des câbles puissance 96V (gros plan sur cosses et gaines thermo)", photoRequiredIfYes: true },
-    { text: "7. Communication cables connected", required: true, photoCat: "can_network", drivePrefix: "14_Reseau_Noeuds_CAN_GPS_4G", photoHint: "Photo obligatoire : Réseau & nœuds CAN, tés, terminaisons, antennes GPS et 4G", photoRequiredIfYes: true },
-    { text: "8. Connections torqued", required: true, photoCat: "bat_isolator", drivePrefix: "09_Isolateur_Batterie", photoHint: "Photo obligatoire : Isolateur batterie (vue externe et vue interne des raccordements)", photoRequiredIfYes: true },
-    { text: "9. Propeller & Anode fitted", required: true, photoCat: "propeller_anode", drivePrefix: "09b_Helice_et_Anode", photoHint: "Photo obligatoire : Hélice et anode montées", photoRequiredIfYes: true },
-    { text: "10. Adequate ventilation", required: false },
-    { text: "11. Insulation/ground tests pass", required: true },
-    { text: "12. EPCAN terminator check", required: true },
-    { text: "13. No drop cables extended", required: false },
-    { text: "14. Battery CAN 2x terminators", required: true },
-    { text: "15. Battery CAN parallel cables", required: false },
-    { text: "16. 12V battery normal voltage", required: true, photoCat: "bat_12v", drivePrefix: "11_Batterie_12V_Fusible", photoHint: "Photo obligatoire : Batterie auxiliaire 12V et son fusible de protection", photoRequiredIfYes: true },
-    { text: "17. Shaft aligned (I series)", required: false, photoCat: "motor_inboard", drivePrefix: "05_Moteur_Inboard", photoHint: "Photo obligatoire si YES : Châssis moteur inboard, accouplement d'arbre et circuit de refroidissement", photoRequiredIfYes: true },
-    { text: "18. Cable bend < 45 deg", required: true },
-    { text: "19. Motor proper height (X series)", required: false, photoCat: "motor_outboard", drivePrefix: "04_Moteur_Hors_Bord", photoHint: "Photo obligatoire si YES : Moteur hors-bord, fixation et étanchéité de la gaine", photoRequiredIfYes: true },
-    { text: "20. Twin motors distance (X series)", required: false },
-    { text: "21. Steering/Trim space (X series)", required: false, photoCat: "motor_pod", drivePrefix: "06_Moteur_Pod_Saildrive", photoHint: "Photo obligatoire si YES : Châssis Pod / Saildrive et module de direction (Steering)", photoRequiredIfYes: true }
+    { text: "6. Propeller & Anode fitted", required: true, photoCat: "propeller_anode", drivePrefix: "09b_Helice_et_Anode", photoHint: "Photo obligatoire : Hélice et anode montées", photoRequiredIfYes: true },
+    { text: "7. Adequate ventilation", required: false },
+    { text: "8. Shaft aligned (I series)", required: false, photoCat: "motor_inboard", drivePrefix: "05_Moteur_Inboard", photoHint: "Photo obligatoire si YES : Châssis moteur inboard, accouplement d'arbre et circuit de refroidissement", photoRequiredIfYes: true },
+    { text: "9. Motor proper height (X series)", required: false, photoCat: "motor_outboard", drivePrefix: "04_Moteur_Hors_Bord", photoHint: "Photo obligatoire si YES : Moteur hors-bord, fixation et étanchéité de la gaine", photoRequiredIfYes: true },
+    { text: "10. Twin motors distance (X series)", required: false },
+    { text: "11. Steering/Trim space (X series)", required: false, photoCat: "motor_pod", drivePrefix: "06_Moteur_Pod_Saildrive", photoHint: "Photo obligatoire si YES : Châssis Pod / Saildrive et module de direction (Steering)", photoRequiredIfYes: true }
   ];
 
-  // 3. Preuves photo obligatoires pour les tests d'isolement & terre (Étape 5)
+  // 3. Partie B : Raccordement et Installation Électrique (1 à 10 renumérotés) -> Étape 5
+  const elecChecksConfig = [
+    { text: "1. Power cables wired per drawing", required: true, photoCat: "hv_crimping", drivePrefix: "07_Sertissage_Cables_96V", photoHint: "Photo obligatoire : Sertissage des câbles puissance 96V (gros plan sur cosses et gaines thermo)", photoRequiredIfYes: true },
+    { text: "2. Bus Box / 96V DC enclosure wired & sealed", required: true, photoCat: "box_96v", drivePrefix: "08_BusBox_96V_Int_Ext", photoHint: "Photo obligatoire : Bus Box / Boîte 96V DC (capot fermé et capot ouvert montrant barres et fusibles HV)", photoRequiredIfYes: true },
+    { text: "3. Communication cables connected", required: true, photoCat: "can_network", drivePrefix: "14_Reseau_Noeuds_CAN_GPS_4G", photoHint: "Photo obligatoire : Réseau & nœuds CAN, tés, terminaisons, antennes GPS et 4G", photoRequiredIfYes: true },
+    { text: "4. Connections torqued & Battery isolator fitted", required: true, photoCat: "bat_isolator", drivePrefix: "09_Isolateur_Batterie", photoHint: "Photo obligatoire : Isolateur batterie (vue externe et vue interne des raccordements)", photoRequiredIfYes: true },
+    { text: "5. Insulation/ground tests pass", required: true },
+    { text: "6. EPCAN terminator check", required: true },
+    { text: "7. No drop cables extended", required: false },
+    { text: "8. Battery CAN 2x terminators", required: true },
+    { text: "9. Battery CAN parallel cables", required: false },
+    { text: "10. 12V battery normal voltage & Cable bend < 45 deg", required: true, photoCat: "bat_12v", drivePrefix: "11_Batterie_12V_Fusible", photoHint: "Photo obligatoire : Batterie auxiliaire 12V, fusible de protection et rayon de courbure des câbles", photoRequiredIfYes: true }
+  ];
+
+  // Preuves photo obligatoires pour les tests d'isolement & terre (Étape 5)
   const elecTestPhotos = [
     { id: "insul_meter_proof", drivePrefix: "15a_Preuve_Mesure_Isolement_96V", label: "Preuve photo : Mesure d'isolement 96V", hint: "Obligatoire : Photo claire de l'écran du mégohmmètre affichant les valeurs d'isolement", required: true },
     { id: "earthing_sys", drivePrefix: "15_Systeme_Mise_a_la_Terre", label: "Preuve photo : Système de mise à la terre & Continuité (< 1 Ω)", hint: "Obligatoire : Busbar de terre, liaison terre batterie, terre moteur et plaque de masse", required: true }
   ];
 
-  // 4. Checklist Power-On (1 à 16) avec questions critiques obligatoires + preuves photo liées (Étape 6)
+  // 4. Checklist Power-On (1 à 16) -> Étape 6
   const powerChecksConfig = [
     { text: "1. Isolator & breakers ON", required: true },
     { text: "2. No display errors", required: true },
@@ -1229,7 +1239,7 @@
     { text: "16. ePropulsion Link operational", required: true }
   ];
 
-  // 5. Checklist Handover (1 à 5 — tous obligatoires)
+  // 5. Checklist Handover (1 à 5) -> Étape 8
   const handoverChecksConfig = [
     { text: "1. Components explained", required: true },
     { text: "2. Operation & maintenance explained", required: true },
@@ -1250,9 +1260,13 @@
   generalBoatPhotos.forEach(p => { allCategoriesMap[p.id] = { drivePrefix: p.drivePrefix, label: p.label }; });
   elecTestPhotos.forEach(p => { allCategoriesMap[p.id] = { drivePrefix: p.drivePrefix, label: p.label }; });
   docCategories.forEach(d => { allCategoriesMap[d.id] = { drivePrefix: d.drivePrefix, label: d.label }; });
-  installChecksConfig.forEach((c, i) => {
-    const cat = c.photoCat || `inst_photo_${i}`;
-    allCategoriesMap[cat] = { drivePrefix: c.drivePrefix || `InstallCheck_${i + 1}`, label: c.text };
+  mechChecksConfig.forEach((c, i) => {
+    const cat = c.photoCat || `mech_photo_${i}`;
+    allCategoriesMap[cat] = { drivePrefix: c.drivePrefix || `MechCheck_${i + 1}`, label: c.text };
+  });
+  elecChecksConfig.forEach((c, i) => {
+    const cat = c.photoCat || `elec_photo_${i}`;
+    allCategoriesMap[cat] = { drivePrefix: c.drivePrefix || `ElecCheck_${i + 1}`, label: c.text };
   });
   powerChecksConfig.forEach((c, i) => {
     const cat = c.photoCat || `pwr_photo_${i}`;
@@ -1272,7 +1286,7 @@
       steps: [
         { num: 1, name: "Vessel & Info" },
         { num: 2, name: "System & S/N" },
-        { num: 3, name: "Install Check & Photos" },
+        { num: 3, name: "Install Mécanique (1-11)" },
         { num: 4, name: "Plans & Manual" }
       ]
     },
@@ -1280,7 +1294,7 @@
       title: "2. Installation Électrique",
       cssClass: "grp-elec",
       steps: [
-        { num: 5, name: "Isolement, Terre & Photos" }
+        { num: 5, name: "Raccordement & Isolement" }
       ]
     },
     {
@@ -1296,16 +1310,13 @@
 
   const allStepItems = stepGroups.flatMap(g => g.steps);
 
-  // Vérification si une ligne de checklist a besoin d'une photo obligatoire
   function isCheckPhotoMissing(item, prefix, idx) {
     const valEl = document.getElementById(`${prefix}_${idx}`);
     const ans = valEl ? valEl.value : "";
     const catId = item.photoCat || `${prefix}_photo_${idx}`;
     const hasPhoto = projectFiles.some(f => f.cat === catId);
 
-    // Règle 1 : Si la réponse est "NO", une photo de preuve du défaut est TOUJOURS obligatoire
     if (ans === "NO" && !hasPhoto) return true;
-    // Règle 2 : Si le point exige une photo lorsqu'il est coché "YES"
     if (ans === "YES" && item.photoRequiredIfYes && !hasPhoto) return true;
     return false;
   }
@@ -1355,8 +1366,8 @@
     if (stepNum === 3) {
       const boatPhotosDone = generalBoatPhotos.every(p => projectFiles.some(f => f.cat === p.id));
       const anyBoatPhoto = generalBoatPhotos.some(p => projectFiles.some(f => f.cat === p.id));
-      const checksDone = isCheckListComplete(installChecksConfig, 'inst');
-      const anyCheck = hasAnyCheckActivity(installChecksConfig, 'inst');
+      const checksDone = isCheckListComplete(mechChecksConfig, 'mech');
+      const anyCheck = hasAnyCheckActivity(mechChecksConfig, 'mech');
       if (!anyBoatPhoto && !anyCheck) return 'empty';
       return (boatPhotosDone && checksDone) ? 'complete' : 'partial';
     }
@@ -1367,12 +1378,15 @@
       return hasSchema ? 'complete' : 'partial';
     }
     if (stepNum === 5) {
+      const elecChecksDone = isCheckListComplete(elecChecksConfig, 'elec');
+      const anyElecCheck = hasAnyCheckActivity(elecChecksConfig, 'elec');
       const fields = ['ambientTemp', 'ambientHumidity', 'insulPosVal', 'insulNegVal', 'earthMotorTest', 'earthBatTest', 'canTest'];
       const count = fields.filter(val).length;
       const photosDone = elecTestPhotos.every(p => projectFiles.some(f => f.cat === p.id));
       const anyPhoto = elecTestPhotos.some(p => projectFiles.some(f => f.cat === p.id));
-      if (count === 0 && !anyPhoto) return 'empty';
-      return (count === fields.length && photosDone) ? 'complete' : 'partial';
+
+      if (!anyElecCheck && count === 0 && !anyPhoto) return 'empty';
+      return (elecChecksDone && count === fields.length && photosDone) ? 'complete' : 'partial';
     }
     if (stepNum === 6) {
       const checksDone = isCheckListComplete(powerChecksConfig, 'pwr');
@@ -1456,7 +1470,6 @@
     markUnsaved();
   };
 
-  // Rendu des blocs photo autonomes obligatoires (Vues bateau & Preuves isolement/terre)
   function renderStandalonePhotoBlocks(list, containerId) {
     const el = document.getElementById(containerId);
     list.forEach(p => {
@@ -1479,7 +1492,6 @@
   renderStandalonePhotoBlocks(generalBoatPhotos, 'generalBoatPhotosContainer');
   renderStandalonePhotoBlocks(elecTestPhotos, 'elecTestPhotosContainer');
 
-  // Rendu des checklists hybrides avec bouton Photo intégré sur chaque ligne
   function renderHybridChecks(list, containerId, prefix) {
     const el = document.getElementById(containerId);
     list.forEach((item, i) => {
@@ -1512,7 +1524,8 @@
         </div>`;
     });
   }
-  renderHybridChecks(installChecksConfig, "installChecksContainer", "inst");
+  renderHybridChecks(mechChecksConfig, "mechChecksContainer", "mech");
+  renderHybridChecks(elecChecksConfig, "elecChecksContainer", "elec");
   renderHybridChecks(powerChecksConfig, "powerChecksContainer", "pwr");
   renderHybridChecks(handoverChecksConfig, "handoverChecksContainer", "hnd");
 
@@ -1523,7 +1536,6 @@
   };
 
   function refreshAllCheckCardVisuals() {
-    // Mise à jour des blocs photo autonomes
     [...generalBoatPhotos, ...elecTestPhotos].forEach(p => {
       const blk = document.getElementById(`block_${p.id}`);
       if (!blk) return;
@@ -1532,9 +1544,9 @@
       blk.classList.add(hasPhoto ? 'req-done' : 'req-missing');
     });
 
-    // Mise à jour des cartes de checklist hybrides
     const groups = [
-      { list: installChecksConfig, prefix: 'inst' },
+      { list: mechChecksConfig, prefix: 'mech' },
+      { list: elecChecksConfig, prefix: 'elec' },
       { list: powerChecksConfig, prefix: 'pwr' },
       { list: handoverChecksConfig, prefix: 'hnd' }
     ];
@@ -1875,7 +1887,6 @@
   document.getElementById('projectForm').addEventListener('input', () => { renderStepper(); markUnsaved(); });
   document.getElementById('projectForm').addEventListener('change', () => { renderStepper(); markUnsaved(); });
 
-  // Vérification complète avant finalisation installateur
   window.finalizeInstaller = async () => {
     const missingSteps = [];
     for (let s = 1; s <= 8; s++) {
@@ -1945,7 +1956,6 @@
       </table>`;
   }
 
-  // Rendu des lignes de checklist dans le PDF avec leurs photos intégrées juste dessous
   function buildHybridCheckReportRows(list, prefix, useZipRelativePaths) {
     const g = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
     return list.map((item, i) => {
@@ -2080,12 +2090,12 @@
       </div>
 
       <div>
-        <div class="rpt-sec-title">Contrôles d'Installation (1 à 21) & Preuves Photo Associées</div>
+        <div class="rpt-sec-title">Installation Mécanique & Composants (1 à 11) & Preuves Photo</div>
         <table class="rpt-table">
-          <thead><tr><th>Point de contrôle & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
-          <tbody>${buildHybridCheckReportRows(installChecksConfig, 'inst', useZipRelativePaths)}</tbody>
+          <thead><tr><th>Point de contrôle mécanique & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
+          <tbody>${buildHybridCheckReportRows(mechChecksConfig, 'mech', useZipRelativePaths)}</tbody>
         </table>
-        ${g('installComments') ? `<div style="margin-top:6px; font-size:11px;"><strong>Observations :</strong> ${esc(g('installComments'))}</div>` : ''}
+        ${g('installComments') ? `<div style="margin-top:6px; font-size:11px;"><strong>Observations Mécaniques :</strong> ${esc(g('installComments'))}</div>` : ''}
       </div>
 
       <div class="rpt-sec" style="margin-top:16px;">
@@ -2093,8 +2103,17 @@
         <div style="border:1px solid #CBD5E1; padding:8px; border-radius:6px; background:#FAFCFF;">${docsListHtml}</div>
       </div>
 
-      <div class="rpt-sec" style="page-break-before: always;">
-        <div class="rpt-sec-title">Groupe 2 • Test d'isolement, résistance de terre & Preuves Photo</div>
+      <div style="page-break-before: always;">
+        <div class="rpt-sec-title">Groupe 2 • Raccordement et Installation Électrique (1 à 10)</div>
+        <table class="rpt-table" style="margin-bottom:10px;">
+          <thead><tr><th>Point de contrôle raccordement & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
+          <tbody>${buildHybridCheckReportRows(elecChecksConfig, 'elec', useZipRelativePaths)}</tbody>
+        </table>
+        ${g('elecComments') ? `<div style="margin-bottom:10px; font-size:11px;"><strong>Observations Électriques :</strong> ${esc(g('elecComments'))}</div>` : ''}
+      </div>
+
+      <div class="rpt-sec">
+        <div class="rpt-sec-title">Tests d'Isolement 96V, Continuité de Terre & Preuves Photo</div>
         <div class="rpt-grid" style="margin-bottom:10px;">
           <div class="rpt-field"><strong>Température ambiante :</strong> ${g('ambientTemp') ? esc(g('ambientTemp')) + ' °C' : '-'}</div>
           <div class="rpt-field"><strong>Humidité ambiante :</strong> ${g('ambientHumidity') ? esc(g('ambientHumidity')) + ' %' : '-'}</div>
