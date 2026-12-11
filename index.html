@@ -20,24 +20,53 @@
     --ep-muted: #64748B;
   }
   * { box-sizing: border-box; }
-  body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; background: var(--ep-bg); color: var(--ep-text); margin: 0; min-height: 100vh; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--ep-bg);
+    color: var(--ep-text);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+  }
 
   /* ICONES VECTORIELLES MONOCHROMES */
   .icon { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .icon-lg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 6px auto; display: block; }
 
   /* BARRE SUPERIEURE MINIMALISTE */
-  .topbar { height: 60px; background: #fff; border-bottom: 1px solid var(--ep-border); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; gap: 10px; }
+  .topbar {
+    height: 60px;
+    background: #fff;
+    border-bottom: 1px solid var(--ep-border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    gap: 10px;
+  }
   .topbar-left { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ep-muted); min-width: 0; }
   .brand-pill { display: flex; align-items: center; gap: 9px; color: var(--ep-navy); font-weight: 700; font-size: 14px; letter-spacing: 0.3px; cursor: pointer; flex-shrink: 0; text-decoration: none; }
-  .ep-logo-mini { width: 32px; height: 20px; }
   .brand-link { font-size: 12px; color: var(--ep-blue); text-decoration: none; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: var(--ep-blue-light); }
   .brand-link:hover { background: #DBEAFE; }
   .sep { color: #CBD5E1; }
   #breadcrumbText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .user-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ep-text); }
-  .user-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--ep-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; }
+  .user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ep-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+  }
   .offline-badge { font-size: 11px; padding: 4px 8px; border-radius: 12px; font-weight: 600; background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; white-space: nowrap; }
 
   .btn-unsaved { background: #FFFBEB !important; border-color: var(--ep-orange) !important; color: #B45309 !important; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
@@ -48,7 +77,18 @@
   .page-subtitle { font-size: 13px; color: var(--ep-muted); margin: 4px 0 0 0; }
 
   /* BANDEAU CLIENT DOSSIER VALIDE (RAPPORT & ZIP) */
-  .validated-banner { background: #F0FDF4; border: 1.5px solid var(--ep-green); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .validated-banner {
+    background: #F0FDF4;
+    border: 1.5px solid var(--ep-green);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
   .validated-banner-title { font-size: 15.5px; font-weight: 700; color: #166534; margin: 0 0 4px 0; }
   .validated-banner-desc { font-size: 13px; color: #15803D; margin: 0; }
   .validated-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -62,40 +102,134 @@
   /* LAYOUT WIZARD : 3 GRANDS GROUPES VISUELS A GAUCHE */
   .wizard-layout { display: flex; gap: 26px; align-items: flex-start; }
   .stepper { width: 265px; flex-shrink: 0; position: sticky; top: 76px; }
-  .step-group-box { background: #fff; border: 1px solid var(--ep-border); border-radius: 10px; padding: 8px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+  .step-group-box {
+    background: #fff;
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
   .step-group-box.grp-elec { border-left: 3.5px solid var(--ep-blue); }
   .step-group-box.grp-final { border-left: 3.5px solid var(--ep-green); }
   .step-group-box.grp-boat { border-left: 3.5px solid var(--ep-navy); }
-  .step-group-header { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ep-navy); padding: 4px 8px 6px 8px; border-bottom: 1px solid #F1F5F9; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
-  .step-item { display: flex; align-items: center; gap: 9px; padding: 7px 8px; cursor: pointer; font-size: 12.5px; color: var(--ep-muted); border-radius: 7px; transition: 0.15s; margin-bottom: 2px; border: 1px solid transparent; line-height: 1.25; }
+  .step-group-header {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ep-navy);
+    padding: 4px 8px 6px 8px;
+    border-bottom: 1px solid #F1F5F9;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--ep-muted);
+    border-radius: 7px;
+    transition: 0.15s;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+    line-height: 1.25;
+  }
   .step-item:hover { background: rgba(30,115,190,0.06); color: var(--ep-text); }
   .step-item.active { background: var(--ep-blue-light); border-color: #BFDBFE; color: var(--ep-navy); font-weight: 700; }
 
   /* PASTILLES DYNAMIQUES */
-  .step-circle { width: 23px; height: 23px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; transition: 0.2s; }
+  .step-circle {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    transition: 0.2s;
+  }
   .step-item.status-empty .step-circle { background: var(--ep-red); }
   .step-item.status-partial .step-circle { background: var(--ep-orange); }
   .step-item.status-complete .step-circle { background: var(--ep-green); }
   .step-item.active .step-circle { box-shadow: 0 0 0 2.5px rgba(30, 115, 190, 0.35); }
 
-  .legend-box { padding: 8px 10px; font-size: 11px; color: var(--ep-muted); display: flex; justify-content: space-between; gap: 6px; background: #fff; border: 1px solid var(--ep-border); border-radius: 8px; }
+  .legend-box {
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--ep-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+  }
   .legend-row { display: flex; align-items: center; gap: 5px; }
   .dot-mini { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
   /* BADGE DE GROUPE EN HAUT DE LA CARTE */
-  .card-group-pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 4px; background: var(--ep-blue-light); color: var(--ep-navy); margin-bottom: 8px; border: 1px solid #BFDBFE; }
+  .card-group-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--ep-blue-light);
+    color: var(--ep-navy);
+    margin-bottom: 8px;
+    border: 1px solid #BFDBFE;
+  }
 
   /* CARTE PRINCIPALE */
-  .card { background: #fff; border: 1px solid var(--ep-border); border-radius: 10px; padding: 28px; flex: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.03); min-width: 0; width: 100%; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 28px;
+    flex: 1;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    min-width: 0;
+    width: 100%;
+  }
   .card-title { font-size: 18px; font-weight: 600; color: var(--ep-text); margin: 0 0 6px 0; }
   .card-desc { font-size: 13px; color: var(--ep-muted); margin: 0 0 18px 0; }
-  .section-label { font-size: 12px; font-weight: 700; color: var(--ep-navy); margin: 20px 0 10px 0; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--ep-border); padding-bottom: 4px; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ep-navy);
+    margin: 20px 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--ep-border);
+    padding-bottom: 4px;
+  }
 
   /* GRILLE DIMENSIONS NAVIRE (5 CHAMPS SEPARES) */
   .dims-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
 
   /* LIGNES STRUCTURÉES NUMEROS DE SERIE + SCANNER */
-  .sn-row { display: grid; grid-template-columns: 1.3fr 1fr 1.4fr auto; gap: 8px; align-items: center; background: #FAFCFF; border: 1px solid var(--ep-border); padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+  .sn-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.4fr auto;
+    gap: 8px;
+    align-items: center;
+    background: #FAFCFF;
+    border: 1px solid var(--ep-border);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
   .sn-row select, .sn-row input { margin-top: 0; }
   .sn-input-wrap { display: flex; gap: 6px; align-items: center; }
   .sn-input-wrap input { text-transform: uppercase; font-family: monospace; font-weight: 600; letter-spacing: 0.5px; }
@@ -107,30 +241,64 @@
   .scanner-box { background: #fff; border-radius: 12px; padding: 18px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
   #qrReaderContainer { width: 100%; border-radius: 8px; overflow: hidden; margin: 12px 0; background: #000; }
 
-  /* FORMAT UNIFORME DE QUESTION (ENTOURÉ EN ROUGE) */
-  .check-card { border: 1px solid var(--ep-border); border-radius: 8px; padding: 11px 14px; margin-bottom: 9px; background: #fff; transition: 0.2s; }
+  /* FORMAT UNIFORME DE QUESTION (SANS BADGES OBLIGATOIRE/OPTIONNEL) */
+  .check-card {
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    background: #fff;
+    transition: 0.2s;
+  }
   .check-card.chk-missing-photo { border-left: 4px solid var(--ep-red); background: #FEF2F2; }
   .check-card.chk-complete { border-left: 4px solid var(--ep-green); }
   .check-card.chk-na { border-left: 4px solid #94A3B8; background: #F8FAFC; }
   .check-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .check-card-title { font-size: 13.5px; font-weight: 600; color: var(--ep-text); flex: 1; line-height: 1.35; }
-  .req-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; letter-spacing: 0.3px; }
-  .req-badge.crit { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
-  .req-badge.opt { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; }
-  .req-badge.photo-req { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
   .check-card-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .check-card-controls select { width: 92px; padding: 6px 8px; margin: 0; font-weight: 600; }
-  .photo-trigger-btn { display: inline-flex; align-items: center; gap: 5px; background: #F1F5F9; color: var(--ep-navy); border: 1px solid #CBD5E1; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin: 0; white-space: nowrap; }
+  .photo-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #F1F5F9;
+    color: var(--ep-navy);
+    border: 1px solid #CBD5E1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    white-space: nowrap;
+    transition: 0.15s;
+  }
   .photo-trigger-btn:hover { background: #E2E8F0; }
   .photo-trigger-btn.has-files { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
   .photo-trigger-btn.needs-photo { background: #FEE2E2; color: #B91C1C; border-color: #FCA5A5; }
   .check-comment-wrap { margin-top: 7px; }
-  .check-comment-input { width: 100%; padding: 6px 10px; font-size: 12.5px; border: 1px solid #E2E8F0; border-radius: 5px; background: #FAFCFF; color: var(--ep-text); margin: 0; }
+  .check-comment-input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    background: #FAFCFF;
+    color: var(--ep-text);
+    margin: 0;
+  }
   .check-comment-input:focus { background: #fff; border-color: var(--ep-blue); }
   .check-alert-msg { font-size: 11.5px; color: #B91C1C; font-weight: 600; margin-top: 5px; }
 
-  /* BLOCS PHOTO AUTONOMES (PREUVES ISOLEMENT ETAPE 5) */
-  .photo-req-block { border: 1px solid var(--ep-border); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #FAFCFF; transition: 0.2s; }
+  /* BLOCS PHOTO AUTONOMES (VUES GENERALES NAVIRE & PREUVES ISOLEMENT) */
+  .photo-req-block {
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #FAFCFF;
+    transition: 0.2s;
+  }
   .photo-req-block.req-done { border-left: 4px solid var(--ep-green); background: #fff; }
   .photo-req-block.req-missing { border-left: 4px solid var(--ep-red); background: #FEF2F2; }
   .photo-req-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
@@ -152,7 +320,17 @@
   /* FORMULAIRES & GRILLES */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
   label { font-weight: 600; font-size: 12.5px; color: #334155; display: block; margin-top: 8px; }
-  input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #CBD5E1; border-radius: 6px; margin-top: 4px; font-size: 13.5px; color: var(--ep-text); background: #fff; font-family: inherit; }
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: var(--ep-text);
+    background: #fff;
+    font-family: inherit;
+  }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ep-blue); box-shadow: 0 0 0 3px rgba(30,115,190,0.12); }
 
   /* GROUPE VALEUR + UNITE (ISOLEMENT 96V) & VALIDATION VISUELLE */
@@ -166,7 +344,22 @@
   .insul-msg.ok { color: var(--ep-green); }
 
   /* BOUTONS */
-  .btn { background: var(--ep-blue); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: 0.15s; }
+  .btn {
+    background: var(--ep-blue);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: 0.15s;
+  }
   .btn:hover { background: #165B96; }
   .btn:disabled { opacity: 0.6; cursor: wait; }
   .btn-navy { background: var(--ep-navy); }
@@ -178,7 +371,15 @@
   .btn-sm { padding: 7px 12px; font-size: 12.5px; }
   .btn-red { background: #DC2626; padding: 6px 10px; font-size: 12px; }
 
-  .wizard-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ep-border); gap: 10px; }
+  .wizard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ep-border);
+    gap: 10px;
+  }
   .wizard-footer-btns { display: flex; gap: 10px; }
 
   /* TABLEAUX */
@@ -215,6 +416,30 @@
   .admin-box { background: var(--ep-blue-light); border: 1.5px solid var(--ep-blue); padding: 20px; border-radius: 8px; margin-top: 22px; }
   .login-box { max-width: 420px; margin: 50px auto; text-align: center; padding: 28px 22px; border: 1px solid var(--ep-border); border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
   .hidden { display: none !important; }
+
+  /* BOITE DE MESSAGE PERSONNALISEE (REMPLACE alert() ET confirm()) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-dialog {
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    border: 1px solid var(--ep-border);
+  }
+  .modal-title { font-size: 16px; font-weight: 700; color: var(--ep-navy); margin: 0 0 8px 0; }
+  .modal-body { font-size: 13.5px; color: var(--ep-text); white-space: pre-line; line-height: 1.45; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
   /* CONTENEURS D'IMPRESSION DEDIES */
   #printReportView, #printCertificateView { display: none; }
@@ -261,7 +486,7 @@
   @media print {
     @page { size: A4 portrait; margin: 8mm; }
     html, body { background: #fff !important; color: #0F172A !important; font-size: 11px; margin: 0 !important; padding: 0 !important; }
-    .topbar, .content-area, .scanner-modal, .no-print { display: none !important; }
+    .topbar, .content-area, .scanner-modal, .modal-backdrop, .no-print { display: none !important; }
 
     body.printing-report #printReportView { display: block !important; }
     body.printing-certificate #printCertificateView { display: block !important; page-break-after: avoid; }
@@ -325,13 +550,10 @@
 </head>
 <body>
 
-  <!-- BARRE SUPERIEURE MINIMALISTE -->
+  <!-- BARRE SUPERIEURE MINIMALISTE (SANS LOGO SVG) -->
   <header class="topbar no-print">
     <div class="topbar-left">
       <div class="brand-pill" onclick="goAdmin()">
-        <svg class="ep-logo-mini" viewBox="0 0 100 60" fill="none" stroke="#0A365C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M28 12 L10 30 L28 48 L48 30 L72 12 L90 30 L72 48 L52 30 Z"/>
-        </svg>
         <span>ePropulsion France</span>
       </div>
       <a href="https://www.epropulsion.fr" target="_blank" rel="noopener" class="brand-link" title="Visiter le site officiel ePropulsion France">epropulsion.fr ↗</a>
@@ -501,11 +723,11 @@
                GROUPE 1 : INSTALLATION & INFOS BATEAU (ETAPES 1 A 4)
                =============================================================== -->
 
-          <!-- ETAPE 1 : VESSEL & INSTALLATION INFO -->
+          <!-- ETAPE 1 : VESSEL & INSTALLATION INFO + VUES GENERALES DU NAVIRE -->
           <div class="step-section" data-step="1">
             <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
             <h2 class="card-title">1. Vessel & Installation Info</h2>
-            <p class="card-desc">Renseignez les caractéristiques du navire et le système de propulsion installé (champs obligatoires marqués *).</p>
+            <p class="card-desc">Renseignez les caractéristiques du navire, le système de propulsion installé et les vues générales du bateau.</p>
 
             <div class="section-label">Drive System</div>
             <div class="radio-cards" id="driveCards">
@@ -528,33 +750,36 @@
             <input type="hidden" id="driveSystem" value="Shaft">
 
             <div class="grid">
-              <div><label>Vessel Model *</label><input type="text" id="vesselModel"></div>
-              <div><label>Location (Port / Chantier) *</label><input type="text" id="location"></div>
-              <div><label>Make / Builder *</label><input type="text" id="makeBuilder"></div>
-              <div><label>Hull Type *</label><input type="text" id="hullType"></div>
+              <div><label>Vessel Model</label><input type="text" id="vesselModel"></div>
+              <div><label>Location (Port / Chantier)</label><input type="text" id="location"></div>
+              <div><label>Make / Builder</label><input type="text" id="makeBuilder"></div>
+              <div><label>Hull Type</label><input type="text" id="hullType"></div>
             </div>
 
             <div class="section-label">Dimensions & Déplacement du Navire</div>
             <div class="dims-grid">
-              <div><label>LOA (m) *</label><input type="number" inputmode="decimal" step="0.01" id="vesselLoa" placeholder="Ex: 11.50"></div>
+              <div><label>LOA (m)</label><input type="number" inputmode="decimal" step="0.01" id="vesselLoa" placeholder="Ex: 11.50"></div>
               <div><label>LWL (m)</label><input type="number" inputmode="decimal" step="0.01" id="vesselLwl" placeholder="Ex: 10.20"></div>
               <div><label>Beam (m)</label><input type="number" inputmode="decimal" step="0.01" id="vesselBeam" placeholder="Ex: 3.85"></div>
               <div><label>Draught (m)</label><input type="number" inputmode="decimal" step="0.01" id="vesselDraught" placeholder="Ex: 1.95"></div>
-              <div><label>Displacement (kg) *</label><input type="number" inputmode="decimal" step="1" id="vesselDisplacement" placeholder="Ex: 6800"></div>
+              <div><label>Displacement (kg)</label><input type="number" inputmode="decimal" step="1" id="vesselDisplacement" placeholder="Ex: 6800"></div>
             </div>
 
             <div class="grid">
-              <div><label>Fitted Prop (Size & Type) *</label><input type="text" id="fittedProp"></div>
+              <div><label>Fitted Prop (Size & Type)</label><input type="text" id="fittedProp"></div>
               <div><label>Original Propulsion System</label><input type="text" id="origProp"></div>
-              <div><label>Installer Name *</label><input type="text" id="installerName"></div>
-              <div><label>Installation Date *</label><input type="date" id="installDate"></div>
+              <div><label>Installer Name</label><input type="text" id="installerName"></div>
+              <div><label>Installation Date</label><input type="date" id="installDate"></div>
             </div>
+
+            <div class="section-label">Vues générales du navire</div>
+            <div id="generalBoatPhotosContainer"></div>
           </div>
 
           <!-- ETAPE 2 : SYSTEM INFO & SERIAL NUMBERS -->
           <div class="step-section hidden" data-step="2">
             <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
-            <h2 class="card-title">2. System Info & Serial Numbers *</h2>
+            <h2 class="card-title">2. System Info & Serial Numbers</h2>
             <p class="card-desc">Ajoutez chaque équipement et scannez ou saisissez son numéro de série (au moins le moteur et la batterie principale).</p>
 
             <div id="snDupWarning" class="dup-warning hidden">Attention : deux équipements portent le même numéro de série. Vérifiez les cases encadrées en rouge.</div>
@@ -565,15 +790,25 @@
             </button>
           </div>
 
-          <!-- ETAPE 3 : INSTALLATION MECANIQUE (FORMAT UNIFORME UNIQUEMENT) -->
+          <!-- ETAPE 3 : INSTALLATION MECANIQUE (1 A 17) -->
           <div class="step-section hidden" data-step="3">
             <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
-            <h2 class="card-title">3. Installation Mécanique & Bateau (1 à 13)</h2>
-            <p class="card-desc">Validez chaque point de contrôle, prenez une photo rapide et ajoutez un commentaire si nécessaire.</p>
+            <h2 class="card-title">3. Installation Mécanique (1 à 17)</h2>
+            <p class="card-desc">Sélectionnez une réponse (YES / NO / N/A) et joignez une photo pour chaque point (commentaire optionnel).</p>
 
-            <div id="mechChecksContainer"></div>
+            <div class="section-label">1. Réception & Environnement d'installation</div>
+            <div id="mechChecksEnvContainer"></div>
 
-            <label>Observations Générales Mécanique</label>
+            <div class="section-label">2. Fixation structurelle (mécanique & haute tension / énergie)</div>
+            <div id="mechChecksMountContainer"></div>
+
+            <div class="section-label">3. Montage & Réglages Moteur / Propulsion</div>
+            <div id="mechChecksPropContainer"></div>
+
+            <div class="section-label">4. Fluides & Contrôle d'étanchéité</div>
+            <div id="mechChecksFluidContainer"></div>
+
+            <label>Observations Générales Mécanique (optionnel)</label>
             <textarea id="installComments" rows="2"></textarea>
           </div>
 
@@ -581,7 +816,7 @@
           <div class="step-section hidden" data-step="4">
             <span class="card-group-pill">Groupe 1 • Installation & Infos Bateau</span>
             <h2 class="card-title">4. Plans & Manual</h2>
-            <p class="card-desc">Ajoutez les schémas électriques (obligatoire), plans mécaniques/3D et le manuel du bateau (classés dans <strong>02_Documents</strong> sur Drive).</p>
+            <p class="card-desc">Ajoutez les schémas électriques, plans mécaniques/3D et le manuel du bateau (classés dans <strong>02_Documents</strong> sur Drive).</p>
             <div id="docSectionsContainer"></div>
           </div>
 
@@ -589,28 +824,53 @@
                GROUPE 2 : INSTALLATION ELECTRIQUE (ETAPES 5 ET 6)
                =============================================================== -->
 
-          <!-- ETAPE 5 : TEST D'ISOLEMENT ET DE RESISTANCE -->
+          <!-- ETAPE 5 : RACCORDEMENT & INSTALLATION ELECTRIQUE (1 A 21) -->
           <div class="step-section hidden" data-step="5">
             <span class="card-group-pill" style="background:#DBEAFE; border-color:#93C5FD;">Groupe 2 • Installation Électrique</span>
-            <h2 class="card-title">5. Test d'isolement et de résistance</h2>
-            <p class="card-desc">Mesures obligatoires d'isolement 96V (&ge; 250 k&Omega;), continuité de terre (&lt; 1 &Omega;) et terminaison bus EPCAN avec preuves photo.</p>
+            <h2 class="card-title">5. Raccordement & Installation Électrique (1 à 21)</h2>
+            <p class="card-desc">Sélectionnez une réponse (YES / NO / N/A) et joignez une photo pour chaque point (commentaire optionnel).</p>
+
+            <div class="section-label">1. Cheminement, courbure</div>
+            <div id="elecChecksRoutingContainer"></div>
+
+            <div class="section-label">2. Coffrets & isolateur de batterie 96V</div>
+            <div id="elecChecksBoxesContainer"></div>
+
+            <div class="section-label">3. Batterie 12V, sectionneur & fusibles 12V</div>
+            <div id="elecChecksBat12Container"></div>
+
+            <div class="section-label">4. Mise à la terre & masse</div>
+            <div id="elecChecksGroundContainer"></div>
+
+            <div class="section-label">5. Réseau CAN, communications</div>
+            <div id="elecChecksCanContainer"></div>
+
+            <label>Observations Générales Électrique (optionnel)</label>
+            <textarea id="elecComments" rows="2"></textarea>
+          </div>
+
+          <!-- ETAPE 6 : TEST D'ISOLEMENT ET DE RESISTANCE (EN DERNIER DANS GROUPE 2) -->
+          <div class="step-section hidden" data-step="6">
+            <span class="card-group-pill" style="background:#DBEAFE; border-color:#93C5FD;">Groupe 2 • Installation Électrique</span>
+            <h2 class="card-title">6. Test d'isolement et de résistance</h2>
+            <p class="card-desc">Contrôle final de sécurité électrique avant mise sous tension : mesures d'isolement 96V (&ge; 250 k&Omega;) et continuité de terre (&lt; 1 &Omega;) avec preuves photo.</p>
             
-            <div class="section-label">Conditions ambiantes (Obligatoire)</div>
+            <div class="section-label">Conditions ambiantes</div>
             <div class="grid">
               <div>
-                <label>Température (°C) *</label>
+                <label>Température (°C)</label>
                 <input type="number" inputmode="decimal" step="0.1" id="ambientTemp" placeholder="Ex: 22">
               </div>
               <div>
-                <label>Humidité (%) *</label>
+                <label>Humidité (%)</label>
                 <input type="number" inputmode="decimal" step="1" id="ambientHumidity" placeholder="Ex: 55">
               </div>
             </div>
 
-            <div class="section-label">Tests d'isolement circuit 96V (Seuil minimum : 250 k&Omega; — Obligatoire)</div>
+            <div class="section-label">Tests d'isolement circuit 96V (Seuil minimum : 250 k&Omega;)</div>
             <div class="grid">
               <div>
-                <label>96V (+) / Terre (DC+ to Earth) *</label>
+                <label>96V (+) / Terre (DC+ to Earth)</label>
                 <div class="input-unit-group">
                   <input type="number" inputmode="decimal" step="0.01" id="insulPosVal" placeholder="Valeur" oninput="checkInsulationValues()">
                   <select id="insulPosUnit" onchange="checkInsulationValues()">
@@ -621,7 +881,7 @@
                 <div id="insulPosMsg" class="insul-msg"></div>
               </div>
               <div>
-                <label>96V (-) / Terre (DC- to Earth) *</label>
+                <label>96V (-) / Terre (DC- to Earth)</label>
                 <div class="input-unit-group">
                   <input type="number" inputmode="decimal" step="0.01" id="insulNegVal" placeholder="Valeur" oninput="checkInsulationValues()">
                   <select id="insulNegUnit" onchange="checkInsulationValues()">
@@ -633,40 +893,22 @@
               </div>
             </div>
 
-            <div class="section-label">Continuité de terre (&lt; 1 &Omega;) & Bus CAN (Obligatoire)</div>
+            <div class="section-label">Continuité de terre (&lt; 1 &Omega;)</div>
             <div class="grid">
               <div>
-                <label>Bus de terre général / Moteur (&Omega;) *</label>
+                <label>Bus de terre général / Moteur (&Omega;)</label>
                 <input type="number" inputmode="decimal" step="0.01" id="earthMotorTest" placeholder="Ex: 0.15" oninput="checkEarthValues()">
                 <div id="earthMotorMsg" class="insul-msg"></div>
               </div>
               <div>
-                <label>Bus de terre général / Batterie (&Omega;) *</label>
+                <label>Bus de terre général / Batterie (&Omega;)</label>
                 <input type="number" inputmode="decimal" step="0.01" id="earthBatTest" placeholder="Ex: 0.12" oninput="checkEarthValues()">
                 <div id="earthBatMsg" class="insul-msg"></div>
               </div>
             </div>
-            <div class="grid">
-              <div>
-                <label>EPCAN Termination (120&Omega; / 360&Omega;) *</label>
-                <select id="canTest"><option value="">-- Choisir --</option><option value="YES">YES</option><option value="NO">NO</option></select>
-              </div>
-            </div>
 
-            <div class="section-label">Preuves photo obligatoires des mesures & mise à la terre</div>
+            <div class="section-label">Preuves photo des mesures & mise à la terre</div>
             <div id="elecTestPhotosContainer"></div>
-          </div>
-
-          <!-- ETAPE 6 : CHECKLIST RACCORDEMENT & INSTALLATION ELECTRIQUE (1 A 10) -->
-          <div class="step-section hidden" data-step="6">
-            <span class="card-group-pill" style="background:#DBEAFE; border-color:#93C5FD;">Groupe 2 • Installation Électrique</span>
-            <h2 class="card-title">6. Raccordement & Installation Électrique (1 à 10)</h2>
-            <p class="card-desc">Validez chaque point de câblage haute/basse tension, ajoutez les photos justificatives et vos commentaires.</p>
-
-            <div id="elecChecksContainer"></div>
-
-            <label>Observations Générales Électrique</label>
-            <textarea id="elecComments" rows="2"></textarea>
           </div>
 
           <!-- ===============================================================
@@ -677,9 +919,9 @@
           <div class="step-section hidden" data-step="7">
             <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 3 • Commissioning Final</span>
             <h2 class="card-title">7. Power-On & Operation Check (1 à 16)</h2>
-            <p class="card-desc">Contrôles fonctionnels après mise sous tension du système eSSA.</p>
+            <p class="card-desc">Sélectionnez une réponse (YES / NO / N/A) et joignez une photo pour chaque point (commentaire optionnel).</p>
             <div id="powerChecksContainer"></div>
-            <label>Power-On Comments</label>
+            <label>Power-On Comments (optionnel)</label>
             <textarea id="powerComments" rows="2"></textarea>
           </div>
 
@@ -710,8 +952,8 @@
             <input type="hidden" id="seaModel" value="20">
 
             <div class="grid">
-              <div><label>Location / Wind (Kts) / Tide / Water Temp *</label><input type="text" id="seaConditions"></div>
-              <div><label>Sea Trial Date & Personnel *</label><input type="text" id="seaDatePers"></div>
+              <div><label>Location / Wind (Kts) / Tide / Water Temp</label><input type="text" id="seaConditions"></div>
+              <div><label>Sea Trial Date & Personnel</label><input type="text" id="seaDatePers"></div>
             </div>
 
             <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
@@ -749,7 +991,7 @@
               <svg id="seaTrialChart" viewBox="0 0 640 210" style="width:100%; height:auto; display:block;"></svg>
             </div>
 
-            <label>Sea Trial Comments</label>
+            <label>Sea Trial Comments (optionnel)</label>
             <textarea id="seaData" rows="2"></textarea>
           </div>
 
@@ -757,19 +999,19 @@
           <div class="step-section hidden" data-step="9">
             <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 3 • Commissioning Final</span>
             <h2 class="card-title">9. Handover & Signatures</h2>
-            <p class="card-desc">Validation de la prise en main avec le propriétaire (5 points obligatoires) et signatures électroniques.</p>
+            <p class="card-desc">Validation de la prise en main avec le propriétaire (réponse + photo par point) et signatures électroniques.</p>
             <div id="handoverChecksContainer"></div>
-            <label>Customer Comments</label>
+            <label>Customer Comments (optionnel)</label>
             <textarea id="customerComments" rows="2"></textarea>
 
             <div class="grid">
               <div>
-                <label>Installer Signature *</label>
+                <label>Installer Signature</label>
                 <canvas id="sigInstaller"></canvas>
                 <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearCanvas('sigInstaller')">Effacer</button>
               </div>
               <div>
-                <label>Customer Signature *</label>
+                <label>Customer Signature</label>
                 <canvas id="sigCustomer"></canvas>
                 <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearCanvas('sigCustomer')">Effacer</button>
               </div>
@@ -839,6 +1081,15 @@
     </div>
   </div>
 
+  <!-- BOITE DE DIALOGUE MODALE PERSONNALISEE (SANS alert() / confirm()) -->
+  <div id="customModalBackdrop" class="modal-backdrop hidden no-print">
+    <div class="modal-dialog">
+      <h4 class="modal-title" id="customModalTitle">Information</h4>
+      <div class="modal-body" id="customModalBody"></div>
+      <div class="modal-actions" id="customModalActions"></div>
+    </div>
+  </div>
+
   <!-- CONTENEURS D'IMPRESSION PDF -->
   <div id="printReportView"></div>
   <div id="printCertificateView"></div>
@@ -848,13 +1099,13 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  // 1. VOTRE MOT DE PASSE ADMIN
+  // 1. MOT DE PASSE ADMIN
   const ADMIN_PASSWORD = "ChangezMoi2026";
 
-  // 2. VOTRE URL GOOGLE APPS SCRIPT
+  // 2. URL GOOGLE APPS SCRIPT
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy3Gd589o9OkJOhHCMoKLsilfGZMD8kGgWIVW3uNZpob-SaLKvNXX32X6Xh7ikhkIw/exec";
 
-  // 3. VOTRE CONFIGURATION FIREBASE
+  // 3. CONFIGURATION FIREBASE
   const firebaseConfig = {
     apiKey: "AIzaSyBiNU1SuighjrYDKarEta5GmtPv8xQEryk",
     authDomain: "epropulsion-form.firebaseapp.com",
@@ -877,6 +1128,60 @@
   window.addEventListener('online', updateOnlineStatus);
   window.addEventListener('offline', updateOnlineStatus);
   updateOnlineStatus();
+
+  // Boîtes de dialogue non-bloquantes (remplacent alert() et confirm())
+  function showMessage(message, title = "Information") {
+    return new Promise((resolve) => {
+      const backdrop = document.getElementById('customModalBackdrop');
+      document.getElementById('customModalTitle').innerText = title;
+      document.getElementById('customModalBody').innerText = message;
+      const actions = document.getElementById('customModalActions');
+      actions.innerHTML = `<button type="button" class="btn btn-sm" id="modalOkBtn">OK</button>`;
+      backdrop.classList.remove('hidden');
+      document.getElementById('modalOkBtn').onclick = () => {
+        backdrop.classList.add('hidden');
+        resolve(true);
+      };
+    });
+  }
+
+  function showConfirm(message, title = "Confirmation") {
+    return new Promise((resolve) => {
+      const backdrop = document.getElementById('customModalBackdrop');
+      document.getElementById('customModalTitle').innerText = title;
+      document.getElementById('customModalBody').innerText = message;
+      const actions = document.getElementById('customModalActions');
+      actions.innerHTML = `
+        <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn">Annuler</button>
+        <button type="button" class="btn btn-sm" id="modalConfirmBtn">Confirmer</button>
+      `;
+      backdrop.classList.remove('hidden');
+      document.getElementById('modalCancelBtn').onclick = () => {
+        backdrop.classList.add('hidden');
+        resolve(false);
+      };
+      document.getElementById('modalConfirmBtn').onclick = () => {
+        backdrop.classList.add('hidden');
+        resolve(true);
+      };
+    });
+  }
+
+  window.copyToClipboard = (text, successMsg) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showMessage(successMsg, "Copié");
+    } catch (e) {
+      showMessage("Impossible de copier automatiquement : " + text, "Lien");
+    }
+    document.body.removeChild(ta);
+  };
 
   function esc(str) {
     return String(str || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -966,7 +1271,7 @@
     container.innerHTML = coAdminsList.map((adm, idx) => `
       <div class="admin-chip">
         <strong>${esc(adm.name)}</strong> (${esc(adm.email)})
-        <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px;" onclick="navigator.clipboard.writeText('${inviteLink}'); alert('Lien d\\'accès Admin copié !')">Copier lien</button>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px;" onclick="copyToClipboard('${inviteLink}', 'Lien d\\'accès Admin copié !')">Copier lien</button>
         <button type="button" class="btn btn-red" style="padding:3px 7px; font-size:11px;" onclick="removeCoAdmin(${idx})">Retirer</button>
       </div>
     `).join('');
@@ -975,7 +1280,7 @@
   window.inviteCoAdmin = async () => {
     const name = document.getElementById('coAdminName').value.trim();
     const email = document.getElementById('coAdminEmail').value.trim();
-    if (!name || !email) return alert("Veuillez renseigner le nom et l'e-mail de l'administrateur.");
+    if (!name || !email) return showMessage("Veuillez renseigner le nom et l'e-mail de l'administrateur.");
 
     coAdminsList.push({ name, email, invitedAt: new Date().toISOString() });
     await setDoc(doc(db, "settings", "admins"), { list: coAdminsList }, { merge: true });
@@ -994,7 +1299,7 @@
   };
 
   window.removeCoAdmin = async (idx) => {
-    if (!confirm("Retirer cet administrateur de la liste ?")) return;
+    if (!(await showConfirm("Retirer cet administrateur de la liste ?"))) return;
     coAdminsList.splice(idx, 1);
     await setDoc(doc(db, "settings", "admins"), { list: coAdminsList }, { merge: true });
     renderCoAdmins();
@@ -1080,7 +1385,7 @@
     modal.classList.remove('hidden');
 
     if (typeof Html5Qrcode === "undefined") {
-      alert("Le module caméra n'est pas disponible hors-ligne. Vous pouvez saisir le numéro manuellement.");
+      await showMessage("Le module caméra n'est pas disponible hors-ligne. Vous pouvez saisir le numéro manuellement.");
       closeScanner();
       return;
     }
@@ -1098,7 +1403,7 @@
         }
       );
     } catch (err) {
-      alert("Impossible d'accéder à la caméra : vérifiez les autorisations de votre navigateur.");
+      await showMessage("Impossible d'accéder à la caméra : vérifiez les autorisations de votre navigateur.");
       closeScanner();
     }
   };
@@ -1179,83 +1484,141 @@
   };
 
   // =========================================================================
-  // CONFIGURATION UNIFORME DES CHECKLISTS (FORMAT ENTOURE EN ROUGE)
+  // CONFIGURATION DES BLOCS PHOTO & CHECKLISTS
   // =========================================================================
 
-  // Partie A : Installation Mécanique & Bateau (1 à 13 — inclut vues générales au même format) -> Étape 3
+  // Vues générales du navire -> Étape 1 (Vessel & Info)
+  const generalBoatPhotos = [
+    { id: "boat_views", drivePrefix: "01_Vues_Exterieures_Bateau", label: "Vues extérieures du bateau", hint: "Vue de face, vue arrière, vue de côté et vue à 45°" },
+    { id: "helm_station", drivePrefix: "02_Poste_de_Pilotage", label: "Poste de pilotage", hint: "Vue d'ensemble du poste de barre et de la manette" }
+  ];
+
+  // Sous-sections de l'Installation Mécanique (1 à 17) -> Étape 3
+  const mechChecksEnvConfig = [
+    { text: "1. Conformité à la liste de colisage (Components match packing list) — Tous les composants sont présents et conformes.", drivePrefix: "Mech_01_Packing_List" },
+    { text: "2. Zone propre et sèche (Installed in clean dry area) — Emplacement exempt d'humidité stagnante, saletés ou projections.", drivePrefix: "Mech_02_Zone_Propre" },
+    { text: "3. Ventilation adéquate (Adequate ventilation) — Circulation d'air suffisante pour dissiper la chaleur des moteurs, batteries et chargeurs/convertisseurs.", drivePrefix: "Mech_03_Ventilation" }
+  ];
+
+  const mechChecksMountConfig = [
+    { text: "4. Fixation structurelle — Moteur (Structurally safe mounting — Moteur)", photoCat: "mech_mount_motor", drivePrefix: "Mech_04_Fixation_Moteur" },
+    { text: "5. Fixation structurelle — Batterie (Structurally safe mounting — Batterie)", photoCat: "bat_96v", drivePrefix: "10_Parc_Batteries_96V" },
+    { text: "6. Fixation structurelle — Isolateur de batterie 96V (Structurally safe mounting — 96V isolateur de batterie)", photoCat: "bat_isolator", drivePrefix: "09_Isolateur_Batterie" },
+    { text: "7. Fixation structurelle — Boîtes de distribution 96V (Structurally safe mounting — Boîtes de distribution 96V)", photoCat: "box_96v", drivePrefix: "08_BusBox_96V_Int_Ext" },
+    { text: "8. Fixation structurelle — Chargeurs, convertisseurs DC/DC et MPPT (Structurally safe mounting — Différents devices chargeur DC/DC MPPT)", photoCat: "chargers_dcdc", drivePrefix: "12_Chargeurs_DCDC_MPPT" },
+    { text: "9. Fixation structurelle — Tableaux 220V et isolateur galvanique (Structurally safe mounting — Tableaux 220V, galvanique)", photoCat: "box_220v", drivePrefix: "13_Boite_220V_AC_Ext_Int" },
+    { text: "10. Fixation structurelle — Prises de quai, sources et sélecteur de source (Structurally safe mounting — Prise, sources et sélecteur de source)", photoCat: "mech_mount_shore", drivePrefix: "Mech_10_Prises_Quai_Selecteur" }
+  ];
+
+  const mechChecksPropConfig = [
+    { text: "11. Alignement de l'arbre (Shaft aligned — I series)", photoCat: "motor_inboard", drivePrefix: "05_Moteur_Inboard" },
+    { text: "12. Hauteur de montage appropriée (Motor proper height — X series)", photoCat: "motor_outboard", drivePrefix: "04_Moteur_Hors_Bord" },
+    { text: "13. Écartement en double motorisation (Twin motors distance — X series)", photoCat: "mech_twin_motors", drivePrefix: "Mech_13_Twin_Motors" },
+    { text: "14. Dégagement pour direction et trim (Steering/Trim space — X series)", photoCat: "motor_pod", drivePrefix: "06_Moteur_Pod_Saildrive" },
+    { text: "15. Hélice et anode montées (Propeller & Anode fitted)", photoCat: "propeller_anode", drivePrefix: "09b_Helice_et_Anode" }
+  ];
+
+  const mechChecksFluidConfig = [
+    { text: "16. Niveaux d'huile et de liquide de refroidissement conformes (Oil / Coolant levels match)", drivePrefix: "Mech_16_Niveaux_Fluides" },
+    { text: "17. Absence de fuites potentielles (No potential leaks) — Vérification des raccords, durites, presse-étoupes et passages de coque/cloisons.", drivePrefix: "Mech_17_Absence_Fuites" }
+  ];
+
   const mechChecksConfig = [
-    { text: "1. Vues extérieures du bateau (face, arrière, côté et 45°)", required: true, photoCat: "boat_views", drivePrefix: "01_Vues_Exterieures_Bateau", photoRequiredIfYes: true },
-    { text: "2. Poste de pilotage et commandes", required: true, photoCat: "helm_station", drivePrefix: "02_Poste_de_Pilotage", photoRequiredIfYes: true },
-    { text: "3. Components match packing list", required: true },
-    { text: "4. Installed in clean dry area", required: true },
-    { text: "5. Structurally safe mounting (châssis moteur & parc batteries)", required: true, photoCat: "bat_96v", drivePrefix: "10_Parc_Batteries_96V", photoRequiredIfYes: true },
-    { text: "6. No potential leaks", required: true },
-    { text: "7. Oil / Coolant levels match", required: false },
-    { text: "8. Propeller & Anode fitted", required: true, photoCat: "propeller_anode", drivePrefix: "09b_Helice_et_Anode", photoRequiredIfYes: true },
-    { text: "9. Adequate ventilation", required: false },
-    { text: "10. Shaft aligned (I series)", required: false, photoCat: "motor_inboard", drivePrefix: "05_Moteur_Inboard", photoRequiredIfYes: true },
-    { text: "11. Motor proper height (X series)", required: false, photoCat: "motor_outboard", drivePrefix: "04_Moteur_Hors_Bord", photoRequiredIfYes: true },
-    { text: "12. Twin motors distance (X series)", required: false },
-    { text: "13. Steering/Trim space (X series)", required: false, photoCat: "motor_pod", drivePrefix: "06_Moteur_Pod_Saildrive", photoRequiredIfYes: true }
+    ...mechChecksEnvConfig,
+    ...mechChecksMountConfig,
+    ...mechChecksPropConfig,
+    ...mechChecksFluidConfig
   ];
 
-  // Preuves photo obligatoires pour les tests d'isolement & terre -> Étape 5
-  const elecTestPhotos = [
-    { id: "insul_meter_proof", drivePrefix: "15a_Preuve_Mesure_Isolement_96V", label: "Preuve photo : Mesure d'isolement 96V", hint: "Obligatoire : Photo claire de l'écran du mégohmmètre affichant les valeurs d'isolement", required: true },
-    { id: "earthing_sys", drivePrefix: "15_Systeme_Mise_a_la_Terre", label: "Preuve photo : Système de mise à la terre & Continuité (< 1 Ω)", hint: "Obligatoire : Busbar de terre, liaison terre batterie, terre moteur et plaque de masse", required: true }
+  // Sous-sections de Raccordement & Installation Électrique (1 à 21) -> Étape 5
+  const elecChecksRoutingConfig = [
+    { text: "1. Câbles de puissance conformes au schéma", photoCat: "hv_crimping", drivePrefix: "07_Sertissage_Cables_96V" },
+    { text: "2. Courbure des câbles inférieure à 45°", photoCat: "cable_bend_45", drivePrefix: "Elec_02_Courbure_Cables" },
+    { text: "3. Cheminement et attache des câbles", photoCat: "cable_routing", drivePrefix: "Elec_03_Cheminement_Attaches" }
   ];
 
-  // Partie B : Checklist Raccordement & Installation Électrique (1 à 10) -> Étape 6
+  const elecChecksBoxesConfig = [
+    { text: "4. Coffret Bus Box / 96V DC câblé et étanche (int. et photo de sertissage)", photoCat: "box_96v_wiring", drivePrefix: "08b_BusBox_96V_Sertissage" },
+    { text: "5. Intérieur et sertissage de l'isolateur de batterie", photoCat: "bat_isolator_inner", drivePrefix: "09c_Isolateur_Interieur_Sertissage" },
+    { text: "6. Connexions serrées au couple et isolateur de batterie monté", photoCat: "bat_isolator_torque", drivePrefix: "09d_Isolateur_Couple_Serrage" },
+    { text: "7. Coffret de distribution 220V intérieur", photoCat: "box_220v_inner", drivePrefix: "13b_Coffret_220V_Interieur" }
+  ];
+
+  const elecChecksBat12Config = [
+    { text: "8. Fixation et protection des bornes de la batterie 12V", photoCat: "bat_12v", drivePrefix: "11_Batterie_12V_Bornes" },
+    { text: "9. Tension normale batterie 12V", photoCat: "bat_12v_voltage", drivePrefix: "11b_Batterie_12V_Tension" },
+    { text: "10. Câblage et sertissage du sectionneur / coupe-circuit batterie 12V", photoCat: "bat_12v_switch", drivePrefix: "11c_Sectionneur_12V" },
+    { text: "11. Fusibles / protections 12V installés, calibrés et accessibles", photoCat: "bat_12v_fuse", drivePrefix: "11d_Fusibles_12V" },
+    { text: "12. Liaisons permanentes (hors sectionneur) protégées par fusible si prévues", photoCat: "bat_12v_perm", drivePrefix: "11e_Liaisons_Permanentes_12V" }
+  ];
+
+  const elecChecksGroundConfig = [
+    { text: "13. Bus bars de terre", photoCat: "ground_busbars", drivePrefix: "15b_Busbars_Terre" },
+    { text: "14. Point de mise à la terre du bateau", photoCat: "ground_hull_point", drivePrefix: "15c_Point_Terre_Bateau" },
+    { text: "15. Chaîne de terre batterie", photoCat: "ground_battery_chain", drivePrefix: "15d_Chaine_Terre_Batterie" },
+    { text: "16. Terre sur les différents équipements", photoCat: "ground_devices", drivePrefix: "15e_Terre_Equipements" }
+  ];
+
+  const elecChecksCanConfig = [
+    { text: "17. Câbles de communication connectés (réseau CAN, GPS, 4G)", photoCat: "can_network", drivePrefix: "14_Reseau_Noeuds_CAN_GPS_4G" },
+    { text: "18. Câbles parallèles CAN batterie", photoCat: "can_bat_parallel", drivePrefix: "14b_Cables_Paralleles_CAN" },
+    { text: "19. Vérification des bouchons de terminaison EPCAN", photoCat: "epcan_term", drivePrefix: "14c_Terminaison_EPCAN" },
+    { text: "20. Deux bouchons de terminaison CAN batterie", photoCat: "can_bat_term", drivePrefix: "14d_Terminaisons_CAN_Batterie" },
+    { text: "21. Absence de câbles de dérivation trop longs", photoCat: "can_drop_cables", drivePrefix: "14e_Longueur_Derivation_CAN" }
+  ];
+
   const elecChecksConfig = [
-    { text: "1. Power cables wired per drawing (sertissage 96V)", required: true, photoCat: "hv_crimping", drivePrefix: "07_Sertissage_Cables_96V", photoRequiredIfYes: true },
-    { text: "2. Bus Box / 96V DC enclosure wired & sealed (int. & ext.)", required: true, photoCat: "box_96v", drivePrefix: "08_BusBox_96V_Int_Ext", photoRequiredIfYes: true },
-    { text: "3. Communication cables connected (réseau CAN, GPS, 4G)", required: true, photoCat: "can_network", drivePrefix: "14_Reseau_Noeuds_CAN_GPS_4G", photoRequiredIfYes: true },
-    { text: "4. Connections torqued & Battery isolator fitted", required: true, photoCat: "bat_isolator", drivePrefix: "09_Isolateur_Batterie", photoRequiredIfYes: true },
-    { text: "5. Insulation/ground tests pass", required: true },
-    { text: "6. EPCAN terminator check", required: true },
-    { text: "7. No drop cables extended", required: false },
-    { text: "8. Battery CAN 2x terminators", required: true },
-    { text: "9. Battery CAN parallel cables", required: false },
-    { text: "10. 12V battery normal voltage & Cable bend < 45 deg", required: true, photoCat: "bat_12v", drivePrefix: "11_Batterie_12V_Fusible", photoRequiredIfYes: true }
+    ...elecChecksRoutingConfig,
+    ...elecChecksBoxesConfig,
+    ...elecChecksBat12Config,
+    ...elecChecksGroundConfig,
+    ...elecChecksCanConfig
+  ];
+
+  // Preuves photo pour les tests d'isolement & terre -> Étape 6
+  const elecTestPhotos = [
+    { id: "insul_meter_proof", drivePrefix: "15a_Preuve_Mesure_Isolement_96V", label: "Preuve photo : Mesure d'isolement 96V", hint: "Photo claire de l'écran du mégohmmètre affichant les valeurs d'isolement" },
+    { id: "earthing_sys", drivePrefix: "15_Systeme_Mise_a_la_Terre", label: "Preuve photo : Système de mise à la terre & Continuité (< 1 Ω)", hint: "Busbar de terre, liaison terre batterie, terre moteur et plaque de masse" }
   ];
 
   // Checklist Power-On (1 à 16) -> Étape 7
   const powerChecksConfig = [
-    { text: "1. Isolator & breakers ON", required: true },
-    { text: "2. No display errors", required: true },
-    { text: "3. Components visible in Display (Device List)", required: true, photoCat: "device_list", drivePrefix: "03_Device_List_Ecran", photoRequiredIfYes: true },
-    { text: "4. Latest software version", required: true, photoCat: "sw_version", drivePrefix: "03b_Version_Logicielle", photoRequiredIfYes: true },
-    { text: "5. GPS & 4G functioning", required: true },
-    { text: "6. Cooling system operational", required: false },
-    { text: "7. F/N/R shift operational", required: true },
-    { text: "8. Kill switch works", required: true },
-    { text: "9. Shore power charging (boîte 220V AC ext./int.)", required: false, photoCat: "box_220v", drivePrefix: "13_Boite_220V_AC_Ext_Int", photoRequiredIfYes: true },
-    { text: "10. Solar/Gen charging (chargeurs, DC-DC, MPPT)", required: false, photoCat: "chargers_dcdc", drivePrefix: "12_Chargeurs_DCDC_MPPT", photoRequiredIfYes: true },
-    { text: "11. DCDC power operational", required: false },
-    { text: "12. Fan / Water pump operational", required: false },
-    { text: "13. Steer/Trim max limit", required: false },
-    { text: "14. Steer/Trim full range (X)", required: false },
-    { text: "15. Turbo operation", required: false },
-    { text: "16. ePropulsion Link operational", required: true }
+    { text: "1. Isolator & breakers ON", drivePrefix: "Pwr_01_Isolator_Breakers" },
+    { text: "2. No display errors", drivePrefix: "Pwr_02_No_Display_Errors" },
+    { text: "3. Components visible in Display (Device List)", photoCat: "device_list", drivePrefix: "03_Device_List_Ecran" },
+    { text: "4. Latest software version", photoCat: "sw_version", drivePrefix: "03b_Version_Logicielle" },
+    { text: "5. GPS & 4G functioning", drivePrefix: "Pwr_05_GPS_4G" },
+    { text: "6. Cooling system operational", drivePrefix: "Pwr_06_Cooling" },
+    { text: "7. F/N/R shift operational", drivePrefix: "Pwr_07_FNR_Shift" },
+    { text: "8. Kill switch works", drivePrefix: "Pwr_08_Kill_Switch" },
+    { text: "9. Shore power charging (boîte 220V AC ext./int.)", photoCat: "pwr_box_220v", drivePrefix: "13c_Charge_Quai_220V" },
+    { text: "10. Solar/Gen charging (chargeurs, DC-DC, MPPT)", photoCat: "pwr_chargers_dcdc", drivePrefix: "12b_Charge_Solaire_DCDC" },
+    { text: "11. DCDC power operational", drivePrefix: "Pwr_11_DCDC_Power" },
+    { text: "12. Fan / Water pump operational", drivePrefix: "Pwr_12_Fan_Pump" },
+    { text: "13. Steer/Trim max limit", drivePrefix: "Pwr_13_Steer_Limit" },
+    { text: "14. Steer/Trim full range (X)", drivePrefix: "Pwr_14_Steer_Range" },
+    { text: "15. Turbo operation", drivePrefix: "Pwr_15_Turbo" },
+    { text: "16. ePropulsion Link operational", drivePrefix: "Pwr_16_ePropulsion_Link" }
   ];
 
   // Checklist Handover (1 à 5) -> Étape 9
   const handoverChecksConfig = [
-    { text: "1. Components explained", required: true },
-    { text: "2. Operation & maintenance explained", required: true },
-    { text: "3. Troubleshooting explained", required: true },
-    { text: "4. Manuals delivered", required: true },
-    { text: "5. Warranty policy explained", required: true }
+    { text: "1. Components explained", drivePrefix: "Handover_01_Components" },
+    { text: "2. Operation & maintenance explained", drivePrefix: "Handover_02_Maintenance" },
+    { text: "3. Troubleshooting explained", drivePrefix: "Handover_03_Troubleshooting" },
+    { text: "4. Manuals delivered", drivePrefix: "Handover_04_Manuals" },
+    { text: "5. Warranty policy explained", drivePrefix: "Handover_05_Warranty" }
   ];
 
   // Documents (Étape 4)
   const docCategories = [
-    { id: "elec_schema", drivePrefix: "Schema_Electrique", label: "1. Schémas électriques d'installation *", required: true },
-    { id: "mech_3d", drivePrefix: "Plan_Mecanique_3D", label: "2. Plans mécaniques & Fichiers 3D", required: false },
-    { id: "boat_manual", drivePrefix: "Manuel_Bateau", label: "3. Manuel du bateau / Documentation chantier", required: false }
+    { id: "elec_schema", drivePrefix: "Schema_Electrique", label: "1. Schémas électriques d'installation" },
+    { id: "mech_3d", drivePrefix: "Plan_Mecanique_3D", label: "2. Plans mécaniques & Fichiers 3D" },
+    { id: "boat_manual", drivePrefix: "Manuel_Bateau", label: "3. Manuel du bateau / Documentation chantier" }
   ];
 
   const allCategoriesMap = {};
+  generalBoatPhotos.forEach(p => { allCategoriesMap[p.id] = { drivePrefix: p.drivePrefix, label: p.label }; });
   elecTestPhotos.forEach(p => { allCategoriesMap[p.id] = { drivePrefix: p.drivePrefix, label: p.label }; });
   docCategories.forEach(d => { allCategoriesMap[d.id] = { drivePrefix: d.drivePrefix, label: d.label }; });
   mechChecksConfig.forEach((c, i) => {
@@ -1271,7 +1634,7 @@
     allCategoriesMap[cat] = { drivePrefix: c.drivePrefix || `PowerCheck_${i + 1}`, label: c.text };
   });
   handoverChecksConfig.forEach((c, i) => {
-    allCategoriesMap[`hnd_photo_${i}`] = { drivePrefix: `Handover_${i + 1}`, label: c.text };
+    allCategoriesMap[`hnd_photo_${i}`] = { drivePrefix: c.drivePrefix || `Handover_${i + 1}`, label: c.text };
   });
 
   // =========================================================================
@@ -1284,7 +1647,7 @@
       steps: [
         { num: 1, name: "Vessel & Info" },
         { num: 2, name: "System & S/N" },
-        { num: 3, name: "Install Mécanique (1-13)" },
+        { num: 3, name: "Install Mécanique (1-17)" },
         { num: 4, name: "Plans & Manual" }
       ]
     },
@@ -1292,8 +1655,8 @@
       title: "2. Installation Électrique",
       cssClass: "grp-elec",
       steps: [
-        { num: 5, name: "Test d'isolement & résistance" },
-        { num: 6, name: "Raccordement Électrique (1-10)" }
+        { num: 5, name: "Raccordement Électrique (1-21)" },
+        { num: 6, name: "Test d'isolement & résistance" }
       ]
     },
     {
@@ -1312,19 +1675,16 @@
   function isCheckPhotoMissing(item, prefix, idx) {
     const valEl = document.getElementById(`${prefix}_${idx}`);
     const ans = valEl ? valEl.value : "";
+    if (!ans || ans === "N/A") return false;
     const catId = item.photoCat || `${prefix}_photo_${idx}`;
-    const hasPhoto = projectFiles.some(f => f.cat === catId);
-
-    if (ans === "NO" && !hasPhoto) return true;
-    if (ans === "YES" && item.photoRequiredIfYes && !hasPhoto) return true;
-    return false;
+    return !projectFiles.some(f => f.cat === catId);
   }
 
   function isCheckListComplete(list, prefix) {
     for (let i = 0; i < list.length; i++) {
       const valEl = document.getElementById(`${prefix}_${i}`);
       const ans = valEl ? valEl.value : "";
-      if (list[i].required && !ans) return false;
+      if (!ans) return false;
       if (isCheckPhotoMissing(list[i], prefix, i)) return false;
     }
     return true;
@@ -1346,9 +1706,12 @@
     if (stepNum === 1) {
       const reqFields = ['vesselModel', 'location', 'makeBuilder', 'hullType', 'vesselLoa', 'vesselDisplacement', 'fittedProp', 'installerName', 'installDate'];
       const allFields = [...reqFields, 'vesselLwl', 'vesselBeam', 'vesselDraught', 'origProp'];
-      const anyCount = allFields.filter(val).length;
-      if (anyCount === 0) return 'empty';
-      return reqFields.every(val) ? 'complete' : 'partial';
+      const anyField = allFields.filter(val).length > 0;
+      const boatPhotosDone = generalBoatPhotos.every(p => projectFiles.some(f => f.cat === p.id));
+      const anyBoatPhoto = generalBoatPhotos.some(p => projectFiles.some(f => f.cat === p.id));
+
+      if (!anyField && !anyBoatPhoto) return 'empty';
+      return (reqFields.every(val) && boatPhotosDone) ? 'complete' : 'partial';
     }
     if (stepNum === 2) {
       const filledRows = serialItems.filter(it => (it.sn || "").trim() !== "");
@@ -1376,18 +1739,18 @@
       return hasSchema ? 'complete' : 'partial';
     }
     if (stepNum === 5) {
-      const fields = ['ambientTemp', 'ambientHumidity', 'insulPosVal', 'insulNegVal', 'earthMotorTest', 'earthBatTest', 'canTest'];
+      const checksDone = isCheckListComplete(elecChecksConfig, 'elec');
+      const anyCheck = hasAnyCheckActivity(elecChecksConfig, 'elec');
+      if (!anyCheck) return 'empty';
+      return checksDone ? 'complete' : 'partial';
+    }
+    if (stepNum === 6) {
+      const fields = ['ambientTemp', 'ambientHumidity', 'insulPosVal', 'insulNegVal', 'earthMotorTest', 'earthBatTest'];
       const count = fields.filter(val).length;
       const photosDone = elecTestPhotos.every(p => projectFiles.some(f => f.cat === p.id));
       const anyPhoto = elecTestPhotos.some(p => projectFiles.some(f => f.cat === p.id));
       if (count === 0 && !anyPhoto) return 'empty';
       return (count === fields.length && photosDone) ? 'complete' : 'partial';
-    }
-    if (stepNum === 6) {
-      const checksDone = isCheckListComplete(elecChecksConfig, 'elec');
-      const anyCheck = hasAnyCheckActivity(elecChecksConfig, 'elec');
-      if (!anyCheck) return 'empty';
-      return checksDone ? 'complete' : 'partial';
     }
     if (stepNum === 7) {
       const checksDone = isCheckListComplete(powerChecksConfig, 'pwr');
@@ -1473,12 +1836,13 @@
 
   function renderStandalonePhotoBlocks(list, containerId) {
     const el = document.getElementById(containerId);
+    if (!el) return;
     list.forEach(p => {
       el.innerHTML += `
         <div class="photo-req-block" id="block_${p.id}">
           <div class="photo-req-head">
             <div>
-              <div class="photo-req-title">${p.label} <span class="req-badge crit">Obligatoire</span></div>
+              <div class="photo-req-title">${p.label}</div>
               <div class="photo-req-hint">${p.hint}</div>
             </div>
           </div>
@@ -1490,24 +1854,21 @@
         </div>`;
     });
   }
+  renderStandalonePhotoBlocks(generalBoatPhotos, 'generalBoatPhotosContainer');
   renderStandalonePhotoBlocks(elecTestPhotos, 'elecTestPhotosContainer');
 
-  // FORMAT UNIFORME ENTOURE EN ROUGE : Question + Badge Obligatoire/Optionnel + Bouton Photo + Select + Commentaire
-  function renderUniformChecks(list, containerId, prefix) {
+  // FORMAT UNIFORME EPURE : Question + Bouton Photo + Select + Commentaire optionnel (SANS BADGES)
+  function renderUniformChecks(list, containerId, prefix, startIndex = 0) {
     const el = document.getElementById(containerId);
-    list.forEach((item, i) => {
+    if (!el) return;
+    list.forEach((item, offset) => {
+      const i = startIndex + offset;
       const catId = item.photoCat || `${prefix}_photo_${i}`;
-      const statusBadge = item.required
-        ? `<span class="req-badge crit">Obligatoire</span>`
-        : `<span class="req-badge opt">Optionnel</span>`;
-      const photoBadge = item.photoRequiredIfYes
-        ? `<span class="req-badge photo-req">📷 Photo requise</span>`
-        : ``;
 
       el.innerHTML += `
         <div class="check-card" id="card_${prefix}_${i}">
           <div class="check-card-top">
-            <div class="check-card-title">${item.text}${statusBadge}${photoBadge}</div>
+            <div class="check-card-title">${item.text}</div>
             <div class="check-card-controls no-print">
               <label class="photo-trigger-btn" id="pbtn_${prefix}_${i}" title="Prendre ou ajouter une photo">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -1523,7 +1884,7 @@
             </div>
           </div>
           <div class="check-comment-wrap no-print">
-            <input type="text" class="check-comment-input" id="${prefix}_com_${i}" placeholder="Commentaire / précision sur ce point..." oninput="markUnsaved()">
+            <input type="text" class="check-comment-input" id="${prefix}_com_${i}" placeholder="Commentaire (optionnel)..." oninput="markUnsaved()">
           </div>
           <div id="alert_${prefix}_${i}" class="check-alert-msg hidden no-print"></div>
           <div id="status_${catId}" class="upload-status no-print"></div>
@@ -1531,10 +1892,17 @@
         </div>`;
     });
   }
-  renderUniformChecks(mechChecksConfig, "mechChecksContainer", "mech");
-  renderUniformChecks(elecChecksConfig, "elecChecksContainer", "elec");
-  renderUniformChecks(powerChecksConfig, "powerChecksContainer", "pwr");
-  renderUniformChecks(handoverChecksConfig, "handoverChecksContainer", "hnd");
+  renderUniformChecks(mechChecksEnvConfig, "mechChecksEnvContainer", "mech", 0);
+  renderUniformChecks(mechChecksMountConfig, "mechChecksMountContainer", "mech", 3);
+  renderUniformChecks(mechChecksPropConfig, "mechChecksPropContainer", "mech", 10);
+  renderUniformChecks(mechChecksFluidConfig, "mechChecksFluidContainer", "mech", 15);
+  renderUniformChecks(elecChecksRoutingConfig, "elecChecksRoutingContainer", "elec", 0);
+  renderUniformChecks(elecChecksBoxesConfig, "elecChecksBoxesContainer", "elec", 3);
+  renderUniformChecks(elecChecksBat12Config, "elecChecksBat12Container", "elec", 7);
+  renderUniformChecks(elecChecksGroundConfig, "elecChecksGroundContainer", "elec", 12);
+  renderUniformChecks(elecChecksCanConfig, "elecChecksCanContainer", "elec", 16);
+  renderUniformChecks(powerChecksConfig, "powerChecksContainer", "pwr", 0);
+  renderUniformChecks(handoverChecksConfig, "handoverChecksContainer", "hnd", 0);
 
   window.onCheckSelectChange = () => {
     refreshAllCheckCardVisuals();
@@ -1543,7 +1911,7 @@
   };
 
   function refreshAllCheckCardVisuals() {
-    elecTestPhotos.forEach(p => {
+    [...generalBoatPhotos, ...elecTestPhotos].forEach(p => {
       const blk = document.getElementById(`block_${p.id}`);
       if (!blk) return;
       const hasPhoto = projectFiles.some(f => f.cat === p.id);
@@ -1583,20 +1951,11 @@
           plbl.innerText = "Photo";
         }
 
-        if (ans === "NO") {
-          if (filesCount === 0) {
-            card.classList.add('chk-missing-photo');
-            pbtn.classList.add('needs-photo');
-            alertEl.innerText = "Réponse NO : une photo justificative est obligatoire.";
-            alertEl.classList.remove('hidden');
-          } else {
-            card.classList.add('chk-complete');
-          }
-        } else if (ans === "YES") {
+        if (ans === "YES" || ans === "NO") {
           if (missingPhoto) {
             card.classList.add('chk-missing-photo');
             pbtn.classList.add('needs-photo');
-            alertEl.innerText = "Photo obligatoire manquante pour valider ce point.";
+            alertEl.innerText = "Une photo est nécessaire pour valider ce point.";
             alertEl.classList.remove('hidden');
           } else {
             card.classList.add('chk-complete');
@@ -1745,7 +2104,7 @@
       const file = files[i];
 
       if (file.size > 45 * 1024 * 1024) {
-        alert(`Le fichier "${file.name}" dépasse 45 Mo. Veuillez le compresser avant de l'envoyer.`);
+        await showMessage(`Le fichier "${file.name}" dépasse 45 Mo. Veuillez le compresser avant de l'envoyer.`);
         continue;
       }
 
@@ -1797,8 +2156,8 @@
           renderGalleries();
           await saveSingleFileToSubcollection(projectFiles[itemIndex]);
           await saveForm(null, true);
-        } else alert("Erreur Google Drive : " + result.message);
-      } catch (err) { alert("Erreur lors de l'envoi : " + err.message); }
+        } else await showMessage("Erreur Google Drive : " + result.message);
+      } catch (err) { await showMessage("Erreur lors de l'envoi : " + err.message); }
     }
     if (statusEl) {
       statusEl.innerText = "Fichier(s) enregistré(s) en HD sur Google Drive.";
@@ -1816,13 +2175,13 @@
       const statusBadge = p.uploading ? `<div style="font-size:10px; color:#D97706;">En attente Drive</div>` : `<div style="font-size:10px; color:#28A745;">Sur Drive (HD)</div>`;
 
       const previewHtml = p.type === 'image'
-        ? `<a ${linkAttr} title="Voir l'original HD sur Google Drive"><img src="${imgSrc}" alt="${p.name}"></a>`
+        ? `<a ${linkAttr} title="Voir l'original HD sur Google Drive"><img src="${imgSrc}" alt="${escAttr(p.name)}"></a>`
         : `<div class="doc-badge"><svg class="icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>DOCUMENT<br><a ${linkAttr} style="font-size:11px; color:#1E73BE;">Ouvrir sur Drive</a></div>`;
 
       target.innerHTML += `
         <div class="photo-card">
           ${previewHtml}
-          <div style="font-size:11px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${p.name}">${p.name}</div>
+          <div style="font-size:11px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escAttr(p.name)}">${p.name}</div>
           ${statusBadge}
           <button type="button" class="btn btn-red no-print" onclick="removeFile(${idx})">Retirer</button>
         </div>`;
@@ -1887,8 +2246,9 @@
       }
     }
     if (missingSteps.length > 0) {
-      const proceed = confirm(
-        `Certaines étapes obligatoires ou preuves photo sont encore incomplètes :\n\n• ${missingSteps.join('\n• ')}\n\nVoulez-vous sauvegarder en brouillon 'En cours' malgré tout ?`
+      const proceed = await showConfirm(
+        `Certaines étapes ou preuves photo sont encore incomplètes :\n\n• ${missingSteps.join('\n• ')}\n\nVoulez-vous sauvegarder en brouillon 'En cours' malgré tout ?`,
+        "Dossier incomplet"
       );
       if (!proceed) return;
       await saveForm("En cours", false);
@@ -1947,9 +2307,10 @@
       </table>`;
   }
 
-  function buildUniformCheckReportRows(list, prefix, useZipRelativePaths) {
+  function buildUniformCheckReportRows(list, prefix, useZipRelativePaths, startIndex = 0) {
     const g = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
-    return list.map((item, i) => {
+    return list.map((item, offset) => {
+      const i = startIndex + offset;
       const ans = g(`${prefix}_${i}`);
       const com = g(`${prefix}_com_${i}`);
       const catId = item.photoCat || `${prefix}_photo_${i}`;
@@ -1968,8 +2329,8 @@
               <div class="rpt-photo-cap">${esc(f.name)}</div>
             </div>`;
         }).join('') + `</div>`;
-      } else if ((ans === "YES" && item.photoRequiredIfYes) || ans === "NO") {
-        photosHtml = `<div style="font-size:10px; color:#DC2626; font-weight:600; margin-top:4px;">Preuve photo obligatoire manquante</div>`;
+      } else if (ans === "YES" || ans === "NO") {
+        photosHtml = `<div style="font-size:10px; color:#DC2626; font-weight:600; margin-top:4px;">Preuve photo manquante</div>`;
       }
 
       return `
@@ -1989,7 +2350,7 @@
       const files = projectFiles.filter(f => f.cat === p.id && f.type === 'image');
       let bodyHtml = "";
       if (files.length === 0) {
-        bodyHtml = `<div style="font-size:11px; color:#DC2626; font-weight:600; padding:6px;">Photo obligatoire manquante</div>`;
+        bodyHtml = `<div style="font-size:11px; color:#DC2626; font-weight:600; padding:6px;">Photo manquante</div>`;
       } else {
         bodyHtml = `<div class="rpt-inline-photos">` + files.map((f, fIdx) => {
           const safeFileName = `${p.drivePrefix}_${fIdx + 1}_${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
@@ -2074,15 +2435,29 @@
       </div>
 
       <div class="rpt-sec">
+        <div class="rpt-sec-title">Vues Générales du Navire & Poste de Pilotage</div>
+        ${buildStandalonePhotoReportHtml(generalBoatPhotos, useZipRelativePaths)}
+      </div>
+
+      <div class="rpt-sec">
         <div class="rpt-sec-title">Équipements & Numéros de Série</div>
         ${buildSerialTableHtml()}
       </div>
 
       <div>
-        <div class="rpt-sec-title">Installation Mécanique & Bateau (1 à 13) & Preuves Photo</div>
+        <div class="rpt-sec-title">Installation Mécanique (1 à 17) & Preuves Photo</div>
         <table class="rpt-table">
           <thead><tr><th>Point de contrôle mécanique & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
-          <tbody>${buildUniformCheckReportRows(mechChecksConfig, 'mech', useZipRelativePaths)}</tbody>
+          <tbody>
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">1. Réception & Environnement d'installation</td></tr>
+            ${buildUniformCheckReportRows(mechChecksEnvConfig, 'mech', useZipRelativePaths, 0)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">2. Fixation structurelle (mécanique & haute tension / énergie)</td></tr>
+            ${buildUniformCheckReportRows(mechChecksMountConfig, 'mech', useZipRelativePaths, 3)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">3. Montage & Réglages Moteur / Propulsion</td></tr>
+            ${buildUniformCheckReportRows(mechChecksPropConfig, 'mech', useZipRelativePaths, 10)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">4. Fluides & Contrôle d'étanchéité</td></tr>
+            ${buildUniformCheckReportRows(mechChecksFluidConfig, 'mech', useZipRelativePaths, 15)}
+          </tbody>
         </table>
         ${g('installComments') ? `<div style="margin-top:6px; font-size:11px;"><strong>Observations Générales Mécanique :</strong> ${esc(g('installComments'))}</div>` : ''}
       </div>
@@ -2092,8 +2467,28 @@
         <div style="border:1px solid #CBD5E1; padding:8px; border-radius:6px; background:#FAFCFF;">${docsListHtml}</div>
       </div>
 
-      <div class="rpt-sec" style="page-break-before: always;">
-        <div class="rpt-sec-title">Groupe 2 • Partie 1 : Test d'Isolement 96V & Continuité de Terre</div>
+      <div style="page-break-before: always;">
+        <div class="rpt-sec-title">Groupe 2 • Partie 1 : Raccordement & Installation Électrique (1 à 21)</div>
+        <table class="rpt-table" style="margin-bottom:10px;">
+          <thead><tr><th>Point de contrôle raccordement & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
+          <tbody>
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">1. Cheminement, courbure</td></tr>
+            ${buildUniformCheckReportRows(elecChecksRoutingConfig, 'elec', useZipRelativePaths, 0)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">2. Coffrets & isolateur de batterie 96V</td></tr>
+            ${buildUniformCheckReportRows(elecChecksBoxesConfig, 'elec', useZipRelativePaths, 3)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">3. Batterie 12V, sectionneur & fusibles 12V</td></tr>
+            ${buildUniformCheckReportRows(elecChecksBat12Config, 'elec', useZipRelativePaths, 7)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">4. Mise à la terre & masse</td></tr>
+            ${buildUniformCheckReportRows(elecChecksGroundConfig, 'elec', useZipRelativePaths, 12)}
+            <tr><td colspan="2" style="background:#EFF6FC; font-weight:700; color:#0A365C;">5. Réseau CAN, communications</td></tr>
+            ${buildUniformCheckReportRows(elecChecksCanConfig, 'elec', useZipRelativePaths, 16)}
+          </tbody>
+        </table>
+        ${g('elecComments') ? `<div style="margin-bottom:10px; font-size:11px;"><strong>Observations Générales Électrique :</strong> ${esc(g('elecComments'))}</div>` : ''}
+      </div>
+
+      <div class="rpt-sec" style="margin-top:16px;">
+        <div class="rpt-sec-title">Groupe 2 • Partie 2 : Test d'Isolement 96V & Continuité de Terre</div>
         <div class="rpt-grid" style="margin-bottom:10px;">
           <div class="rpt-field"><strong>Température ambiante :</strong> ${g('ambientTemp') ? esc(g('ambientTemp')) + ' °C' : '-'}</div>
           <div class="rpt-field"><strong>Humidité ambiante :</strong> ${g('ambientHumidity') ? esc(g('ambientHumidity')) + ' %' : '-'}</div>
@@ -2101,25 +2496,15 @@
           <div class="rpt-field"><strong>Isolement 96V (-) / Terre :</strong> ${negVal ? esc(negVal + ' ' + negUnit) + (negK < 250 ? ' <span class="pill-no">DÉFAUT &lt; 250kΩ</span>' : ' <span class="pill-yes">OK</span>') : '-'}</div>
           <div class="rpt-field"><strong>Terre Busbar / Moteur (&lt; 1Ω) :</strong> ${eMot ? esc(eMot) + ' Ω' + (parseFloat(eMot) >= 1 ? ' <span class="pill-no">DÉFAUT ≥ 1Ω</span>' : ' <span class="pill-yes">OK</span>') : '-'}</div>
           <div class="rpt-field"><strong>Terre Busbar / Batterie (&lt; 1Ω) :</strong> ${eBat ? esc(eBat) + ' Ω' + (parseFloat(eBat) >= 1 ? ' <span class="pill-no">DÉFAUT ≥ 1Ω</span>' : ' <span class="pill-yes">OK</span>') : '-'}</div>
-          <div class="rpt-field"><strong>Terminaison Bus CAN :</strong> ${formatAnswerPill(g('canTest'))}</div>
         </div>
         ${buildStandalonePhotoReportHtml(elecTestPhotos, useZipRelativePaths)}
-      </div>
-
-      <div>
-        <div class="rpt-sec-title">Groupe 2 • Partie 2 : Checklist Raccordement & Installation Électrique (1 à 10)</div>
-        <table class="rpt-table" style="margin-bottom:10px;">
-          <thead><tr><th>Point de contrôle raccordement & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
-          <tbody>${buildUniformCheckReportRows(elecChecksConfig, 'elec', useZipRelativePaths)}</tbody>
-        </table>
-        ${g('elecComments') ? `<div style="margin-bottom:10px; font-size:11px;"><strong>Observations Générales Électrique :</strong> ${esc(g('elecComments'))}</div>` : ''}
       </div>
 
       <div style="page-break-before: always;">
         <div class="rpt-sec-title">Groupe 3 • Commissioning Final : Power-On Check (1 à 16) & Preuves Photo</div>
         <table class="rpt-table">
           <thead><tr><th>Point de contrôle & Preuve visuelle</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
-          <tbody>${buildUniformCheckReportRows(powerChecksConfig, 'pwr', useZipRelativePaths)}</tbody>
+          <tbody>${buildUniformCheckReportRows(powerChecksConfig, 'pwr', useZipRelativePaths, 0)}</tbody>
         </table>
         ${g('powerComments') ? `<div style="margin-top:6px; font-size:11px;"><strong>Observations :</strong> ${esc(g('powerComments'))}</div>` : ''}
       </div>
@@ -2147,7 +2532,7 @@
         <div class="rpt-sec-title">Prise en Main, Signatures & Validation</div>
         <table class="rpt-table" style="margin-bottom:10px;">
           <thead><tr><th>Point de remise au client</th><th style="width:90px; text-align:center;">Statut</th></tr></thead>
-          <tbody>${buildUniformCheckReportRows(handoverChecksConfig, 'hnd', useZipRelativePaths)}</tbody>
+          <tbody>${buildUniformCheckReportRows(handoverChecksConfig, 'hnd', useZipRelativePaths, 0)}</tbody>
         </table>
         ${g('customerComments') ? `<div style="margin-bottom:8px; font-size:11px;"><strong>Commentaires Client :</strong> ${esc(g('customerComments'))}</div>` : ''}
         <div class="rpt-grid" style="margin-bottom:10px;">
@@ -2168,9 +2553,9 @@
     `;
   }
 
-  window.printClientReport = () => {
+  window.printClientReport = async () => {
     if (!currentProjectStatus.includes("Validé") && !isStrictAdmin()) {
-      return alert("Le rapport final sera disponible dès que le dossier aura été validé.");
+      return showMessage("Le rapport final sera disponible dès que le dossier aura été validé.");
     }
     document.getElementById('printReportView').innerHTML = buildFullReportHtml(false);
     document.body.classList.remove('printing-certificate');
@@ -2180,10 +2565,10 @@
 
   window.downloadProjectZip = async () => {
     if (!currentProjectStatus.includes("Validé") && !isStrictAdmin()) {
-      return alert("Le téléchargement de l'archive ZIP est disponible une fois le dossier validé.");
+      return showMessage("Le téléchargement de l'archive ZIP est disponible une fois le dossier validé.");
     }
     if (typeof JSZip === "undefined") {
-      return alert("La librairie ZIP n'a pas pu être chargée. Vérifiez votre connexion internet.");
+      return showMessage("La librairie ZIP n'a pas pu être chargée. Vérifiez votre connexion internet.");
     }
 
     const btn = document.getElementById('downloadZipBtn');
@@ -2276,7 +2661,7 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch (err) {
-      alert("Erreur lors de la création du fichier ZIP : " + err.message);
+      await showMessage("Erreur lors de la création du fichier ZIP : " + err.message);
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalHtml;
@@ -2287,7 +2672,7 @@
   // FONCTIONS ADMIN EXCLUSIVES : VALIDATION, RAPPORT PDF & CERTIFICAT FINAL
   // =========================================================================
   window.validateDossier = async () => {
-    if (!isStrictAdmin()) return alert("Accès refusé : réservé à l'administrateur.");
+    if (!isStrictAdmin()) return showMessage("Accès refusé : réservé à l'administrateur.");
     if (!document.getElementById('adminDate').value) {
       document.getElementById('adminDate').value = new Date().toISOString().split('T')[0];
     }
@@ -2297,7 +2682,7 @@
   };
 
   window.printFullReport = () => {
-    if (!isStrictAdmin()) return alert("Accès refusé : réservé à l'administrateur.");
+    if (!isStrictAdmin()) return showMessage("Accès refusé : réservé à l'administrateur.");
     document.getElementById('printReportView').innerHTML = buildFullReportHtml(false);
     document.body.classList.remove('printing-certificate');
     document.body.classList.add('printing-report');
@@ -2305,10 +2690,10 @@
   };
 
   // CERTIFICAT DE FIN DE COMMISSIONING VERROUILLE SUR 1 SEULE PAGE A4
-  window.printCertificate = () => {
-    if (!isStrictAdmin()) return alert("Accès refusé : le certificat de fin de commissioning est strictement réservé à l'administrateur.");
+  window.printCertificate = async () => {
+    if (!isStrictAdmin()) return showMessage("Accès refusé : le certificat de fin de commissioning est strictement réservé à l'administrateur.");
     if (!currentProjectStatus.includes("Validé")) {
-      if (!confirm("Ce dossier n'est pas encore marqué 'Validé & Terminé'. Voulez-vous quand même éditer le certificat ?")) return;
+      if (!(await showConfirm("Ce dossier n'est pas encore marqué 'Validé & Terminé'. Voulez-vous quand même éditer le certificat ?"))) return;
     }
 
     const g = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
@@ -2364,7 +2749,6 @@
               <div class="cert-row"><strong>Isolement 96V (-) / Terre :</strong> ${negVal ? esc(negVal + ' ' + negUnit) : 'Conforme'}</div>
               <div class="cert-row"><strong>Terre Busbar / Moteur :</strong> ${eMot ? esc(eMot) + ' Ω (< 1 Ω)' : 'Conforme (< 1 Ω)'}</div>
               <div class="cert-row"><strong>Terre Busbar / Batterie :</strong> ${eBat ? esc(eBat) + ' Ω (< 1 Ω)' : 'Conforme (< 1 Ω)'}</div>
-              <div class="cert-row"><strong>Terminaison Réseau CAN :</strong> ${esc(g('canTest') || 'YES')}</div>
               <div class="cert-row"><strong>Perf. Max (100%) :</strong> ${esc(maxSpeed)} Kts / ${esc(maxPower)} kW</div>
             </div>
           </div>
@@ -2404,7 +2788,7 @@
     if (document.getElementById('adminPwdInput').value === ADMIN_PASSWORD) {
       sessionStorage.setItem('isAdminAuth', 'true');
       initApp();
-    } else alert("Mot de passe incorrect.");
+    } else showMessage("Mot de passe incorrect.", "Erreur d'authentification");
   };
   window.logoutAdmin = () => { sessionStorage.removeItem('isAdminAuth'); location.reload(); };
 
@@ -2413,7 +2797,7 @@
     const name = customName || document.getElementById('newProjectName').value;
     const inst = templateData ? (templateData.installerName || "") : document.getElementById('newInstallerName').value;
     const email = templateData ? (templateData.installerEmail || "") : document.getElementById('newInstallerEmail').value;
-    if(!name) return alert("Entrez un nom de projet");
+    if(!name) return showMessage("Entrez un nom de projet.");
     const btn = document.getElementById('createProjBtn');
     btn.disabled = true; btn.innerText = "Création dossier Drive...";
 
@@ -2461,13 +2845,11 @@
   window.duplicateProject = async (sourceId) => {
     const found = allProjectsCache.find(p => p.id === sourceId);
     if (!found) return;
-    const newName = prompt("Nom du nouveau projet (copie de " + found.data.projectName + ") :", found.data.projectName + " (Copie)");
-    if (!newName) return;
-    await createProject(found.data, newName);
+    await createProject(found.data, found.data.projectName + " (Copie)");
   };
 
   window.deleteProject = async (id) => {
-    if(confirm("Supprimer ce projet de la liste ? (Le dossier Google Drive sera conservé par sécurité)")) {
+    if(await showConfirm("Supprimer ce projet de la liste ? (Le dossier Google Drive sera conservé par sécurité)", "Suppression de projet")) {
       await deleteDoc(doc(db, "projects", id));
       loadDashboard();
     }
@@ -2507,7 +2889,7 @@
         </td>
         <td>${data.status || 'Nouveau'}</td>
         <td style="display:flex; gap:5px; justify-content:center; flex-wrap:wrap; border:none;">
-          <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${linkInst}'); alert('Lien installateur / client copié !')" title="Copier le lien">
+          <button class="btn btn-outline btn-sm" onclick="copyToClipboard('${linkInst}', 'Lien installateur / client copié !')" title="Copier le lien">
             <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             Lien
           </button>
@@ -2662,7 +3044,7 @@
       }
       goToStep(1, false);
       markSaved();
-    } else alert("Projet introuvable. Vérifiez le lien.");
+    } else await showMessage("Projet introuvable. Vérifiez le lien.");
   }
 
   window.saveForm = async (newStatus, silent = false) => {
@@ -2687,15 +3069,15 @@
     try {
       await setDoc(doc(db, "projects", projectId), payload, { merge: true });
       markSaved();
-      if (!silent) alert("Enregistré avec succès !");
+      if (!silent) await showMessage("Enregistré avec succès !");
     } catch (e) {
-      if (!silent) alert("Erreur lors de la sauvegarde : " + e.message);
+      if (!silent) await showMessage("Erreur lors de la sauvegarde : " + e.message);
     }
   };
 
-  window.goAdmin = () => {
+  window.goAdmin = async () => {
     if (isStrictAdmin()) {
-      if (hasUnsavedChanges && !confirm("Vous avez des modifications non enregistrées. Quitter quand même vers la liste des projets ?")) {
+      if (hasUnsavedChanges && !(await showConfirm("Vous avez des modifications non enregistrées. Quitter quand même vers la liste des projets ?"))) {
         return;
       }
       hasUnsavedChanges = false;
