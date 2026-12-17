@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>ePropulsion France • Commissioning Portal</title>
+<title>ePropulsion • Commissioning Portal</title>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <style>
@@ -29,11 +29,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* ICONES VECTORIELLES MONOCHROMES */
+  /* VECTOR ICONS */
   .icon { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .icon-lg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 6px auto; display: block; }
 
-  /* BARRE SUPERIEURE MINIMALISTE */
+  /* TOP NAVIGATION BAR */
   .topbar {
     height: 60px;
     background: #fff;
@@ -72,7 +72,7 @@
   .page-title { font-size: 22px; font-weight: 600; color: var(--ep-text); margin: 0; word-break: break-word; }
   .page-subtitle { font-size: 13px; color: var(--ep-muted); margin: 4px 0 0 0; }
 
-  /* BANDEAU CLIENT DOSSIER VALIDE (RAPPORT & ZIP) */
+  /* VALIDATED DOSSIER BANNER (REPORT & ZIP) */
   .validated-banner {
     background: #F0FDF4;
     border: 1.5px solid var(--ep-green);
@@ -89,13 +89,13 @@
   .validated-banner-desc { font-size: 13px; color: #15803D; margin: 0; }
   .validated-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  /* COMPTEURS ADMIN */
+  /* ADMIN STATS */
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
   .stat-card { background: #fff; border: 1px solid var(--ep-border); border-radius: 8px; padding: 14px 18px; }
   .stat-label { font-size: 12px; color: var(--ep-muted); font-weight: 600; text-transform: uppercase; }
   .stat-val { font-size: 24px; font-weight: 700; color: var(--ep-navy); margin-top: 4px; }
 
-  /* LAYOUT WIZARD : 3 GRANDS GROUPES VISUELS A GAUCHE */
+  /* WIZARD LAYOUT: 5 GROUPS ON THE LEFT */
   .wizard-layout { display: flex; gap: 26px; align-items: flex-start; }
   .stepper { width: 265px; flex-shrink: 0; position: sticky; top: 76px; }
   .step-group-box {
@@ -106,11 +106,11 @@
     margin-bottom: 10px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.02);
   }
+  .step-group-box.grp-boat { border-left: 3.5px solid var(--ep-navy); }
+  .step-group-box.grp-mech { border-left: 3.5px solid #0284C7; }
   .step-group-box.grp-elec { border-left: 3.5px solid var(--ep-blue); }
   .step-group-box.grp-power { border-left: 3.5px solid var(--ep-orange); }
   .step-group-box.grp-final { border-left: 3.5px solid var(--ep-green); }
-  .step-group-box.grp-boat { border-left: 3.5px solid var(--ep-navy); }
-  .step-group-box.grp-mech { border-left: 3.5px solid #0284C7; }
   .step-group-header {
     font-size: 10.5px;
     font-weight: 800;
@@ -141,7 +141,7 @@
   .step-item:hover { background: rgba(30,115,190,0.06); color: var(--ep-text); }
   .step-item.active { background: var(--ep-blue-light); border-color: #BFDBFE; color: var(--ep-navy); font-weight: 700; }
 
-  /* PASTILLES DYNAMIQUES */
+  /* DYNAMIC STATUS CIRCLES */
   .step-circle {
     width: 23px;
     height: 23px;
@@ -174,7 +174,7 @@
   .legend-row { display: flex; align-items: center; gap: 5px; }
   .dot-mini { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-  /* BADGE DE GROUPE EN HAUT DE LA CARTE */
+  /* GROUP PILL AT TOP OF CARD */
   .card-group-pill {
     display: inline-block;
     font-size: 11px;
@@ -189,7 +189,7 @@
     border: 1px solid #BFDBFE;
   }
 
-  /* CARTE PRINCIPALE */
+  /* MAIN CARD */
   .card {
     background: #fff;
     border: 1px solid var(--ep-border);
@@ -213,10 +213,10 @@
     padding-bottom: 4px;
   }
 
-  /* GRILLE DIMENSIONS NAVIRE (5 CHAMPS SEPARES) */
+  /* VESSEL DIMENSIONS GRID */
   .dims-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
 
-  /* LIGNES STRUCTURÉES NUMEROS DE SERIE + SCANNER */
+  /* SERIAL NUMBER ROWS + SCANNER */
   .sn-row {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1.4fr auto;
@@ -234,12 +234,12 @@
   .sn-dup { border-color: var(--ep-red) !important; background: #FEF2F2 !important; color: #B91C1C !important; }
   .dup-warning { color: var(--ep-red); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
 
-  /* MODALE CAMERA SCANNER QR / CODE-BARRES */
+  /* QR / BARCODE SCANNER MODAL */
   .scanner-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
   .scanner-box { background: #fff; border-radius: 12px; padding: 18px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
   #qrReaderContainer { width: 100%; border-radius: 8px; overflow: hidden; margin: 12px 0; background: #000; }
 
-  /* FORMAT UNIFORME DE QUESTION (SANS BADGES OBLIGATOIRE/OPTIONNEL) */
+  /* UNIFORM CHECKLIST CARDS */
   .check-card {
     border: 1px solid var(--ep-border);
     border-radius: 8px;
@@ -288,7 +288,7 @@
   .check-comment-input:focus { background: #fff; border-color: var(--ep-blue); }
   .check-alert-msg { font-size: 11.5px; color: #B91C1C; font-weight: 600; margin-top: 5px; }
 
-  /* BLOCS PHOTO AUTONOMES (VUES GENERALES NAVIRE & PREUVES ISOLEMENT) */
+  /* STANDALONE PHOTO / DOC BLOCKS */
   .photo-req-block {
     border: 1px solid var(--ep-border);
     border-radius: 8px;
@@ -303,7 +303,7 @@
   .photo-req-title { font-weight: 700; font-size: 13.5px; color: var(--ep-navy); }
   .photo-req-hint { font-size: 12px; color: var(--ep-muted); margin-top: 3px; line-height: 1.35; }
 
-  /* CARTES DE SELECTION RADIO */
+  /* RADIO SELECTION CARDS */
   .radio-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .radio-card { border: 1.5px solid var(--ep-border); border-radius: 8px; padding: 14px; cursor: pointer; transition: 0.15s; background: #fff; }
   .radio-card:hover { border-color: #93C5FD; }
@@ -315,7 +315,7 @@
   .radio-card-sub { font-size: 12px; color: var(--ep-muted); margin: 4px 0 0 23px; }
   .radio-card-tag { font-size: 11.5px; color: var(--ep-blue); font-weight: 600; margin: 3px 0 0 23px; }
 
-  /* FORMULAIRES & GRILLES */
+  /* FORMS & GRIDS */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
   label { font-weight: 600; font-size: 12.5px; color: #334155; display: block; margin-top: 8px; }
   input, select, textarea {
@@ -331,7 +331,7 @@
   }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ep-blue); box-shadow: 0 0 0 3px rgba(30,115,190,0.12); }
 
-  /* GROUPE VALEUR + UNITE (ISOLEMENT 96V) & VALIDATION VISUELLE */
+  /* INSULATION VALUE + UNIT GROUP */
   .input-unit-group { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
   .input-unit-group input { flex: 1; margin-top: 0; }
   .input-unit-group select { width: 92px; margin-top: 0; font-weight: 600; flex-shrink: 0; }
@@ -341,7 +341,7 @@
   .insul-msg.fail { color: var(--ep-red); }
   .insul-msg.ok { color: var(--ep-green); }
 
-  /* BOUTONS */
+  /* BUTTONS */
   .btn {
     background: var(--ep-blue);
     color: #fff;
@@ -380,7 +380,7 @@
   }
   .wizard-footer-btns { display: flex; gap: 10px; }
 
-  /* TABLEAUX */
+  /* TABLES */
   table { width: 100%; border-collapse: collapse; margin-top: 12px; }
   th, td { border: 1px solid var(--ep-border); padding: 9px 8px; text-align: center; font-size: 13px; }
   th { background: #F8FAFC; color: #334155; font-weight: 600; }
@@ -389,23 +389,23 @@
   .sea-table input { padding: 6px 4px; text-align: center; margin: 0; font-size: 13px; min-width: 56px; }
   .calc-cell { background: var(--ep-blue-light); font-weight: 700; color: var(--ep-blue); white-space: nowrap; }
 
-  /* GRAPHIQUE ESSAIS EN MER */
+  /* SEA TRIAL CHART */
   .chart-box { margin-top: 18px; border: 1px solid var(--ep-border); border-radius: 8px; padding: 14px; background: #FAFCFF; }
   .chart-legend { display: flex; gap: 18px; font-size: 12px; font-weight: 600; margin-bottom: 8px; justify-content: flex-end; }
 
-  /* BARRE PROGRESSION */
+  /* PROGRESS BAR */
   .progress-wrap { background: #E2E8F0; border-radius: 10px; height: 18px; width: 100%; overflow: hidden; position: relative; min-width: 90px; }
   .progress-bar { background: var(--ep-green); height: 100%; transition: width 0.3s; }
   .progress-text { position: absolute; width: 100%; text-align: center; top: 0; left: 0; font-size: 11px; font-weight: 700; line-height: 18px; color: #0F172A; }
 
-  /* GALERIE PHOTOS & DOCS */
+  /* PHOTO & DOC GALLERY */
   .photo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; margin-top: 8px; }
   .photo-card { border: 1px solid var(--ep-border); padding: 5px; border-radius: 6px; text-align: center; background: #fff; }
   .photo-card img { width: 100%; height: 95px; object-fit: cover; border-radius: 4px; display: block; }
   .doc-badge { background: var(--ep-blue-light); color: var(--ep-blue); padding: 16px 8px; border-radius: 4px; font-weight: 700; font-size: 12px; border: 1px solid #BFDBFE; }
   .upload-status { font-size: 12px; color: #D97706; font-weight: 600; margin-top: 4px; }
 
-  /* GESTION CO-ADMINISTRATEURS */
+  /* CO-ADMINS */
   .admin-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .admin-chip { display: inline-flex; align-items: center; gap: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 6px 10px; border-radius: 6px; font-size: 12.5px; }
 
@@ -415,7 +415,7 @@
   .login-box { max-width: 420px; margin: 50px auto; text-align: center; padding: 28px 22px; border: 1px solid var(--ep-border); border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
   .hidden { display: none !important; }
 
-  /* BOITE DE MESSAGE PERSONNALISEE (REMPLACE alert() ET confirm()) */
+  /* CUSTOM MODAL DIALOG (NO alert() / confirm()) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -439,10 +439,68 @@
   .modal-body { font-size: 13.5px; color: var(--ep-text); white-space: pre-line; line-height: 1.45; margin-bottom: 16px; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-  /* CONTENEURS D'IMPRESSION DEDIES */
-  #printReportView, #printCertificateView { display: none; }
+  /* INSTALLER QUICK START GUIDE (ON-SCREEN) */
+  .guide-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ep-navy);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .guide-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .guide-rule-card {
+    background: #FAFCFF;
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .guide-rule-card strong { display: block; color: var(--ep-navy); font-size: 12.5px; margin-bottom: 4px; }
+  .guide-groups-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .guide-group-card {
+    background: #fff;
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .guide-group-card.grp-boat { border-left: 4px solid var(--ep-navy); }
+  .guide-group-card.grp-mech { border-left: 4px solid #0284C7; }
+  .guide-group-card.grp-elec { border-left: 4px solid var(--ep-blue); }
+  .guide-group-card.grp-power { border-left: 4px solid var(--ep-orange); }
+  .guide-group-card.grp-final { border-left: 4px solid var(--ep-green); grid-column: 1 / -1; }
+  .guide-group-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--ep-navy);
+    margin: 0 0 8px 0;
+  }
+  .guide-step-list { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ep-text); line-height: 1.45; }
+  .guide-step-list li { margin-bottom: 4px; }
+  .guide-step-list li strong { color: var(--ep-navy); }
+  .step-item.guide-nav-item { background: #F8FAFC; border: 1px solid var(--ep-border); margin-bottom: 10px; font-weight: 700; color: var(--ep-navy); }
+  .step-item.guide-nav-item .step-circle { background: var(--ep-navy); }
+  .step-item.guide-nav-item.active { background: var(--ep-blue-light); border-color: var(--ep-blue); }
 
-  /* OPTIMISATION RESPONSIVE TELEPHONE (MOBILE < 768px) */
+  /* PRINT CONTAINERS */
+  #printReportView, #printCertificateView, #printGuideView { display: none; }
+
+  /* MOBILE RESPONSIVE (< 768px) */
   @media(max-width: 768px) {
     .topbar { padding: 0 12px; height: 54px; }
     .topbar-left #breadcrumbText { font-size: 13px; }
@@ -462,7 +520,8 @@
 
     .card { padding: 16px 14px; border-radius: 8px; }
     .card-title { font-size: 16.5px; }
-    .grid, .stats-grid, .radio-cards { grid-template-columns: 1fr; gap: 10px; }
+    .grid, .stats-grid, .radio-cards, .guide-rules-grid, .guide-groups-grid { grid-template-columns: 1fr; gap: 10px; }
+    .guide-group-card.grp-final { grid-column: auto; }
     .dims-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     input, select, textarea { font-size: 16px; padding: 10px 12px; }
 
@@ -480,7 +539,7 @@
     .wizard-footer-btns .btn { width: 100%; padding: 12px; }
   }
 
-  /* STYLES D'IMPRESSION HAUTE QUALITE */
+  /* HIGH-QUALITY PRINT STYLES */
   @media print {
     @page { size: A4 portrait; margin: 8mm; }
     html, body { background: #fff !important; color: #0F172A !important; font-size: 11px; margin: 0 !important; padding: 0 !important; }
@@ -488,6 +547,84 @@
 
     body.printing-report #printReportView { display: block !important; }
     body.printing-certificate #printCertificateView { display: block !important; page-break-after: avoid; }
+    body.printing-guide #printGuideView { display: block !important; page-break-after: avoid; }
+
+    /* SINGLE A4 PAGE INSTALLER GUIDE */
+    .guide-print-frame {
+      border: 2px solid var(--ep-navy);
+      border-radius: 8px;
+      padding: 14px 18px;
+      height: 278mm;
+      max-height: 278mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .guide-print-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--ep-navy);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .guide-print-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .guide-print-rule {
+      background: #FAFCFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 9.8px;
+      line-height: 1.35;
+    }
+    .guide-print-rule strong { display: block; color: var(--ep-navy); font-size: 10.5px; margin-bottom: 3px; }
+    .guide-print-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      flex: 1;
+    }
+    .guide-print-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+    }
+    .guide-print-card.grp-boat { border-left: 4px solid var(--ep-navy); }
+    .guide-print-card.grp-mech { border-left: 4px solid #0284C7; }
+    .guide-print-card.grp-elec { border-left: 4px solid var(--ep-blue); }
+    .guide-print-card.grp-power { border-left: 4px solid var(--ep-orange); }
+    .guide-print-card.grp-final { border-left: 4px solid var(--ep-green); grid-column: 1 / -1; }
+    .guide-print-card-title {
+      font-size: 10.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ep-navy);
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+    .guide-print-list { margin: 0; padding-left: 14px; font-size: 9.8px; line-height: 1.38; color: #1E293B; }
+    .guide-print-list li { margin-bottom: 3px; }
+    .guide-print-footer {
+      border-top: 1.5px solid var(--ep-navy);
+      padding-top: 7px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: var(--ep-muted);
+    }
 
     .rpt-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--ep-navy); padding-bottom: 10px; margin-bottom: 16px; }
     .rpt-brand { font-size: 19px; font-weight: 800; color: var(--ep-navy); letter-spacing: 0.6px; }
@@ -505,7 +642,6 @@
     .rpt-table th { background: #F1F5F9; color: var(--ep-navy); border: 1px solid #CBD5E1; padding: 5px 6px; text-align: left; }
     .rpt-table td { border: 1px solid #CBD5E1; padding: 5px 6px; text-align: left; vertical-align: top; }
     .pill-yes { background: #DCFCE7; color: #166534; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; }
-    .pill-no { background: #FEE2E2; color: #991B1B; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; }
     .pill-na { background: #F1F5F9; color: #475569; font-weight: 600; padding: 2px 6px; border-radius: 4px; display: inline-block; }
     .rpt-comment-txt { font-size: 10px; color: #334155; font-style: italic; margin-top: 3px; }
 
@@ -514,7 +650,7 @@
     .rpt-photo-box img { width: 100%; height: 185px; object-fit: contain; background: #F8FAFC; display: block; }
     .rpt-photo-cap { font-size: 9px; color: var(--ep-muted); margin-top: 2px; }
 
-    /* CERTIFICAT VERROUILLE SUR 1 SEULE PAGE A4 */
+    /* SINGLE A4 PAGE CERTIFICATE */
     .cert-frame {
       border: 4px double var(--ep-navy);
       padding: 16px 22px;
@@ -548,102 +684,102 @@
 </head>
 <body>
 
-  <!-- BARRE SUPERIEURE MINIMALISTE -->
+  <!-- TOP NAVIGATION BAR -->
   <header class="topbar no-print">
     <div class="topbar-left">
       <span id="breadcrumbText" style="cursor:pointer;" onclick="goAdmin()">Commissioning</span>
     </div>
     <div class="topbar-right">
-      <span id="offlineIndicator" class="offline-badge hidden">Hors-Ligne</span>
+      <span id="offlineIndicator" class="offline-badge hidden">Offline</span>
       <button class="btn btn-outline btn-sm hidden" id="topSaveBtn" onclick="saveForm(null)">
         <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        <span id="topSaveLabel">Sauvegarder</span>
+        <span id="topSaveLabel">Save</span>
       </button>
       <div class="user-pill">
         <div class="user-avatar">EP</div>
-        <span id="userRoleLabel">Installateur</span>
+        <span id="userRoleLabel">Installer</span>
       </div>
     </div>
   </header>
 
   <main class="content-area">
 
-    <!-- ECRAN DE CONNEXION ADMIN -->
+    <!-- ADMIN LOGIN SCREEN -->
     <div id="loginScreen" class="login-box no-print">
-      <h2 style="margin-top:0; color:var(--ep-navy);">ePropulsion France • Admin</h2>
-      <p style="font-size:13px; color:var(--ep-muted);">Saisissez le mot de passe administrateur pour accéder au suivi des mises en service.</p>
-      <input type="password" id="adminPwdInput" placeholder="Mot de passe Admin" onkeypress="if(event.key==='Enter') checkAdminLogin()">
-      <button class="btn" style="width:100%; margin-top:14px;" onclick="checkAdminLogin()">Se connecter</button>
+      <h2 style="margin-top:0; color:var(--ep-navy);">ePropulsion • Admin Portal</h2>
+      <p style="font-size:13px; color:var(--ep-muted);">Enter the administrator password to access the commissioning dashboard.</p>
+      <input type="password" id="adminPwdInput" placeholder="Admin Password" onkeypress="if(event.key==='Enter') checkAdminLogin()">
+      <button class="btn" style="width:100%; margin-top:14px;" onclick="checkAdminLogin()">Sign In</button>
     </div>
 
-    <!-- VUE ADMIN -->
+    <!-- ADMIN DASHBOARD VIEW -->
     <div id="adminDashboard" class="hidden no-print">
       <div class="page-header">
         <div>
-          <h1 class="page-title">Tableau de suivi Commissioning • ePropulsion France</h1>
-          <p class="page-subtitle">Pilotez vos mises en service, invitez des administrateurs et délivrez les certificats finaux.</p>
+          <h1 class="page-title">Commissioning Dashboard • ePropulsion</h1>
+          <p class="page-subtitle">Manage commissioning dossiers, invite co-administrators, and issue final certificates.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="toggleInviteAdminBox()">+ Inviter un Administrateur</button>
-          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Déconnexion</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleInviteAdminBox()">+ Invite Administrator</button>
+          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Sign Out</button>
         </div>
       </div>
 
-      <!-- PANNEAU GESTION & INVITATION ADMINISTRATEURS -->
+      <!-- CO-ADMIN MANAGEMENT PANEL -->
       <div id="inviteAdminBox" class="card hidden" style="margin-bottom:20px; border-color:var(--ep-blue); background:var(--ep-blue-light);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="color:var(--ep-navy); font-size:15px;">Gestion & Invitation d'Administrateurs</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleInviteAdminBox()">Fermer</button>
+          <strong style="color:var(--ep-navy); font-size:15px;">Administrator Management & Invitations</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleInviteAdminBox()">Close</button>
         </div>
-        <p style="font-size:12.5px; color:var(--ep-muted); margin:0 0 12px 0;">Ajoutez un collègue ou responsable technique pour lui envoyer un lien d'accès administrateur direct par e-mail.</p>
+        <p style="font-size:12.5px; color:var(--ep-muted); margin:0 0 12px 0;">Add a colleague or technical manager to generate a direct administrator access link.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
           <div style="flex:1; min-width:160px;">
-            <label style="margin-top:0;">Nom de l'administrateur</label>
-            <input type="text" id="coAdminName" placeholder="Ex: Marc Laurent">
+            <label style="margin-top:0;">Administrator Name</label>
+            <input type="text" id="coAdminName" placeholder="e.g. Marc Laurent">
           </div>
           <div style="flex:1.5; min-width:200px;">
-            <label style="margin-top:0;">Adresse e-mail</label>
+            <label style="margin-top:0;">Email Address</label>
             <input type="email" id="coAdminEmail" placeholder="marc@epropulsion.fr">
           </div>
-          <button type="button" class="btn" onclick="inviteCoAdmin()">Ajouter & Envoyer l'invitation</button>
+          <button type="button" class="btn" onclick="inviteCoAdmin()">Add & Copy Invite Link</button>
         </div>
         <div id="coAdminList" class="admin-chip-list"></div>
       </div>
 
-      <!-- COMPTEURS SYNTHETIQUES -->
+      <!-- SUMMARY STATS -->
       <div class="stats-grid">
-        <div class="stat-card"><div class="stat-label">Total Projets</div><div class="stat-val" id="statTotal">0</div></div>
-        <div class="stat-card"><div class="stat-label">En cours / Attente</div><div class="stat-val" style="color:var(--ep-orange);" id="statPending">0</div></div>
-        <div class="stat-card"><div class="stat-label">Validés & Terminés</div><div class="stat-val" style="color:var(--ep-green);" id="statDone">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Projects</div><div class="stat-val" id="statTotal">0</div></div>
+        <div class="stat-card"><div class="stat-label">In Progress / Pending</div><div class="stat-val" style="color:var(--ep-orange);" id="statPending">0</div></div>
+        <div class="stat-card"><div class="stat-label">Validated & Complete</div><div class="stat-val" style="color:var(--ep-green);" id="statDone">0</div></div>
       </div>
 
-      <!-- CREATION NOUVEAU PROJET -->
+      <!-- CREATE NEW PROJECT -->
       <div class="card" style="margin-bottom:20px;">
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
           <div style="flex:2; min-width:200px;">
-            <label style="margin-top:0;">Nom du bateau / Client</label>
-            <input type="text" id="newProjectName" placeholder="Ex: Beneteau Oceanis 38 - M. Martin">
+            <label style="margin-top:0;">Vessel Name / Client</label>
+            <input type="text" id="newProjectName" placeholder="e.g. Beneteau Oceanis 38 - Mr. Martin">
           </div>
           <div style="flex:1; min-width:140px;">
-            <label style="margin-top:0;">Installateur</label>
-            <input type="text" id="newInstallerName" placeholder="Ex: Jean Dupont">
+            <label style="margin-top:0;">Installer</label>
+            <input type="text" id="newInstallerName" placeholder="e.g. John Doe">
           </div>
           <div style="flex:1.2; min-width:160px;">
-            <label style="margin-top:0;">Email installateur (optionnel)</label>
-            <input type="email" id="newInstallerEmail" placeholder="installateur@domaine.fr">
+            <label style="margin-top:0;">Installer Email (optional)</label>
+            <input type="email" id="newInstallerEmail" placeholder="installer@domain.com">
           </div>
-          <button class="btn" id="createProjBtn" onclick="createProject()">+ Créer Projet & Dossier Drive</button>
+          <button class="btn" id="createProjBtn" onclick="createProject()">+ Create Project & Drive Folder</button>
         </div>
       </div>
 
-      <!-- FILTRE & RECHERCHE -->
+      <!-- FILTER & SEARCH -->
       <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
-        <input type="text" id="searchProjectInput" style="flex:2; min-width:200px; margin:0;" placeholder="Rechercher un bateau, un ID ou un installateur..." oninput="filterProjects()">
+        <input type="text" id="searchProjectInput" style="flex:2; min-width:200px; margin:0;" placeholder="Search by vessel, project ID, or installer..." oninput="filterProjects()">
         <select id="filterStatusSelect" style="flex:1; min-width:160px; margin:0;" onchange="filterProjects()">
-          <option value="ALL">Tous les statuts</option>
-          <option value="En attente">En attente Installateur</option>
-          <option value="En cours">En cours</option>
-          <option value="Validé">Validé & Terminé</option>
+          <option value="ALL">All Statuses</option>
+          <option value="Pending">Pending Installer</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Validated">Validated & Complete</option>
         </select>
       </div>
 
@@ -651,10 +787,10 @@
         <table style="margin:0; min-width:650px;">
           <thead>
             <tr>
-              <th style="text-align:left; padding-left:16px;">Projet / Bateau</th>
-              <th>Installateur</th>
-              <th style="width:140px;">Remplissage</th>
-              <th>Statut</th>
+              <th style="text-align:left; padding-left:16px;">Project / Vessel</th>
+              <th>Installer</th>
+              <th style="width:140px;">Completion</th>
+              <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -663,23 +799,23 @@
       </div>
     </div>
 
-    <!-- VUE FORMULAIRE WIZARD (3 GRANDS GROUPES • 9 ETAPES) -->
+    <!-- WIZARD FORM VIEW (5 GROUPS • 12 STEPS) -->
     <div id="projectForm" class="hidden">
 
-      <!-- BANDEAU CLIENT LORSQUE LE DOSSIER EST VALIDE : ACCES RAPPORT & TELECHARGEMENT ZIP -->
+      <!-- CLIENT VALIDATED BANNER (REPORT & ZIP DOWNLOAD) -->
       <div id="clientValidatedBanner" class="validated-banner hidden no-print">
         <div>
-          <div class="validated-banner-title">Dossier de Commissioning Validé</div>
-          <p class="validated-banner-desc">Ce dossier est finalisé. Vous pouvez consulter le rapport de mise en service ou télécharger l'archive complète (rapport + photos + documents).</p>
+          <div class="validated-banner-title">Commissioning Dossier Validated</div>
+          <p class="validated-banner-desc">This commissioning dossier is finalized. You can view/print the full report or download the complete archive (report + photos + documents).</p>
         </div>
         <div class="validated-actions">
           <button type="button" class="btn btn-outline btn-sm" onclick="printClientReport()">
             <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            Voir / Imprimer le Rapport
+            View / Print Report
           </button>
           <button type="button" class="btn btn-green btn-sm" id="downloadZipBtn" onclick="downloadProjectZip()">
             <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Télécharger le dossier (.ZIP)
+            Download Dossier (.ZIP)
           </button>
         </div>
       </div>
@@ -687,154 +823,158 @@
       <div class="page-header no-print">
         <div>
           <h1 class="page-title" id="displayProjName">Installation & Commissioning Form</h1>
-          <p class="page-subtitle">ID Dossier : <strong id="displayProjId"></strong></p>
+          <p class="page-subtitle">Dossier ID: <strong id="displayProjId"></strong></p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="printInstallerGuide()">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Installer Guide (1-Page PDF)
+          </button>
           <a id="projectDriveLinkBtn" href="#" target="_blank" class="btn btn-green btn-sm hidden">
             <svg class="icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            Dossier Drive
+            Drive Folder
           </a>
-          <button class="btn btn-outline btn-sm" id="backAdminBtn" onclick="goAdmin()">← Liste projets</button>
+          <button class="btn btn-outline btn-sm" id="backAdminBtn" onclick="goAdmin()">← Project List</button>
         </div>
       </div>
 
       <div class="wizard-layout">
-        <!-- COLONNE GAUCHE : 3 GRANDS GROUPES VISUELS -->
+        <!-- LEFT SIDEBAR: 5 VISUAL GROUPS -->
         <div class="stepper no-print">
           <div id="stepperContainer"></div>
           <div class="legend-box">
-            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-green);"></span> Complet</div>
-            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-orange);"></span> En cours</div>
-            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-red);"></span> Vide</div>
+            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-green);"></span> Complete</div>
+            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-orange);"></span> In Progress</div>
+            <div class="legend-row"><span class="dot-mini" style="background:var(--ep-red);"></span> Empty</div>
           </div>
         </div>
 
-        <!-- CARTE CENTRALE DU FORMULAIRE -->
+        <!-- MAIN FORM CARD -->
         <div class="card">
 
           <!-- ===============================================================
-               GROUPE 1 : INFORMATION BATEAU (ETAPE 1)
+               STEP 0: INSTALLER QUICK START GUIDE (1-PAGE OVERVIEW & PDF)
                =============================================================== -->
-          <div class="step-section" data-step="1">
-            <span class="card-group-pill">Groupe 1 • Information Bateau</span>
-            <h2 class="card-title">1. Vessel & Installation Info</h2>
-            <p class="card-desc">Renseignez les caractéristiques du navire, l'installateur et les vues photographiques générales.</p>
-
-            <div class="section-label">Drive System</div>
-            <div class="radio-cards" id="driveCards">
-              <div class="radio-card selected" onclick="selectDrive('Shaft', this)">
-                <div class="radio-card-head"><span class="radio-dot"></span> Shaft (Ligne d'arbre)</div>
-                <div class="radio-card-sub">Inboard I-Series</div>
+          <div class="step-section" data-step="0">
+            <div class="guide-header-bar">
+              <div>
+                <span class="card-group-pill" style="background:var(--ep-navy); color:#fff; border-color:var(--ep-navy);">Installer Quick Start Guide</span>
+                <h2 class="card-title" style="margin-top:4px;">How to Complete This Commissioning Form</h2>
+                <p class="card-desc" style="margin-bottom:0;">1-page overview of the 5 commissioning phases, 12 steps, and validation rules.</p>
               </div>
-              <div class="radio-card" onclick="selectDrive('Pod', this)">
-                <div class="radio-card-head"><span class="radio-dot"></span> Pod Drive</div>
-                <div class="radio-card-sub">Pod Propulsion</div>
+              <button type="button" class="btn btn-navy btn-sm no-print" onclick="printInstallerGuide()">
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print / Save Guide (1-Page PDF)
+              </button>
+            </div>
+
+            <div class="guide-rules-grid">
+              <div class="guide-rule-card">
+                <strong>1. Status Indicators</strong>
+                <span style="color:var(--ep-red); font-weight:700;">● Red</span> = Empty step<br>
+                <span style="color:var(--ep-orange); font-weight:700;">● Orange</span> = In progress / missing photo<br>
+                <span style="color:var(--ep-green); font-weight:700;">● Green</span> = Complete &amp; compliant
               </div>
-              <div class="radio-card" onclick="selectDrive('Outboard', this)">
-                <div class="radio-card-head"><span class="radio-dot"></span> Outboard (Hors-bord)</div>
-                <div class="radio-card-sub">X-Series / Navy</div>
+              <div class="guide-rule-card">
+                <strong>2. Checklist &amp; Photo Rules</strong>
+                Select <strong>YES</strong> (mandatory photo evidence required) or <strong>N/A</strong> if not applicable to the vessel. Comments are optional.
+              </div>
+              <div class="guide-rule-card">
+                <strong>3. Auto-Save &amp; Thresholds</strong>
+                Progress auto-saves when changing steps. Critical limits: <strong>Insulation ≥ 250 kΩ</strong> and <strong>Earth &lt; 1 Ω</strong>.
               </div>
             </div>
-            <input type="hidden" id="driveSystem" value="Shaft">
 
-            <div class="grid">
-              <div><label>Modèle / Nom du navire</label><input type="text" id="vesselModel" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Port / Lieu d'installation</label><input type="text" id="location" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Constructeur (Make / Builder)</label><input type="text" id="makeBuilder" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Type de coque (Monocoque / Catamaran...)</label><input type="text" id="hullType" oninput="markUnsaved(); renderStepper();"></div>
+            <div class="guide-groups-grid">
+              <div class="guide-group-card grp-boat">
+                <div class="guide-group-title">1. Vessel Information (Steps 1–2)</div>
+                <ul class="guide-step-list">
+                  <li><strong>1. Vessel &amp; Info:</strong> Drive type, hull dimensions, propeller, installer info, and exterior/helm overview photos.</li>
+                  <li><strong>2. System &amp; S/N:</strong> Record all component models &amp; serial numbers (manual entry or built-in QR/barcode scanner).</li>
+                </ul>
+              </div>
+
+              <div class="guide-group-card grp-mech">
+                <div class="guide-group-title">2. Equipment Mounting (Steps 3–4)</div>
+                <ul class="guide-step-list">
+                  <li><strong>3. General Arrangement:</strong> Upload layout plans, mechanical drawings, or 3D vessel files.</li>
+                  <li><strong>4. Equipment Mounting:</strong> 19 mechanical checks covering environment, structural mounting, cable bend radius (&lt;45°), routing, alignment, and leak inspection.</li>
+                </ul>
+              </div>
+
+              <div class="guide-group-card grp-elec">
+                <div class="guide-group-title">3. Electrical Installation (Steps 5–7)</div>
+                <ul class="guide-step-list">
+                  <li><strong>5. Electrical Wiring:</strong> 15 checks covering 96V/220V crimping &amp; enclosures, 12V battery, earthing chain, and CAN bus.</li>
+                  <li><strong>6. Insulation &amp; Earth Test:</strong> Ambient temp/humidity, 96V (+)/(-) insulation (≥250 kΩ), motor/battery earth (&lt;1 Ω), and meter photos.</li>
+                  <li><strong>7. Electrical Diagrams:</strong> Upload single-line schematics, wiring diagrams, and CAN architecture.</li>
+                </ul>
+              </div>
+
+              <div class="guide-group-card grp-power">
+                <div class="guide-group-title">4. Power-On (Steps 8–9)</div>
+                <ul class="guide-step-list">
+                  <li><strong>8. Power-On Check:</strong> Isolator/breakers ON, no display errors, all devices visible in Device List, and latest firmware verified.</li>
+                  <li><strong>9. Operation Check:</strong> 12 functional checks (GPS/4G, cooling, F/N/R shift, kill switch, shore/solar charging, DC-DC, steering/trim, turbo, Link).</li>
+                </ul>
+              </div>
+
+              <div class="guide-group-card grp-final">
+                <div class="guide-group-title">5. Commissioning &amp; Handover (Steps 10–12)</div>
+                <ul class="guide-step-list">
+                  <li><strong>10. Sea Trial:</strong> Select rated power (12 / 20 / 40 kW) and record Outbound (Run A) &amp; Return 180° (Run B) from 0% to 100% throttle; averages and performance curves plot automatically.</li>
+                  <li><strong>11. Handover &amp; Sign:</strong> Confirm owner training checklist, collect Installer &amp; Customer electronic signatures, and click <em>Verify, Save &amp; Finalize</em>.</li>
+                  <li><strong>12. User Manual:</strong> Upload the vessel user manual and owner documentation to complete the dossier.</li>
+                </ul>
+              </div>
             </div>
-
-            <div class="section-label">Dimensions & Déplacement</div>
-            <div class="dims-grid">
-              <div><label>LOA (m)</label><input type="number" step="0.01" id="vesselLoa" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>LWL (m)</label><input type="number" step="0.01" id="vesselLwl" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Largeur / Beam (m)</label><input type="number" step="0.01" id="vesselBeam" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Tirant d'eau (m)</label><input type="number" step="0.01" id="vesselDraught" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Déplacement (kg)</label><input type="number" id="vesselDisplacement" oninput="markUnsaved(); renderStepper();"></div>
-            </div>
-
-            <div class="grid">
-              <div><label>Hélice installée (Fitted Propeller)</label><input type="text" id="fittedProp" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Hélice d'origine (si refit)</label><input type="text" id="origProp" oninput="markUnsaved();"></div>
-              <div><label>Nom de l'installateur</label><input type="text" id="installerName" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Date d'installation</label><input type="date" id="installDate" oninput="markUnsaved(); renderStepper();"></div>
-            </div>
-
-            <div class="section-label">Photos générales du navire</div>
-            <div id="generalBoatPhotosContainer"></div>
-
-            <label>Observations générales bateau (optionnel)</label>
-            <textarea id="installComments" rows="2" oninput="markUnsaved()"></textarea>
           </div>
 
           <!-- ===============================================================
-               GROUPE 2 : INSTALLATION MECANIQUE (ETAPES 2 & 3)
+               GROUP 1: VESSEL INFORMATION (STEPS 1 & 2)
                =============================================================== -->
-          <div class="step-section hidden" data-step="2">
-            <span class="card-group-pill" style="background:#E0F2FE; border-color:#BAE6FD; color:#0369A1;">Groupe 2 • Installation Mécanique</span>
-            <h2 class="card-title">2. System & Serial Numbers (S/N)</h2>
-            <p class="card-desc">Enregistrez les numéros de série de chaque composant (moteurs, batteries, contrôleurs) manuellement ou via le scanner QR.</p>
-            <div id="snDupWarning" class="dup-warning hidden">Attention : un numéro de série est saisi en double !</div>
-            <div id="serialListContainer"></div>
-            <button type="button" class="btn btn-outline btn-sm no-print" onclick="addSerialRow()">+ Ajouter un composant / S/N</button>
-          </div>
-
-          <div class="step-section hidden" data-step="3">
-            <span class="card-group-pill" style="background:#E0F2FE; border-color:#BAE6FD; color:#0369A1;">Groupe 2 • Installation Mécanique</span>
-            <h2 class="card-title">3. Installation Mécanique (1 à 17)</h2>
-            <p class="card-desc">Contrôlez chaque point mécanique et joignez une photo justificative pour chaque élément validé.</p>
-
-            <div class="section-label">Partie 1. Réception & Environnement d'installation</div>
-            <div id="mechChecksEnvContainer"></div>
-
-            <div class="section-label">Partie 2. Fixation structurelle</div>
+          <div class="step-section hidden" data-step="1">
+            <div class="section-label">Part 2. Structural Mounting & Cable Routing</div>
             <div id="mechChecksMountContainer"></div>
 
-            <div class="section-label">Partie 3. Montage & Réglages Moteur / Propulsion</div>
+            <div class="section-label">Part 3. Motor & Propulsion Assembly / Adjustments</div>
             <div id="mechChecksPropContainer"></div>
           </div>
 
-          <div class="step-section hidden" data-step="4">
-            <span class="card-group-pill" style="background:#E0F2FE; border-color:#BAE6FD; color:#0369A1;">Groupe 2 • Installation Mécanique</span>
-            <h2 class="card-title">4. Plans mécaniques</h2>
-            <p class="card-desc">Ajoutez les plans d'implantation, schémas mécaniques et fichiers 3D du bateau.</p>
-            <div id="docMechContainer"></div>
-          </div>
-
           <!-- ===============================================================
-               GROUPE 3 : INSTALLATION ELECTRIQUE (ETAPES 5, 6 & 7)
+               GROUP 3: ELECTRICAL INSTALLATION (STEPS 5, 6 & 7)
                =============================================================== -->
           <div class="step-section hidden" data-step="5">
-            <span class="card-group-pill">Groupe 3 • Installation Électrique</span>
-            <h2 class="card-title">5. Raccordement & Installation Électrique (1 à 17)</h2>
-            <p class="card-desc">Vérifiez le cheminement, les sertissages, la batterie 12V, la mise à la terre et le réseau CAN.</p>
+            <span class="card-group-pill">Group 3 • Electrical Installation</span>
+            <h2 class="card-title">5. Electrical Wiring & Installation</h2>
+            <p class="card-desc">Verify lug crimping, 96V/220V enclosures, 12V battery, earthing, and CAN network.</p>
 
-            <div class="section-label">Partie 1. Cheminement, courbure & coffrets 96V / 220V</div>
+            <div class="section-label">Part 1. Crimping & 96V / 220V Enclosures</div>
             <div id="elecChecksRoutingContainer"></div>
 
-            <div class="section-label">Partie 2. Batterie 12V</div>
+            <div class="section-label">Part 2. 12V Battery</div>
             <div id="elecChecksBat12Container"></div>
 
-            <div class="section-label">Partie 3. Mise à la terre & masse</div>
+            <div class="section-label">Part 3. Earthing & Bonding</div>
             <div id="elecChecksGroundContainer"></div>
 
-            <div class="section-label">Partie 4. Réseau CAN</div>
+            <div class="section-label">Part 4. CAN Network</div>
             <div id="elecChecksCanContainer"></div>
           </div>
 
           <div class="step-section hidden" data-step="6">
-            <span class="card-group-pill">Groupe 3 • Installation Électrique</span>
-            <h2 class="card-title">6. Test d'isolement & résistance de terre</h2>
-            <p class="card-desc">Renseignez les mesures d'isolement haute tension (≥ 250 kΩ) et de continuité de terre (&lt; 1 Ω) avec preuves photo.</p>
+            <span class="card-group-pill">Group 3 • Electrical Installation</span>
+            <h2 class="card-title">6. Insulation & Earth Resistance Test</h2>
+            <p class="card-desc">Record high-voltage insulation measurements (≥ 250 kΩ) and earth continuity (&lt; 1 Ω) with photo evidence.</p>
 
             <div class="grid">
-              <div><label>Température ambiante (°C)</label><input type="number" step="0.1" id="ambientTemp" oninput="markUnsaved(); renderStepper();"></div>
-              <div><label>Humidité relative (%)</label><input type="number" step="1" id="ambientHumidity" oninput="markUnsaved(); renderStepper();"></div>
+              <div><label>Ambient Temperature (°C)</label><input type="number" step="0.1" id="ambientTemp" oninput="markUnsaved(); renderStepper();"></div>
+              <div><label>Relative Humidity (%)</label><input type="number" step="1" id="ambientHumidity" oninput="markUnsaved(); renderStepper();"></div>
             </div>
 
             <div class="grid">
               <div>
-                <label>Isolement 96V (+) / Terre (min 250 kΩ)</label>
+                <label>96V (+) to Earth Insulation (min 250 kΩ)</label>
                 <div class="input-unit-group">
                   <input type="number" step="0.1" id="insulPosVal" oninput="markUnsaved(); checkInsulationValues();">
                   <select id="insulPosUnit" onchange="markUnsaved(); checkInsulationValues();">
@@ -845,7 +985,7 @@
                 <div class="insul-msg" id="insulPosMsg"></div>
               </div>
               <div>
-                <label>Isolement 96V (-) / Terre (min 250 kΩ)</label>
+                <label>96V (-) to Earth Insulation (min 250 kΩ)</label>
                 <div class="input-unit-group">
                   <input type="number" step="0.1" id="insulNegVal" oninput="markUnsaved(); checkInsulationValues();">
                   <select id="insulNegUnit" onchange="markUnsaved(); checkInsulationValues();">
@@ -859,50 +999,59 @@
 
             <div class="grid">
               <div>
-                <label>Résistance terre Moteur (max &lt; 1 Ω)</label>
+                <label>Motor Earth Resistance (max &lt; 1 Ω)</label>
                 <input type="number" step="0.01" id="earthMotorTest" oninput="markUnsaved(); checkEarthValues();">
                 <div class="insul-msg" id="earthMotorMsg"></div>
               </div>
               <div>
-                <label>Résistance terre Batterie (max &lt; 1 Ω)</label>
+                <label>Battery Earth Resistance (max &lt; 1 Ω)</label>
                 <input type="number" step="0.01" id="earthBatTest" oninput="markUnsaved(); checkEarthValues();">
                 <div class="insul-msg" id="earthBatMsg"></div>
               </div>
             </div>
 
-            <div class="section-label">Preuves photographiques des mesures</div>
+            <div class="section-label">Photographic Measurement Evidence</div>
             <div id="elecTestPhotosContainer"></div>
 
-            <label>Observations électriques (optionnel)</label>
+            <label>Electrical Remarks (optional)</label>
             <textarea id="elecComments" rows="2" oninput="markUnsaved()"></textarea>
           </div>
 
           <div class="step-section hidden" data-step="7">
-            <span class="card-group-pill">Groupe 3 • Installation Électrique</span>
-            <h2 class="card-title">7. Plans électriques</h2>
-            <p class="card-desc">Ajoutez les schémas unifilaires, plans de câblage 96V / 12V / 220V et architecture réseau CAN.</p>
+            <span class="card-group-pill">Group 3 • Electrical Installation</span>
+            <h2 class="card-title">7. Electrical Diagrams</h2>
+            <p class="card-desc">Upload single-line diagrams, 96V / 12V / 220V wiring schematics, and CAN network architecture.</p>
             <div id="docElecContainer"></div>
           </div>
 
           <!-- ===============================================================
-               GROUPE 4 : POWER-ON (ETAPE 8)
+               GROUP 4: POWER-ON (STEPS 8 & 9)
                =============================================================== -->
           <div class="step-section hidden" data-step="8">
-            <span class="card-group-pill" style="background:#FEF3C7; border-color:#FDE68A; color:#B45309;">Groupe 4 • Power-On</span>
-            <h2 class="card-title">8. Power-On & Operation Check (1 à 16)</h2>
-            <p class="card-desc">Sélectionnez une réponse (YES / NO / N/A) et joignez une photo pour chaque point (commentaire optionnel).</p>
+            <span class="card-group-pill" style="background:#FEF3C7; border-color:#FDE68A; color:#B45309;">Group 4 • Power-On</span>
+            <h2 class="card-title">8. Power-On Check</h2>
+            <p class="card-desc">Verify system power-up, display status, and software versions (YES / N/A + photo).</p>
             <div id="powerChecksContainer"></div>
-            <label>Power-On Comments (optionnel)</label>
+            <label>Power-On Comments (optional)</label>
             <textarea id="powerComments" rows="2" oninput="markUnsaved()"></textarea>
           </div>
 
-          <!-- ===============================================================
-               GROUPE 5 : COMMISSIONING (ETAPES 9, 10 & 11)
-               =============================================================== -->
           <div class="step-section hidden" data-step="9">
-            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 5 • Commissioning</span>
-            <h2 class="card-title">9. Sea Trial (Runs A & B - 0% to 100%)</h2>
-            <p class="card-desc">Sélectionnez la puissance nominale pour calculer automatiquement les moyennes aller/retour et tracer les courbes.</p>
+            <span class="card-group-pill" style="background:#FEF3C7; border-color:#FDE68A; color:#B45309;">Group 4 • Power-On</span>
+            <h2 class="card-title">9. Operation Check</h2>
+            <p class="card-desc">Verify each operational system function and attach supporting photo evidence.</p>
+            <div id="operationChecksContainer"></div>
+            <label>Operation Check Comments (optional)</label>
+            <textarea id="operationComments" rows="2" oninput="markUnsaved()"></textarea>
+          </div>
+
+          <!-- ===============================================================
+               GROUP 5: COMMISSIONING (STEPS 10, 11 & 12)
+               =============================================================== -->
+          <div class="step-section hidden" data-step="10">
+            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Group 5 • Commissioning</span>
+            <h2 class="card-title">10. Sea Trial (Runs A & B - 0% to 100%)</h2>
+            <p class="card-desc">Select rated motor power to automatically calculate outbound/return averages and plot performance curves.</p>
 
             <div class="section-label">Motor Series & Power</div>
             <div class="radio-cards" id="motorCards">
@@ -933,19 +1082,19 @@
               <table class="sea-table">
                 <thead>
                   <tr>
-                    <th rowspan="2">Gaz (%)</th>
-                    <th rowspan="2">Théorique</th>
-                    <th colspan="2">Run A (Aller)</th>
-                    <th colspan="2">Run B (Retour 180°)</th>
-                    <th colspan="3">Moyennes Calculées (A + B)</th>
+                    <th rowspan="2">Throttle (%)</th>
+                    <th rowspan="2">Theoretical</th>
+                    <th colspan="2">Run A (Outbound)</th>
+                    <th colspan="2">Run B (Return 180°)</th>
+                    <th colspan="3">Calculated Averages (A + B)</th>
                   </tr>
                   <tr>
-                    <th>Conso (kW)</th>
-                    <th>Vitesse (Kts)</th>
-                    <th>Conso (kW)</th>
-                    <th>Vitesse (Kts)</th>
-                    <th>Conso Moy.</th>
-                    <th>Vitesse Moy.</th>
+                    <th>Power (kW)</th>
+                    <th>Speed (Kts)</th>
+                    <th>Power (kW)</th>
+                    <th>Speed (Kts)</th>
+                    <th>Avg. Power</th>
+                    <th>Avg. Speed</th>
                     <th>kWh / NM</th>
                   </tr>
                 </thead>
@@ -955,90 +1104,90 @@
 
             <div class="chart-box">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                <strong style="font-size:13px; color:var(--ep-navy);">Courbes de performance (Puissance & Vitesse moyennes)</strong>
+                <strong style="font-size:13px; color:var(--ep-navy);">Performance Curves (Average Power & Speed)</strong>
                 <div class="chart-legend">
-                  <span style="color:var(--ep-blue);">— Puissance Moy. (kW)</span>
-                  <span style="color:var(--ep-green);">— Vitesse Moy. (Kts)</span>
+                  <span style="color:var(--ep-blue);">— Avg. Power (kW)</span>
+                  <span style="color:var(--ep-green);">— Avg. Speed (Kts)</span>
                 </div>
               </div>
               <svg id="seaTrialChart" viewBox="0 0 640 210" style="width:100%; height:auto; display:block;"></svg>
             </div>
 
-            <label>Sea Trial Comments (optionnel)</label>
+            <label>Sea Trial Comments (optional)</label>
             <textarea id="seaData" rows="2" oninput="markUnsaved()"></textarea>
           </div>
 
-          <div class="step-section hidden" data-step="10">
-            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 5 • Commissioning</span>
-            <h2 class="card-title">10. Handover & Signatures</h2>
-            <p class="card-desc">Validation de la prise en main avec le propriétaire (réponse + photo par point) et signatures électroniques.</p>
+          <div class="step-section hidden" data-step="11">
+            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Group 5 • Commissioning</span>
+            <h2 class="card-title">11. Handover & Signatures</h2>
+            <p class="card-desc">Confirm vessel handover with the owner (answer + photo per item) and collect electronic signatures.</p>
             <div id="handoverChecksContainer"></div>
 
-            <label>Customer Comments (optionnel)</label>
+            <label>Customer Comments (optional)</label>
             <textarea id="customerComments" rows="2" oninput="markUnsaved()"></textarea>
 
             <div class="grid">
               <div>
                 <label>Installer Signature</label>
                 <canvas id="sigInstaller"></canvas>
-                <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearCanvas('sigInstaller')">Effacer</button>
+                <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearCanvas('sigInstaller')">Clear</button>
               </div>
               <div>
                 <label>Customer Signature</label>
                 <canvas id="sigCustomer"></canvas>
-                <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearCanvas('sigCustomer')">Effacer</button>
+                <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearCanvas('sigCustomer')">Clear</button>
               </div>
             </div>
 
             <div class="no-print" style="margin-top:16px;">
               <button class="btn" style="width:100%;" onclick="finalizeInstaller()">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                Vérifier, Sauvegarder & Finaliser partie Installateur
+                Verify, Save & Finalize Installer Section
               </button>
             </div>
 
-            <!-- ENCADRE STRICTEMENT RESERVE A L'ADMINISTRATEUR AUTHENTIFIE -->
+            <!-- ADMIN-ONLY VALIDATION PANEL -->
             <div class="admin-box hidden" id="adminSection">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                <h3 style="margin:0; color:var(--ep-navy);">Validation Interne, Rapport PDF & Certificat Final (Accès Admin)</h3>
-                <span style="font-size:11px; font-weight:700; color:var(--ep-blue); background:#fff; padding:3px 8px; border-radius:4px; border:1px solid #BFDBFE;">MODE ADMINISTRATEUR</span>
+                <h3 style="margin:0; color:var(--ep-navy);">Internal Validation, PDF Report & Final Certificate (Admin Only)</h3>
+                <span style="font-size:11px; font-weight:700; color:var(--ep-blue); background:#fff; padding:3px 8px; border-radius:4px; border:1px solid #BFDBFE;">ADMIN MODE</span>
               </div>
-              <label>Notes de vérification interne / Observations techniques</label>
-              <textarea id="adminNotes" rows="3" placeholder="Ex: Dossier conforme, courbes d'essais validées, garantie activée..." oninput="markUnsaved()"></textarea>
-              <label>Date de validation officielle</label>
+              <label>Internal Review Notes / Technical Remarks</label>
+              <textarea id="adminNotes" rows="3" placeholder="e.g. Dossier compliant, sea trial curves validated, warranty activated..." oninput="markUnsaved()"></textarea>
+              <label>Official Validation Date</label>
               <input type="date" id="adminDate" oninput="markUnsaved()">
 
               <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
                 <button class="btn btn-green" onclick="validateDossier()">
                   <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                  1. Valider le dossier
+                  1. Validate Dossier
                 </button>
                 <button class="btn" onclick="printFullReport()">
                   <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                  2. Rapport PDF Complet (avec Photos)
+                  2. Full PDF Report (with Photos)
                 </button>
                 <button class="btn btn-navy" id="btnPrintCert" onclick="printCertificate()">
                   <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                  3. Certificat de fin de Commissioning
+                  3. Commissioning Certificate
                 </button>
                 <a id="adminDriveBtn" href="#" target="_blank" class="btn btn-outline">
                   <svg class="icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                  Dossier Drive
+                  Drive Folder
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="step-section hidden" data-step="11">
-            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Groupe 5 • Commissioning</span>
-            <h2 class="card-title">11. Manuel utilisateur</h2>
-            <p class="card-desc">Déposez le manuel utilisateur et la documentation remise au propriétaire du navire.</p>
+          <div class="step-section hidden" data-step="12">
+            <span class="card-group-pill" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">Group 5 • Commissioning</span>
+            <h2 class="card-title">12. User Manual</h2>
+            <p class="card-desc">Upload the vessel user manual and documentation delivered to the owner.</p>
             <div id="docCommContainer"></div>
           </div>
 
-          <!-- PIED DE NAVIGATION WIZARD -->
+          <!-- WIZARD NAVIGATION FOOTER -->
           <div class="wizard-footer no-print">
-            <span style="font-size:12.5px; color:var(--ep-muted);" id="stepIndicatorText">Step 1 of 11</span>
+            <span style="font-size:12.5px; color:var(--ep-muted);" id="stepIndicatorText">Step 1 of 12</span>
             <div class="wizard-footer-btns">
               <button type="button" class="btn btn-outline" id="prevStepBtn" onclick="changeStep(-1)">← BACK</button>
               <button type="button" class="btn" id="nextStepBtn" onclick="changeStep(1)">CONTINUE →</button>
@@ -1051,17 +1200,17 @@
 
   </main>
 
-  <!-- MODALE CAMERA SCANNER QR / CODE-BARRES -->
+  <!-- QR / BARCODE CAMERA SCANNER MODAL -->
   <div id="scannerModal" class="scanner-modal hidden no-print">
     <div class="scanner-box">
-      <h3 style="margin:0; color:var(--ep-navy);">Scanner le numéro de série</h3>
-      <p style="font-size:12.5px; color:var(--ep-muted); margin:4px 0 0 0;">Visez le QR code ou le code-barres de l'étiquette constructeur.</p>
+      <h3 style="margin:0; color:var(--ep-navy);">Scan Serial Number</h3>
+      <p style="font-size:12.5px; color:var(--ep-muted); margin:4px 0 0 0;">Point the camera at the manufacturer QR code or barcode label.</p>
       <div id="qrReaderContainer"></div>
-      <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeScanner()">Fermer la caméra</button>
+      <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeScanner()">Close Camera</button>
     </div>
   </div>
 
-  <!-- BOITE DE DIALOGUE MODALE PERSONNALISEE (SANS alert() / confirm()) -->
+  <!-- CUSTOM MODAL DIALOG (REPLACES alert() / confirm()) -->
   <div id="customModalBackdrop" class="modal-backdrop hidden no-print">
     <div class="modal-dialog">
       <h4 class="modal-title" id="customModalTitle">Information</h4>
@@ -1070,22 +1219,23 @@
     </div>
   </div>
 
-  <!-- CONTENEURS D'IMPRESSION PDF -->
+  <!-- DEDICATED PRINT CONTAINERS -->
   <div id="printReportView"></div>
   <div id="printCertificateView"></div>
+  <div id="printGuideView"></div>
 
 <!-- FIREBASE SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  // 1. MOT DE PASSE ADMIN
+  // 1. ADMIN PASSWORD
   const ADMIN_PASSWORD = "ChangezMoi2026";
 
-  // 2. URL GOOGLE APPS SCRIPT
+  // 2. GOOGLE APPS SCRIPT URL (GOOGLE DRIVE INTEGRATION)
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy3Gd589o9OkJOhHCMoKLsilfGZMD8kGgWIVW3uNZpob-SaLKvNXX32X6Xh7ikhkIw/exec";
 
-  // 3. CONFIGURATION FIREBASE
+  // 3. FIREBASE CONFIGURATION
   const firebaseConfig = {
     apiKey: "AIzaSyBiNU1SuighjrYDKarEta5GmtPv8xQEryk",
     authDomain: "epropulsion-form.firebaseapp.com",
@@ -1109,7 +1259,7 @@
   window.addEventListener('offline', updateOnlineStatus);
   updateOnlineStatus();
 
-  // Boîtes de dialogue non-bloquantes (remplacent alert() et confirm())
+  // Non-blocking modal dialogs (replaces alert() and confirm())
   function showMessage(message, title = "Information") {
     return new Promise((resolve) => {
       const backdrop = document.getElementById('customModalBackdrop');
@@ -1132,8 +1282,8 @@
       document.getElementById('customModalBody').innerText = message;
       const actions = document.getElementById('customModalActions');
       actions.innerHTML = `
-        <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn">Annuler</button>
-        <button type="button" class="btn btn-sm" id="modalConfirmBtn">Confirmer</button>
+        <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-sm" id="modalConfirmBtn">Confirm</button>
       `;
       backdrop.classList.remove('hidden');
       document.getElementById('modalCancelBtn').onclick = () => {
@@ -1156,9 +1306,9 @@
     ta.select();
     try {
       document.execCommand('copy');
-      showMessage(successMsg, "Copié");
+      showMessage(successMsg, "Copied");
     } catch (e) {
-      showMessage("Impossible de copier automatiquement : " + text, "Lien");
+      showMessage("Unable to copy automatically: " + text, "Link");
     }
     document.body.removeChild(ta);
   };
@@ -1171,6 +1321,10 @@
     return String(str || "").replace(/"/g, "&quot;");
   }
 
+  function isStatusValidated(st) {
+    return st === 'Validated' || st === 'Validé';
+  }
+
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   let projectFiles = [];
@@ -1179,7 +1333,7 @@
   let allProjectsCache = [];
   let activeProjectId = null;
   let currentProjectName = "";
-  let currentProjectStatus = "En cours";
+  let currentProjectStatus = "In Progress";
   let currentStep = 1;
   let hasUnsavedChanges = false;
   let html5QrCode = null;
@@ -1214,7 +1368,7 @@
     const btn = document.getElementById('topSaveBtn');
     const lbl = document.getElementById('topSaveLabel');
     if (btn) btn.classList.add('btn-unsaved');
-    if (lbl) lbl.innerText = "Sauvegarder *";
+    if (lbl) lbl.innerText = "Save *";
   }
 
   function markSaved() {
@@ -1222,110 +1376,113 @@
     const btn = document.getElementById('topSaveBtn');
     const lbl = document.getElementById('topSaveLabel');
     if (btn) btn.classList.remove('btn-unsaved');
-    if (lbl) lbl.innerText = "Sauvegarder";
+    if (lbl) lbl.innerText = "Save";
   }
 
   window.addEventListener('beforeunload', (e) => {
     if (hasUnsavedChanges && activeProjectId) {
       e.preventDefault();
-      e.returnValue = "Vous avez des modifications non enregistrées.";
+      e.returnValue = "You have unsaved changes.";
       return e.returnValue;
     }
   });
 
   // =========================================================================
-  // CONFIGURATION DES QUESTIONS & SECTIONS
+  // QUESTIONS & SECTIONS CONFIGURATION (5 GROUPS • 12 STEPS)
   // =========================================================================
   const generalBoatPhotos = [
-    { id: "boat_views", label: "Vues extérieures du bateau", hint: "Vue de face, vue arrière, vue de côté et vue à 45°" },
-    { id: "helm_station", label: "Poste de pilotage", hint: "Vue d'ensemble du poste de barre et de la manette" }
+    { id: "boat_views", label: "Exterior Vessel Views", hint: "Bow, stern, profile, and 45° angle views" },
+    { id: "helm_station", label: "Helm Station", hint: "Overview of the helm station and throttle control" }
   ];
 
   const elecTestPhotos = [
-    { id: "insul_meter_proof", label: "Preuve photo : Mesure d'isolement 96V", hint: "Photo de l'écran du mégohmmètre" },
-    { id: "earthing_sys", label: "Preuve photo : Système de mise à la terre (< 1 Ω)", hint: "Busbar de terre, terre batterie, terre moteur et plaque de masse" }
+    { id: "insul_meter_proof", label: "Photo Evidence: 96V Insulation Measurement", hint: "Photo of the megohmmeter display" },
+    { id: "earthing_sys", label: "Photo Evidence: Earthing System (< 1 Ω)", hint: "Earth busbar, battery earth, motor earth, and earthing plate" }
   ];
 
   const docCategories = [
-    { id: "mech_3d", label: "Plans d'implantation, Plans mécaniques & Fichiers 3D", hint: "Plans d'implantation moteur/batteries, schémas mécaniques ou fichiers 3D (PDF, DWG, STEP...)" },
-    { id: "elec_schema", label: "Plans d'installation électrique", hint: "Schémas unifilaires, câblage 96V / 12V / 220V et réseau CAN (PDF, images...)" },
-    { id: "boat_manual", label: "Manuel utilisateur", hint: "Manuel utilisateur du bateau et documentation remise au propriétaire (PDF...)" }
+    { id: "mech_3d", label: "General Arrangement, Mechanical Drawings & 3D Files", hint: "Motor/battery layout plans, mechanical drawings, or 3D files (PDF, DWG, STEP...)" },
+    { id: "elec_schema", label: "Electrical Installation Diagrams", hint: "Single-line diagrams, 96V / 12V / 220V wiring, and CAN network (PDF, images...)" },
+    { id: "boat_manual", label: "User Manual", hint: "Vessel user manual and documentation handed over to the owner (PDF...)" }
   ];
 
   const mechChecksEnv = [
-    "1. Conformité à la liste de colisage — Tous les composants sont présents et conformes.",
-    "2. Zone propre et sèche — Emplacement exempt d'humidité stagnante, saletés ou projections.",
-    "3. Ventilation adéquate — Circulation d'air suffisante pour dissiper la chaleur des moteurs, batteries et chargeurs/convertisseurs."
+    "1. Packing List Compliance — All components are present and match the packing list.",
+    "2. Clean & Dry Area — Installation area is free from standing water, dirt, or spray.",
+    "3. Adequate Ventilation — Sufficient airflow to dissipate heat from motors, batteries, and chargers/converters."
   ];
 
   const mechChecksMount = [
-    "4. Fixation structurelle — Moteur",
-    "5. Fixation structurelle — Batterie 96V et 12V",
-    "6. Fixation structurelle — Isolateur de batterie 96V",
-    "7. Fixation structurelle — Boîtes de distribution 96V",
-    "8. Fixation structurelle — Tableaux 220V et isolateur galvanique",
-    "9. Fixation structurelle — Prises, sources et sélecteur de source",
-    "10. Fixation structurelle — Chargeurs, convertisseurs DC/DC AC/DC et MPPT"
+    "4. Structural Mounting — Motor",
+    "5. Structural Mounting — 96V and 12V Batteries",
+    "6. Structural Mounting — 96V Battery Isolator",
+    "7. Structural Mounting — 96V Distribution Boxes",
+    "8. Structural Mounting — 220V Panels and Galvanic Isolator",
+    "9. Structural Mounting — Shore Sockets, Power Sources, and Source Selector",
+    "10. Structural Mounting — Chargers, DC/DC, AC/DC Converters, and MPPT",
+    "11. Cable Bend Radius Less Than 45° — Cable tray / routing photo",
+    "12. Cable Routing & Securing — Cable tray / routing photo"
   ];
 
   const mechChecksProp = [
-    "11. Alignement de l'arbre et Accouplement Moteur inboard",
-    "12. Hauteur de montage appropriée Moteur hors-bord plaque Anti-cavitation",
-    "13. Écartement en double motorisation",
-    "14. Dégagement pour direction et trim",
-    "15. Hélice et anode montées",
-    "16. Niveaux d'huile et de liquide de refroidissement conformes",
-    "17. Absence de fuites potentielles — Vérification des raccords, durites, presse-étoupes et passages de coque/cloisons."
+    "13. Shaft Alignment & Coupling (Inboard Motor)",
+    "14. Proper Mounting Height — Outboard Anti-Cavitation Plate",
+    "15. Twin Engine Spacing",
+    "16. Clearance for Steering and Trim",
+    "17. Propeller and Anode Fitted",
+    "18. Oil and Coolant Levels Correct",
+    "19. No Potential Leaks — Inspection of fittings, hoses, shaft seals, and thru-hull / bulkhead penetrations."
   ];
   const mechChecks = [...mechChecksEnv, ...mechChecksMount, ...mechChecksProp];
 
   const elecChecksRouting = [
-    "1. Courbure des câbles inférieure à 45° — Photo chemin de câble",
-    "2. Cheminement et attache des câbles — Photo chemin de câble",
-    "3. Photo de sertissage de cosses 96VDC et 220AC — Photo des cosses serties dans différents coffrets",
-    "4. Isolateur de batterie (vue intérieur câblé)",
-    "5. Coffret de distribution 96V (vue intérieur câblé)",
-    "6. Coffret distribution 220V (vue intérieur câblé)"
+    "1. 96VDC & 220VAC Lug Crimping — Photos of crimped lugs inside enclosures",
+    "2. Battery Isolator (wired interior view)",
+    "3. 96V Distribution Box (wired interior view)",
+    "4. 220V Distribution Box (wired interior view)"
   ];
 
   const elecChecksBat12 = [
-    "7. Photo des fusibles liés à la batterie 12V",
-    "8. Coupe-circuit batterie 12V (vue intérieur câblé)",
-    "9. Tension normale batterie 12V"
+    "5. Photo of 12V Battery Fuses",
+    "6. 12V Battery Disconnect Switch (wired interior view)",
+    "7. Normal 12V Battery Voltage"
   ];
 
   const elecChecksGround = [
-    "10. Terre sur les différents équipements",
-    "11. Chaîne de terre batterie",
-    "12. Bus bars de terre",
-    "13. Point de mise à la terre du bateau"
+    "8. Equipment Earthing Connections",
+    "9. Battery Earth Chain",
+    "10. Earth Busbars",
+    "11. Vessel Main Earthing Point"
   ];
 
   const elecChecksCan = [
-    "14. Photo des différentes branches du réseau CAN",
-    "15. Câbles de communication connectés (réseau CAN, GPS, 4G)",
-    "16. Vérification résistance de terminaison EPCAN",
-    "17. Résistance de terminaison CAN batterie"
+    "12. Photos of CAN Network Branches",
+    "13. Communication Cables Connected (CAN network, GPS, 4G)",
+    "14. EPCAN Termination Resistor Check",
+    "15. Battery CAN Termination Resistor Check"
   ];
   const elecChecks = [...elecChecksRouting, ...elecChecksBat12, ...elecChecksGround, ...elecChecksCan];
 
-  const powerChecks = [
+  const powerOnChecks = [
     "1. Isolator & breakers ON",
     "2. No display errors",
     "3. Components visible in Display (Device List)",
-    "4. Latest software version",
-    "5. GPS & 4G functioning",
-    "6. Cooling system operational",
-    "7. F/N/R shift operational",
-    "8. Kill switch works",
-    "9. Shore power charging (boîte 220V AC ext./int.)",
-    "10. Solar/Gen charging (chargeurs, DC-DC, MPPT)",
-    "11. DCDC power operational",
-    "12. Fan / Water pump operational",
-    "13. Steer/Trim max limit",
-    "14. Steer/Trim full range (X)",
-    "15. Turbo operation",
-    "16. ePropulsion Link operational"
+    "4. Latest software version"
+  ];
+
+  const operationChecks = [
+    "1. GPS & 4G functioning",
+    "2. Cooling system operational",
+    "3. F/N/R shift operational",
+    "4. Kill switch works",
+    "5. Shore power charging (220V AC box ext./int.)",
+    "6. Solar/Gen charging (chargers, DC-DC, MPPT)",
+    "7. DCDC power operational",
+    "8. Fan / Water pump operational",
+    "9. Steer/Trim max limit",
+    "10. Steer/Trim full range (X)",
+    "11. Turbo operation",
+    "12. ePropulsion Link operational"
   ];
 
   const handoverChecks = [
@@ -1338,50 +1495,51 @@
 
   const stepGroups = [
     {
-      title: "1. Information Bateau",
+      title: "1. Vessel Information",
       cls: "grp-boat",
       steps: [
-        { num: 1, name: "Vessel & Info" }
+        { num: 1, name: "Vessel & Info" },
+        { num: 2, name: "System & S/N" }
       ]
     },
     {
-      title: "2. Installation Mécanique",
+      title: "2. Equipment Mounting",
       cls: "grp-mech",
       steps: [
-        { num: 2, name: "System & S/N" },
-        { num: 3, name: "Install Mécanique (1-17)" },
-        { num: 4, name: "Plans mécaniques" }
+        { num: 3, name: "General Arrangement" },
+        { num: 4, name: "Equipment Mounting" }
       ]
     },
     {
-      title: "3. Installation Électrique",
+      title: "3. Electrical Installation",
       cls: "grp-elec",
       steps: [
-        { num: 5, name: "Raccordement Électrique (1-17)" },
-        { num: 6, name: "Test d'isolement & résistance" },
-        { num: 7, name: "Plans électriques" }
+        { num: 5, name: "Electrical Wiring" },
+        { num: 6, name: "Insulation & Earth Test" },
+        { num: 7, name: "Electrical Diagrams" }
       ]
     },
     {
       title: "4. Power-On",
       cls: "grp-power",
       steps: [
-        { num: 8, name: "Power-On & Photos" }
+        { num: 8, name: "Power-On Check" },
+        { num: 9, name: "Operation Check" }
       ]
     },
     {
       title: "5. Commissioning",
       cls: "grp-final",
       steps: [
-        { num: 9, name: "Sea Trial" },
-        { num: 10, name: "Handover & Sign" },
-        { num: 11, name: "Manuel utilisateur" }
+        { num: 10, name: "Sea Trial" },
+        { num: 11, name: "Handover & Sign" },
+        { num: 12, name: "User Manual" }
       ]
     }
   ];
 
   // =========================================================================
-  // GENERATION DYNAMIQUE DES BLOCS FORMULAIRE
+  // DYNAMIC FORM GENERATION
   // =========================================================================
   function renderStandalonePhotoBlocks(list, containerId) {
     const el = document.getElementById(containerId);
@@ -1395,7 +1553,7 @@
           </div>
           <label class="photo-trigger-btn no-print" id="pbtn_${p.id}">
             <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            <span id="plbl_${p.id}">Ajouter photos</span>
+            <span id="plbl_${p.id}">Add Photos</span>
             <input type="file" accept="image/*" multiple style="display:none;" onchange="uploadToDrive(this.files, '${p.id}')">
           </label>
         </div>
@@ -1423,15 +1581,15 @@
               <select id="sel_${catId}" onchange="onCheckChange()">
                 <option value="">--</option>
                 <option value="YES">YES</option>
-                <option value="NO">NO</option>
                 <option value="N/A">N/A</option>
               </select>
             </div>
           </div>
           <div class="check-comment-wrap">
-            <input type="text" class="check-comment-input" id="cmt_${catId}" placeholder="Commentaire (optionnel)..." oninput="markUnsaved()">
+            <input type="text" class="check-comment-input" id="cmt_${catId}" placeholder="Comment (optional)..." oninput="markUnsaved()">
           </div>
-          <div class="check-alert-msg hidden" id="msg_${catId}">Photo obligatoire pour valider ce point.</div>
+          <div class="check-alert-msg hidden" id="msg_${catId}">Photo required to validate this item.</div>
+          <div class="photo-gallery" id="gal_${catId}"></div>
         </div>
       `;
     }).join('');
@@ -1448,7 +1606,7 @@
             ${docItem.hint ? `<div class="photo-req-hint">${docItem.hint}</div>` : ''}
           </div>
           <label class="photo-trigger-btn no-print">
-            + Ajouter fichier(s)
+            + Add File(s)
             <input type="file" multiple style="display:none;" onchange="uploadToDrive(this.files, '${docItem.id}', 'doc')">
           </label>
         </div>
@@ -1470,7 +1628,8 @@
     renderCheckItems(elecChecksGround, 'elecChecksGroundContainer', 'elec', elecChecksRouting.length + elecChecksBat12.length);
     renderCheckItems(elecChecksCan, 'elecChecksCanContainer', 'elec', elecChecksRouting.length + elecChecksBat12.length + elecChecksGround.length);
 
-    renderCheckItems(powerChecks, 'powerChecksContainer', 'pwr', 0);
+    renderCheckItems(powerOnChecks, 'powerChecksContainer', 'pwr', 0);
+    renderCheckItems(operationChecks, 'operationChecksContainer', 'op', 0);
     renderCheckItems(handoverChecks, 'handoverChecksContainer', 'hnd', 0);
 
     renderSingleDocBlock(docCategories.find(d => d.id === 'mech_3d'), 'docMechContainer');
@@ -1483,10 +1642,10 @@
         <tr>
           <td><strong>${pct}%</strong></td>
           <td id="theo_${pct}">-</td>
-          <td><input type="number" inputmode="decimal" step="0.1" id="akw_${pct}" oninput="updateSeaTrial()"></td>
-          <td><input type="number" inputmode="decimal" step="0.1" id="akts_${pct}" oninput="updateSeaTrial()"></td>
-          <td><input type="number" inputmode="decimal" step="0.1" id="bkw_${pct}" oninput="updateSeaTrial()"></td>
-          <td><input type="number" inputmode="decimal" step="0.1" id="bkts_${pct}" oninput="updateSeaTrial()"></td>
+          <td><input type="number" inputmode="decimal" step="0.1" id="akw_${pct}" oninput="markUnsaved(); updateSeaTrial();"></td>
+          <td><input type="number" inputmode="decimal" step="0.1" id="akts_${pct}" oninput="markUnsaved(); updateSeaTrial();"></td>
+          <td><input type="number" inputmode="decimal" step="0.1" id="bkw_${pct}" oninput="markUnsaved(); updateSeaTrial();"></td>
+          <td><input type="number" inputmode="decimal" step="0.1" id="bkts_${pct}" oninput="markUnsaved(); updateSeaTrial();"></td>
           <td class="calc-cell" id="mkw_${pct}">-</td>
           <td class="calc-cell" id="mkts_${pct}">-</td>
           <td class="calc-cell" id="eff_${pct}">-</td>
@@ -1496,19 +1655,19 @@
   }
 
   // =========================================================================
-  // NUMEROS DE SERIE & SCANNER QR / CODE-BARRES
+  // SERIAL NUMBERS & QR / BARCODE SCANNER
   // =========================================================================
   const componentTypes = [
-    "Moteur Principal",
-    "Moteur Bâbord",
-    "Moteur Tribord",
-    "Batterie Master",
-    "Batterie Slave",
-    "Bus Box 96V",
+    "Main Motor",
+    "Port Motor",
+    "Starboard Motor",
+    "Master Battery",
+    "Slave Battery",
+    "96V Bus Box",
     "Smart Throttle",
     "Smart Display",
     "Charger / DC-DC / MPPT",
-    "Autre équipement"
+    "Other Equipment"
   ];
 
   window.renderSerialRows = () => {
@@ -1530,12 +1689,12 @@
           <select onchange="serialItems[${idx}].type=this.value; markUnsaved(); renderStepper();">
             ${componentTypes.map(t => `<option value="${t}" ${item.type === t ? 'selected' : ''}>${t}</option>`).join('')}
           </select>
-          <input type="text" placeholder="Modèle (ex: I-20 / G102-100)" value="${escAttr(item.model)}" oninput="serialItems[${idx}].model=this.value; markUnsaved(); renderStepper();">
+          <input type="text" placeholder="Model (e.g. I-20 / G102-100)" value="${escAttr(item.model)}" oninput="serialItems[${idx}].model=this.value; markUnsaved(); renderStepper();">
           <div class="sn-input-wrap">
-            <input type="text" class="${isDup ? 'sn-dup' : ''}" placeholder="N° de série (S/N)" value="${escAttr(item.sn)}" oninput="serialItems[${idx}].sn=this.value.toUpperCase(); markUnsaved(); renderSerialRows(); renderStepper();">
-            <button type="button" class="btn btn-outline btn-sm no-print" title="Scanner QR / Code-barres" onclick="openScanner(${idx})">Scan</button>
+            <input type="text" class="${isDup ? 'sn-dup' : ''}" placeholder="Serial Number (S/N)" value="${escAttr(item.sn)}" oninput="serialItems[${idx}].sn=this.value.toUpperCase(); markUnsaved(); renderSerialRows(); renderStepper();">
+            <button type="button" class="btn btn-outline btn-sm no-print" title="Scan QR / Barcode" onclick="openScanner(${idx})">Scan</button>
           </div>
-          <button type="button" class="btn btn-red no-print" onclick="serialItems.splice(${idx}, 1); markUnsaved(); renderSerialRows(); renderStepper();">Retirer</button>
+          <button type="button" class="btn btn-red no-print" onclick="serialItems.splice(${idx}, 1); markUnsaved(); renderSerialRows(); renderStepper();">Remove</button>
         </div>
       `;
     }).join('');
@@ -1545,7 +1704,7 @@
   };
 
   window.addSerialRow = () => {
-    serialItems.push({ type: "Batterie Slave", model: "", sn: "" });
+    serialItems.push({ type: "Slave Battery", model: "", sn: "" });
     markUnsaved();
     renderSerialRows();
     renderStepper();
@@ -1556,7 +1715,7 @@
     const modal = document.getElementById('scannerModal');
     modal.classList.remove('hidden');
     if (typeof Html5Qrcode === 'undefined') {
-      await showMessage("La bibliothèque de scan n'est pas encore chargée. Saisissez le numéro manuellement.");
+      await showMessage("The scanner library is still loading. Please enter the serial number manually.");
       closeScanner();
       return;
     }
@@ -1576,7 +1735,7 @@
         }
       );
     } catch (e) {
-      await showMessage("Impossible d'accéder à la caméra : " + e);
+      await showMessage("Unable to access camera: " + e);
       closeScanner();
     }
   };
@@ -1593,7 +1752,7 @@
   };
 
   // =========================================================================
-  // SELECTIONS RADIO, ISOLEMENT, SEA TRIAL & SIGNATURES
+  // RADIO SELECTIONS, INSULATION, SEA TRIAL & SIGNATURES
   // =========================================================================
   window.selectDrive = (val, el) => {
     document.getElementById('driveSystem').value = val;
@@ -1625,11 +1784,11 @@
         if (kOhm < 250) {
           valEl.classList.add('insul-fail');
           msgEl.classList.add('fail');
-          msgEl.innerText = 'ALERTE : Valeur inférieure au seuil minimum de 250 kΩ !';
+          msgEl.innerText = 'ALERT: Value below minimum threshold of 250 kΩ!';
         } else {
           valEl.classList.add('insul-ok');
           msgEl.classList.add('ok');
-          msgEl.innerText = 'Conforme (≥ 250 kΩ)';
+          msgEl.innerText = 'Pass (≥ 250 kΩ)';
         }
       }
     });
@@ -1652,11 +1811,11 @@
         if (num >= 1) {
           el.classList.add('insul-fail');
           msgEl.classList.add('fail');
-          msgEl.innerText = 'ALERTE : Résistance de terre ≥ 1 Ω !';
+          msgEl.innerText = 'ALERT: Earth resistance ≥ 1 Ω!';
         } else {
           el.classList.add('insul-ok');
           msgEl.classList.add('ok');
-          msgEl.innerText = 'Conforme (< 1 Ω)';
+          msgEl.innerText = 'Pass (< 1 Ω)';
         }
       }
     });
@@ -1795,7 +1954,7 @@
   };
 
   // =========================================================================
-  // NAVIGATION & STATUT DES PASTILLES
+  // NAVIGATION & STEP STATUS INDICATORS
   // =========================================================================
   window.onCheckChange = () => {
     markUnsaved();
@@ -1814,13 +1973,14 @@
         blk.classList.toggle('req-missing', count === 0);
       }
       if (pbtn) pbtn.classList.toggle('has-files', count > 0);
-      if (plbl) plbl.innerText = count > 0 ? `Photos (${count})` : "Ajouter photos";
+      if (plbl) plbl.innerText = count > 0 ? `Photos (${count})` : "Add Photos";
     });
 
     [
       ['mech', mechChecks],
       ['elec', elecChecks],
-      ['pwr', powerChecks],
+      ['pwr', powerOnChecks],
+      ['op', operationChecks],
       ['hnd', handoverChecks]
     ].forEach(([prefix, list]) => {
       list.forEach((_, idx) => {
@@ -1840,7 +2000,7 @@
         if (msg) msg.classList.add('hidden');
         if (count > 0 && pbtn) pbtn.classList.add('has-files');
 
-        if (ans === "YES" || ans === "NO") {
+        if (ans === "YES") {
           if (count === 0) {
             card.classList.add('chk-missing-photo');
             if (pbtn) pbtn.classList.add('needs-photo');
@@ -1864,7 +2024,7 @@
       const count = projectFiles.filter(f => f.category === catId).length;
       if (ans !== "" || count > 0) any = true;
       if (!ans) allComplete = false;
-      else if ((ans === "YES" || ans === "NO") && count === 0) allComplete = false;
+      else if (ans === "YES" && count === 0) allComplete = false;
     });
     if (!any) return 'status-empty';
     return allComplete ? 'status-complete' : 'status-partial';
@@ -1888,10 +2048,10 @@
       return (serialItems.length > 0 && serialItems.every(s => (s.model || "").trim() !== "" && (s.sn || "").trim() !== "")) ? 'status-complete' : 'status-partial';
     }
     if (num === 3) {
-      return evaluateChecklistStep('mech', mechChecks);
+      return projectFiles.some(f => f.category === 'mech_3d') ? 'status-complete' : 'status-empty';
     }
     if (num === 4) {
-      return projectFiles.some(f => f.category === 'mech_3d') ? 'status-complete' : 'status-empty';
+      return evaluateChecklistStep('mech', mechChecks);
     }
     if (num === 5) return evaluateChecklistStep('elec', elecChecks);
     if (num === 6) {
@@ -1904,17 +2064,18 @@
     if (num === 7) {
       return projectFiles.some(f => f.category === 'elec_schema') ? 'status-complete' : 'status-empty';
     }
-    if (num === 8) return evaluateChecklistStep('pwr', powerChecks);
-    if (num === 9) {
+    if (num === 8) return evaluateChecklistStep('pwr', powerOnChecks);
+    if (num === 9) return evaluateChecklistStep('op', operationChecks);
+    if (num === 10) {
       const ok = val('seaConditions') && val('seaDatePers') && val('akw_100') && val('bkw_100');
       const any = val('seaConditions') || val('seaDatePers') || val('akw_100') || val('bkw_100');
       if (!any) return 'status-empty';
       return ok ? 'status-complete' : 'status-partial';
     }
-    if (num === 10) {
+    if (num === 11) {
       return evaluateChecklistStep('hnd', handoverChecks);
     }
-    if (num === 11) {
+    if (num === 12) {
       return projectFiles.some(f => f.category === 'boat_manual') ? 'status-complete' : 'status-empty';
     }
     return 'status-empty';
@@ -1922,18 +2083,24 @@
 
   function calculateCompletionPct() {
     let completed = 0;
-    for (let i = 1; i <= 11; i++) {
+    for (let i = 1; i <= 12; i++) {
       const st = getStepStatus(i);
       if (st === 'status-complete') completed += 1;
       else if (st === 'status-partial') completed += 0.5;
     }
-    return Math.round((completed / 11) * 100);
+    return Math.round((completed / 12) * 100);
   }
 
   function renderStepper() {
     const container = document.getElementById('stepperContainer');
     if (!container) return;
-    container.innerHTML = stepGroups.map(g => `
+    const guideHtml = `
+      <div class="step-item guide-nav-item ${currentStep === 0 ? 'active' : ''}" onclick="goToStep(0, true)">
+        <span class="step-circle">i</span>
+        <span>Installer Quick Guide</span>
+      </div>
+    `;
+    container.innerHTML = guideHtml + stepGroups.map(g => `
       <div class="step-group-box ${g.cls}">
         <div class="step-group-header">${g.title}</div>
         ${g.steps.map(s => {
@@ -1950,14 +2117,16 @@
   }
 
   window.goToStep = (n, autoSave = false) => {
-    if (n < 1 || n > 11) return;
+    if (n < 0 || n > 12) return;
     currentStep = n;
     document.querySelectorAll('.step-section').forEach(sec => {
       sec.classList.toggle('hidden', parseInt(sec.dataset.step, 10) !== currentStep);
     });
-    document.getElementById('stepIndicatorText').innerText = `Step ${currentStep} of 11`;
-    document.getElementById('prevStepBtn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
-    document.getElementById('nextStepBtn').style.display = currentStep === 11 ? 'none' : 'inline-flex';
+    document.getElementById('stepIndicatorText').innerText = currentStep === 0 ? 'Installer Guide • Overview' : `Step ${currentStep} of 12`;
+    document.getElementById('prevStepBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+    const nextBtn = document.getElementById('nextStepBtn');
+    nextBtn.style.display = currentStep === 12 ? 'none' : 'inline-flex';
+    nextBtn.innerText = currentStep === 0 ? 'START STEP 1 →' : 'CONTINUE →';
     renderStepper();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (activeProjectId && autoSave && hasUnsavedChanges) saveForm(null, true);
@@ -1966,7 +2135,7 @@
   window.changeStep = (delta) => goToStep(currentStep + delta, true);
 
   // =========================================================================
-  // TELEVERSEMENT PHOTOS & DOCUMENTS (GOOGLE DRIVE + FIRESTORE)
+  // PHOTO & DOCUMENT UPLOADS (GOOGLE DRIVE + FIRESTORE)
   // =========================================================================
   function compressImage(file) {
     return new Promise((resolve) => {
@@ -2080,32 +2249,38 @@
             ? `<img src="${f.dataUrl || f.driveUrl}" alt="${escAttr(f.name)}">`
             : `<div class="doc-badge">${esc(f.name)}</div>`}
           <div style="font-size:10.5px; color:var(--ep-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:4px;">${esc(f.name)}</div>
-          ${f.uploading ? `<div class="upload-status">Envoi Drive...</div>` : ''}
-          <button type="button" class="btn btn-red no-print" style="margin-top:4px; width:100%;" onclick="removeProjectFile('${f.fileId}')">Supprimer</button>
+          ${f.uploading ? `<div class="upload-status">Uploading to Drive...</div>` : ''}
+          <button type="button" class="btn btn-red no-print" style="margin-top:4px; width:100%;" onclick="removeProjectFile('${f.fileId}')">Delete</button>
         </div>
       `).join('');
     });
   }
 
   // =========================================================================
-  // RAPPORT COMPLET PDF, ARCHIVE ZIP & CERTIFICAT A4
+  // FULL PDF REPORT, ZIP ARCHIVE & A4 CERTIFICATE
   // =========================================================================
-  function buildFullReportHtml(forStandalone = false) {
-    const isValidated = currentProjectStatus === 'Validé';
+  function buildFullReportHtml() {
+    const isValidated = isStatusValidated(currentProjectStatus);
     const val = id => (document.getElementById(id) ? document.getElementById(id).value : '');
+
+    const renderPhotoSection = (list) => {
+      const items = list.flatMap(p => projectFiles.filter(f => f.category === p.id && f.type === 'photo').map(f => ({ ...f, sectionLabel: p.label })));
+      if (items.length === 0) return '';
+      return `<div class="rpt-inline-photos" style="margin-top:8px;">${items.map(p => `<div class="rpt-photo-box"><img src="${p.dataUrl || p.driveUrl}"><div class="rpt-photo-cap">${esc(p.sectionLabel)} — ${esc(p.name)}</div></div>`).join('')}</div>`;
+    };
 
     const renderCheckTable = (title, list, prefix) => `
       <div class="rpt-sec">
         <div class="rpt-sec-title">${esc(title)}</div>
         <table class="rpt-table">
-          <thead><tr><th style="width:65%;">Point de contrôle</th><th style="width:12%;">Statut</th><th>Observations / Photos</th></tr></thead>
+          <thead><tr><th style="width:65%;">Inspection Item</th><th style="width:12%;">Status</th><th>Remarks / Photos</th></tr></thead>
           <tbody>
             ${list.map((txt, i) => {
               const catId = `${prefix}_${i}`;
               const ans = val(`sel_${catId}`) || '-';
               const cmt = val(`cmt_${catId}`);
               const pics = projectFiles.filter(f => f.category === catId && f.type === 'photo');
-              const pillCls = ans === 'YES' ? 'pill-yes' : (ans === 'NO' ? 'pill-no' : 'pill-na');
+              const pillCls = ans === 'YES' ? 'pill-yes' : 'pill-na';
               return `
                 <tr>
                   <td>${esc(txt)}</td>
@@ -2125,62 +2300,65 @@
     return `
       <div class="rpt-header">
         <div>
-          <div class="rpt-brand">ePropulsion France • Commissioning</div>
-          <div class="rpt-sub">Rapport Technique d'Installation & Mise en Service (www.epropulsion.fr)</div>
-          <div style="margin-top:6px; font-size:12px;"><strong>Navire / Projet :</strong> ${esc(currentProjectName)} • <strong>Réf :</strong> ${esc(activeProjectId)}</div>
+          <div class="rpt-brand">ePropulsion • Commissioning Report</div>
+          <div class="rpt-sub">Technical Installation & Commissioning Report</div>
+          <div style="margin-top:6px; font-size:12px;"><strong>Vessel / Project:</strong> ${esc(currentProjectName)} • <strong>Ref:</strong> ${esc(activeProjectId)}</div>
         </div>
         <div class="rpt-badge ${isValidated ? 'valid' : ''}">${esc(currentProjectStatus)}</div>
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">1. Informations Navire & Propulsion</div>
+        <div class="rpt-sec-title">1. Vessel & Propulsion Information</div>
         <div class="rpt-grid">
-          <div class="rpt-field"><strong>Drive System :</strong> ${esc(val('driveSystem'))}</div>
-          <div class="rpt-field"><strong>Modèle Navire :</strong> ${esc(val('vesselModel'))}</div>
-          <div class="rpt-field"><strong>Constructeur :</strong> ${esc(val('makeBuilder'))}</div>
-          <div class="rpt-field"><strong>Type de coque :</strong> ${esc(val('hullType'))}</div>
-          <div class="rpt-field"><strong>Dimensions (LOA/LWL/B/T) :</strong> ${esc(val('vesselLoa'))}m / ${esc(val('vesselLwl'))}m / ${esc(val('vesselBeam'))}m / ${esc(val('vesselDraught'))}m</div>
-          <div class="rpt-field"><strong>Déplacement :</strong> ${esc(val('vesselDisplacement'))} kg</div>
-          <div class="rpt-field"><strong>Hélice :</strong> ${esc(val('fittedProp'))}</div>
-          <div class="rpt-field"><strong>Lieu / Port :</strong> ${esc(val('location'))}</div>
-          <div class="rpt-field"><strong>Installateur :</strong> ${esc(val('installerName'))}</div>
-          <div class="rpt-field"><strong>Date d'installation :</strong> ${esc(val('installDate'))}</div>
+          <div class="rpt-field"><strong>Drive System:</strong> ${esc(val('driveSystem'))}</div>
+          <div class="rpt-field"><strong>Vessel Model:</strong> ${esc(val('vesselModel'))}</div>
+          <div class="rpt-field"><strong>Make / Builder:</strong> ${esc(val('makeBuilder'))}</div>
+          <div class="rpt-field"><strong>Hull Type:</strong> ${esc(val('hullType'))}</div>
+          <div class="rpt-field"><strong>Dimensions (LOA/LWL/B/T):</strong> ${esc(val('vesselLoa'))}m / ${esc(val('vesselLwl'))}m / ${esc(val('vesselBeam'))}m / ${esc(val('vesselDraught'))}m</div>
+          <div class="rpt-field"><strong>Displacement:</strong> ${esc(val('vesselDisplacement'))} kg</div>
+          <div class="rpt-field"><strong>Fitted Propeller:</strong> ${esc(val('fittedProp'))}</div>
+          <div class="rpt-field"><strong>Port / Location:</strong> ${esc(val('location'))}</div>
+          <div class="rpt-field"><strong>Installer:</strong> ${esc(val('installerName'))}</div>
+          <div class="rpt-field"><strong>Installation Date:</strong> ${esc(val('installDate'))}</div>
         </div>
+        ${renderPhotoSection(generalBoatPhotos)}
       </div>
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">2. Équipements & Numéros de Série (S/N)</div>
+        <div class="rpt-sec-title">2. System & Serial Numbers (S/N)</div>
         <table class="rpt-table">
-          <thead><tr><th>Composant</th><th>Modèle</th><th>Numéro de série (S/N)</th></tr></thead>
+          <thead><tr><th>Component</th><th>Model</th><th>Serial Number (S/N)</th></tr></thead>
           <tbody>
             ${serialItems.map(s => `<tr><td>${esc(s.type)}</td><td>${esc(s.model)}</td><td><strong>${esc(s.sn)}</strong></td></tr>`).join('')}
           </tbody>
         </table>
       </div>
 
-      ${renderCheckTable('3. Installation Mécanique (1 à 17)', mechChecks, 'mech')}
-      ${renderCheckTable('5. Raccordement & Installation Électrique (1 à 17)', elecChecks, 'elec')}
+      ${renderCheckTable('4. Equipment Mounting', mechChecks, 'mech')}
+      ${renderCheckTable('5. Electrical Wiring & Installation', elecChecks, 'elec')}
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">6. Mesures d'Isolement & Résistance de Terre</div>
+        <div class="rpt-sec-title">6. Insulation & Earth Resistance Measurements</div>
         <div class="rpt-grid">
-          <div class="rpt-field"><strong>Température / Humidité :</strong> ${esc(val('ambientTemp'))} °C / ${esc(val('ambientHumidity'))} %</div>
-          <div class="rpt-field"><strong>96V (+) / Terre :</strong> ${esc(val('insulPosVal'))} ${esc(val('insulPosUnit'))}</div>
-          <div class="rpt-field"><strong>96V (-) / Terre :</strong> ${esc(val('insulNegVal'))} ${esc(val('insulNegUnit'))}</div>
-          <div class="rpt-field"><strong>Terre Moteur / Batterie :</strong> ${esc(val('earthMotorTest'))} Ω / ${esc(val('earthBatTest'))} Ω</div>
+          <div class="rpt-field"><strong>Temperature / Humidity:</strong> ${esc(val('ambientTemp'))} °C / ${esc(val('ambientHumidity'))} %</div>
+          <div class="rpt-field"><strong>96V (+) to Earth:</strong> ${esc(val('insulPosVal'))} ${esc(val('insulPosUnit'))}</div>
+          <div class="rpt-field"><strong>96V (-) to Earth:</strong> ${esc(val('insulNegVal'))} ${esc(val('insulNegUnit'))}</div>
+          <div class="rpt-field"><strong>Motor / Battery Earth:</strong> ${esc(val('earthMotorTest'))} Ω / ${esc(val('earthBatTest'))} Ω</div>
         </div>
+        ${renderPhotoSection(elecTestPhotos)}
       </div>
 
-      ${renderCheckTable('7. Power-On & Operation Check (1 à 16)', powerChecks, 'pwr')}
+      ${renderCheckTable('8. Power-On Check', powerOnChecks, 'pwr')}
+      ${renderCheckTable('9. Operation Check', operationChecks, 'op')}
 
       <div class="rpt-sec">
-        <div class="rpt-sec-title">8. Essais en Mer (Sea Trial)</div>
+        <div class="rpt-sec-title">10. Sea Trial (Runs A & B)</div>
         <div class="rpt-grid" style="margin-bottom:8px;">
-          <div class="rpt-field"><strong>Conditions :</strong> ${esc(val('seaConditions'))}</div>
-          <div class="rpt-field"><strong>Date & Équipe :</strong> ${esc(val('seaDatePers'))}</div>
+          <div class="rpt-field"><strong>Conditions:</strong> ${esc(val('seaConditions'))}</div>
+          <div class="rpt-field"><strong>Date & Personnel:</strong> ${esc(val('seaDatePers'))}</div>
         </div>
         <table class="rpt-table">
-          <thead><tr><th>Gaz</th><th>Run A (kW / Kts)</th><th>Run B (kW / Kts)</th><th>Moyenne Puissance</th><th>Moyenne Vitesse</th></tr></thead>
+          <thead><tr><th>Throttle</th><th>Run A (kW / Kts)</th><th>Run B (kW / Kts)</th><th>Avg. Power</th><th>Avg. Speed</th></tr></thead>
           <tbody>
             ${[0, 20, 40, 60, 80, 100].map(pct => `
               <tr>
@@ -2195,14 +2373,101 @@
         </table>
       </div>
 
-      ${renderCheckTable('9. Handover & Prise en Main', handoverChecks, 'hnd')}
+      ${renderCheckTable('11. Handover & Owner Training', handoverChecks, 'hnd')}
     `;
   }
 
   window.printFullReport = () => {
-    document.getElementById('printReportView').innerHTML = buildFullReportHtml(false);
-    document.body.classList.remove('printing-certificate');
+    document.getElementById('printReportView').innerHTML = buildFullReportHtml();
+    document.body.classList.remove('printing-certificate', 'printing-guide');
     document.body.classList.add('printing-report');
+    window.print();
+  };
+
+  window.printClientReport = () => window.printFullReport();
+
+  window.printInstallerGuide = () => {
+    document.getElementById('printGuideView').innerHTML = `
+      <div class="guide-print-frame">
+        <div>
+          <div class="guide-print-top">
+            <div>
+              <div style="font-size:18px; font-weight:800; color:var(--ep-navy); letter-spacing:0.6px;">ePropulsion • Installer Commissioning Guide</div>
+              <div style="font-size:10.5px; color:var(--ep-muted);">Quick Reference Sheet — 5 Phases &amp; 12 Steps to Complete Your Commissioning Dossier</div>
+            </div>
+            <div style="border:2px solid var(--ep-navy); color:var(--ep-navy); padding:4px 10px; border-radius:5px; font-weight:800; font-size:10.5px; text-transform:uppercase;">1-Page Quick Guide</div>
+          </div>
+
+          <div class="guide-print-rules">
+            <div class="guide-print-rule">
+              <strong>1. Step Status Indicators</strong>
+              <span style="color:#DC2626; font-weight:700;">● Red:</span> Empty / not started<br>
+              <span style="color:#D97706; font-weight:700;">● Orange:</span> Partial / missing photo<br>
+              <span style="color:#16A34A; font-weight:700;">● Green:</span> Complete &amp; validated
+            </div>
+            <div class="guide-print-rule">
+              <strong>2. Checklist &amp; Photo Evidence</strong>
+              Select <strong>YES</strong> (at least 1 photo required to validate the item) or <strong>N/A</strong> if not applicable. Use the optional comment field for technical notes.
+            </div>
+            <div class="guide-print-rule">
+              <strong>3. Saving &amp; Safety Limits</strong>
+              Data auto-saves on step change. Always verify critical electrical limits: <strong>96V Insulation ≥ 250 kΩ</strong> and <strong>Earth Continuity &lt; 1 Ω</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-print-grid">
+          <div class="guide-print-card grp-boat">
+            <div class="guide-print-card-title">Phase 1 • Vessel Information (Steps 1–2)</div>
+            <ul class="guide-print-list">
+              <li><strong>Step 1 — Vessel &amp; Info:</strong> Select drive type (Shaft, Pod, Outboard), enter vessel dimensions (LOA, LWL, Beam, Draught, Displacement), propeller details, installer name/date, and upload exterior &amp; helm overview photos.</li>
+              <li><strong>Step 2 — System &amp; S/N:</strong> List every installed component (motors, master/slave batteries, bus box, display, throttle, chargers) with model and Serial Number. Use the built-in <em>Scan</em> button for QR/barcodes; duplicate S/Ns are flagged automatically.</li>
+            </ul>
+          </div>
+
+          <div class="guide-print-card grp-mech">
+            <div class="guide-print-card-title">Phase 2 • Equipment Mounting (Steps 3–4)</div>
+            <ul class="guide-print-list">
+              <li><strong>Step 3 — General Arrangement:</strong> Upload vessel layout plans, mechanical installation drawings, or 3D files (PDF, DWG, STEP).</li>
+              <li><strong>Step 4 — Equipment Mounting:</strong> Complete the 19 mechanical checks with photo proof: packing list &amp; ventilation, structural mounting of all equipment, cable bend radius (&lt;45°) &amp; routing, shaft alignment / outboard height, propeller/anode, fluid levels, and leak check.</li>
+            </ul>
+          </div>
+
+          <div class="guide-print-card grp-elec">
+            <div class="guide-print-card-title">Phase 3 • Electrical Installation (Steps 5–7)</div>
+            <ul class="guide-print-list">
+              <li><strong>Step 5 — Electrical Wiring:</strong> Complete the 15 wiring checks with interior enclosure photos: 96V/220V lug crimping, isolator &amp; distribution boxes, 12V battery fuses/switch/voltage, earthing chain &amp; busbars, CAN branches, and EPCAN/Battery termination resistors.</li>
+              <li><strong>Step 6 — Insulation &amp; Earth Test:</strong> Record ambient temperature/humidity, 96V (+)/(-) insulation (min 250 kΩ), motor &amp; battery earth resistance (max &lt;1 Ω), plus meter display photos.</li>
+              <li><strong>Step 7 — Electrical Diagrams:</strong> Upload single-line schematics, 96V/12V/220V wiring diagrams, and CAN network layout.</li>
+            </ul>
+          </div>
+
+          <div class="guide-print-card grp-power">
+            <div class="guide-print-card-title">Phase 4 • Power-On (Steps 8–9)</div>
+            <ul class="guide-print-list">
+              <li><strong>Step 8 — Power-On Check:</strong> Switch isolator &amp; breakers ON, confirm zero display errors, verify all components appear in the Display Device List, and confirm latest software/firmware versions.</li>
+              <li><strong>Step 9 — Operation Check:</strong> Verify all 12 operational functions with photo proof: GPS &amp; 4G, cooling system, F/N/R shift, kill switch, shore power &amp; solar/gen charging, DC-DC power, fan/water pump, steering/trim limits &amp; full range, turbo mode, and ePropulsion Link.</li>
+            </ul>
+          </div>
+
+          <div class="guide-print-card grp-final">
+            <div class="guide-print-card-title">Phase 5 • Commissioning &amp; Handover (Steps 10–12)</div>
+            <ul class="guide-print-list">
+              <li><strong>Step 10 — Sea Trial:</strong> Select motor rated power (12 / 20 / 40 kW), note sea/wind conditions, and record power (kW) &amp; speed (Kts) for Outbound (Run A) and Return 180° (Run B) from 0% to 100% throttle. Averages, kWh/NM efficiency, and curves calculate automatically.</li>
+              <li><strong>Step 11 — Handover &amp; Sign:</strong> Walk the owner through system operation, maintenance, troubleshooting, manuals, and warranty. Collect Installer &amp; Customer electronic signatures, then click <strong>Verify, Save &amp; Finalize Installer Section</strong>.</li>
+              <li><strong>Step 12 — User Manual:</strong> Upload the vessel user manual and owner documentation. Once validated by ePropulsion Admin, the full PDF report, ZIP archive, and Commissioning Certificate are unlocked.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-print-footer">
+          <span><strong>ePropulsion Commissioning Portal</strong> • Technical Reference Guide</span>
+          <span>Keep this sheet on hand during installation &amp; sea trials</span>
+        </div>
+      </div>
+    `;
+    document.body.classList.remove('printing-report', 'printing-certificate');
+    document.body.classList.add('printing-guide');
     window.print();
   };
 
@@ -2210,7 +2475,7 @@
 
   window.downloadProjectZip = async () => {
     if (typeof JSZip === 'undefined') {
-      await showMessage("La bibliothèque ZIP est en cours de chargement, réessayez dans un instant.");
+      await showMessage("The ZIP library is still loading. Please try again in a moment.");
       return;
     }
     const btn = document.getElementById('downloadZipBtn');
@@ -2225,28 +2490,28 @@
 
       const docFiles = projectFiles.filter(f => f.type === 'doc');
       if (docFiles.length > 0) {
-        let docIndexTxt = `DOCUMENTS TECHNIQUES VERSÉS — ${currentProjectName} (${activeProjectId})\n=================================================================\n\n`;
+        let docIndexTxt = `UPLOADED TECHNICAL DOCUMENTS — ${currentProjectName} (${activeProjectId})\n=================================================================\n\n`;
         docFiles.forEach((d, idx) => {
-          docIndexTxt += `${idx + 1}. [${d.category}] ${d.name} : ${d.driveUrl || 'Fichier joint'}\n`;
+          docIndexTxt += `${idx + 1}. [${d.category}] ${d.name}: ${d.driveUrl || 'Attached file'}\n`;
         });
-        zip.file("Documents_Techniques_Liens.txt", docIndexTxt);
+        zip.file("Technical_Documents_Links.txt", docIndexTxt);
       }
 
-      const standaloneReportHtml = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Rapport ${esc(currentProjectName)}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1E293B;} .rpt-header{display:flex;justify-content:space-between;border-bottom:3px solid #0A365C;padding-bottom:10px;margin-bottom:16px;} .rpt-brand{font-size:20px;font-weight:800;color:#0A365C;} .rpt-sec{margin-bottom:18px;} .rpt-sec-title{background:#0A365C;color:#fff;padding:6px 10px;font-weight:700;margin-bottom:8px;} .rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border:1px solid #CBD5E1;padding:10px;} .rpt-table{width:100%;border-collapse:collapse;font-size:12px;} .rpt-table th,.rpt-table td{border:1px solid #CBD5E1;padding:6px;text-align:left;} .rpt-inline-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;} .rpt-photo-box img{max-width:100%;max-height:200px;}</style></head><body>${buildFullReportHtml(true)}</body></html>`;
-      zip.file(`Rapport_Commissioning_${activeProjectId}.html`, standaloneReportHtml);
+      const standaloneReportHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Report ${esc(currentProjectName)}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1E293B;} .rpt-header{display:flex;justify-content:space-between;border-bottom:3px solid #0A365C;padding-bottom:10px;margin-bottom:16px;} .rpt-brand{font-size:20px;font-weight:800;color:#0A365C;} .rpt-sec{margin-bottom:18px;} .rpt-sec-title{background:#0A365C;color:#fff;padding:6px 10px;font-weight:700;margin-bottom:8px;} .rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border:1px solid #CBD5E1;padding:10px;} .rpt-table{width:100%;border-collapse:collapse;font-size:12px;} .rpt-table th,.rpt-table td{border:1px solid #CBD5E1;padding:6px;text-align:left;} .rpt-inline-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;} .rpt-photo-box img{max-width:100%;max-height:200px;}</style></head><body>${buildFullReportHtml()}</body></html>`;
+      zip.file(`Commissioning_Report_${activeProjectId}.html`, standaloneReportHtml);
 
       const blob = await zip.generateAsync({ type: "blob" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const cleanProjName = currentProjectName.replace(/[^a-zA-Z0-9_-]/g, '_');
       a.href = url;
-      a.download = `ePropulsion_France_Commissioning_${cleanProjName}_${activeProjectId}.zip`;
+      a.download = `ePropulsion_Commissioning_${cleanProjName}_${activeProjectId}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch (e) {
-      await showMessage("Erreur lors de la création de l'archive ZIP : " + e.message);
+      await showMessage("Error while creating ZIP archive: " + e.message);
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -2261,32 +2526,32 @@
     document.getElementById('printCertificateView').innerHTML = `
       <div class="cert-frame">
         <div class="cert-top">
-          <div class="cert-logo-txt">ePropulsion France</div>
-          <div class="cert-main-title">Certificat de Fin de Commissioning</div>
-          <div class="cert-sub-title">Certificate of Installation & Sea Trial Approval • Réf. Dossier : <strong>${esc(activeProjectId)}</strong></div>
+          <div class="cert-logo-txt">ePropulsion</div>
+          <div class="cert-main-title">Commissioning Completion Certificate</div>
+          <div class="cert-sub-title">Certificate of Installation & Sea Trial Approval • Dossier Ref: <strong>${esc(activeProjectId)}</strong></div>
         </div>
 
         <div class="cert-body">
           <p class="cert-intro">
-            Nous certifions que le système de propulsion électrique installé à bord du navire ci-dessous a fait l'objet d'un contrôle complet d'installation mécanique, de raccordement électrique, de tests d'isolement et d'essais en mer conformes aux préconisations constructeur <strong>ePropulsion</strong>.
+            We hereby certify that the electric propulsion system installed aboard the vessel listed below has undergone a complete mechanical mounting inspection, electrical wiring check, insulation testing, and sea trials in accordance with <strong>ePropulsion</strong> manufacturer guidelines.
           </p>
 
           <div class="cert-box">
-            <div class="cert-box-title">Identification du Navire & de l'Installation</div>
+            <div class="cert-box-title">Vessel & Installation Identification</div>
             <div class="cert-grid">
-              <div class="cert-row"><strong>Navire / Projet :</strong> ${esc(currentProjectName)}</div>
-              <div class="cert-row"><strong>Modèle / Constructeur :</strong> ${esc(val('vesselModel'))} (${esc(val('makeBuilder'))})</div>
-              <div class="cert-row"><strong>Système de propulsion :</strong> ${esc(val('driveSystem'))}</div>
-              <div class="cert-row"><strong>Port / Lieu :</strong> ${esc(val('location'))}</div>
-              <div class="cert-row"><strong>Installateur agréé :</strong> ${esc(val('installerName'))}</div>
-              <div class="cert-row"><strong>Date de mise en service :</strong> ${esc(val('installDate'))}</div>
+              <div class="cert-row"><strong>Vessel / Project:</strong> ${esc(currentProjectName)}</div>
+              <div class="cert-row"><strong>Model / Builder:</strong> ${esc(val('vesselModel'))} (${esc(val('makeBuilder'))})</div>
+              <div class="cert-row"><strong>Drive System:</strong> ${esc(val('driveSystem'))}</div>
+              <div class="cert-row"><strong>Port / Location:</strong> ${esc(val('location'))}</div>
+              <div class="cert-row"><strong>Certified Installer:</strong> ${esc(val('installerName'))}</div>
+              <div class="cert-row"><strong>Installation Date:</strong> ${esc(val('installDate'))}</div>
             </div>
           </div>
 
           <div class="cert-box">
-            <div class="cert-box-title">Équipements & Numéros de Série Enregistrés</div>
+            <div class="cert-box-title">Registered Equipment & Serial Numbers</div>
             <table class="rpt-table">
-              <thead><tr><th>Composant</th><th>Modèle</th><th>Numéro de Série (S/N)</th></tr></thead>
+              <thead><tr><th>Component</th><th>Model</th><th>Serial Number (S/N)</th></tr></thead>
               <tbody>
                 ${serialItems.map(s => `<tr><td>${esc(s.type)}</td><td>${esc(s.model)}</td><td><strong>${esc(s.sn)}</strong></td></tr>`).join('')}
               </tbody>
@@ -2294,11 +2559,11 @@
           </div>
 
           <div class="cert-box">
-            <div class="cert-box-title">Validation Technique & Garantie</div>
+            <div class="cert-box-title">Technical Validation & Warranty</div>
             <div style="font-size:11px; line-height:1.4;">
-              <strong>Isolement 96V :</strong> (+) ${esc(val('insulPosVal'))} ${esc(val('insulPosUnit'))} / (-) ${esc(val('insulNegVal'))} ${esc(val('insulNegUnit'))} •
-              <strong>Continuité de terre :</strong> Moteur ${esc(val('earthMotorTest'))} Ω / Batterie ${esc(val('earthBatTest'))} Ω<br>
-              <strong>Observations :</strong> ${esc(val('adminNotes') || 'Installation conforme et validée pour mise en service.')}
+              <strong>96V Insulation:</strong> (+) ${esc(val('insulPosVal'))} ${esc(val('insulPosUnit'))} / (-) ${esc(val('insulNegVal'))} ${esc(val('insulNegUnit'))} •
+              <strong>Earth Continuity:</strong> Motor ${esc(val('earthMotorTest'))} Ω / Battery ${esc(val('earthBatTest'))} Ω<br>
+              <strong>Remarks:</strong> ${esc(val('adminNotes') || 'Installation compliant and approved for service.')}
             </div>
           </div>
         </div>
@@ -2306,27 +2571,27 @@
         <div class="cert-stamp-zone">
           <div style="text-align:center; width:30%;">
             <img src="${sigInst}" style="max-height:52px; max-width:100%; border-bottom:1px solid #94A3B8;">
-            <div style="font-size:10px; color:#64748B; margin-top:3px;">Signature Installateur</div>
+            <div style="font-size:10px; color:#64748B; margin-top:3px;">Installer Signature</div>
           </div>
           <div style="text-align:center; width:30%;">
             <img src="${sigCust}" style="max-height:52px; max-width:100%; border-bottom:1px solid #94A3B8;">
-            <div style="font-size:10px; color:#64748B; margin-top:3px;">Signature Propriétaire</div>
+            <div style="font-size:10px; color:#64748B; margin-top:3px;">Owner Signature</div>
           </div>
           <div class="cert-official-seal">
-            COMMISSIONING VALIDÉ<br>
-            <span style="font-size:10.5px; font-weight:600;">ePropulsion France</span><br>
-            <span style="font-size:9.5px; font-weight:600;">Date : ${esc(validDate)} • Réf : ${esc(activeProjectId)}</span>
+            COMMISSIONING VALIDATED<br>
+            <span style="font-size:10.5px; font-weight:600;">ePropulsion</span><br>
+            <span style="font-size:9.5px; font-weight:600;">Date: ${esc(validDate)} • Ref: ${esc(activeProjectId)}</span>
           </div>
         </div>
       </div>
     `;
-    document.body.classList.remove('printing-report');
+    document.body.classList.remove('printing-report', 'printing-guide');
     document.body.classList.add('printing-certificate');
     window.print();
   };
 
   // =========================================================================
-  // SAUVEGARDE, CHARGEMENT & TABLEAU DE BORD ADMINISTRATEUR
+  // SAVE, LOAD & ADMIN DASHBOARD
   // =========================================================================
   const textFieldIds = [
     'driveSystem', 'vesselModel', 'location', 'makeBuilder', 'hullType',
@@ -2334,7 +2599,7 @@
     'fittedProp', 'origProp', 'installerName', 'installDate', 'installComments',
     'ambientTemp', 'ambientHumidity', 'insulPosVal', 'insulPosUnit',
     'insulNegVal', 'insulNegUnit', 'earthMotorTest', 'earthBatTest',
-    'elecComments', 'powerComments', 'seaModel', 'seaConditions',
+    'elecComments', 'powerComments', 'operationComments', 'seaModel', 'seaConditions',
     'seaDatePers', 'seaData', 'customerComments', 'adminNotes', 'adminDate'
   ];
 
@@ -2354,11 +2619,11 @@
     } catch (e) {}
 
     currentProjectName = data.name || id;
-    currentProjectStatus = data.status || "En attente";
+    currentProjectStatus = data.status || "Pending";
     document.getElementById('displayProjName').innerText = currentProjectName;
     document.getElementById('displayProjId').innerText = id;
     document.getElementById('breadcrumbText').innerText = `Commissioning / ${currentProjectName}`;
-    document.getElementById('clientValidatedBanner').classList.toggle('hidden', currentProjectStatus !== 'Validé');
+    document.getElementById('clientValidatedBanner').classList.toggle('hidden', !isStatusValidated(currentProjectStatus));
 
     if (data.driveFolderUrl) {
       ['projectDriveLinkBtn', 'adminDriveBtn'].forEach(btnId => {
@@ -2381,14 +2646,15 @@
 
     serialItems = Array.isArray(data.serialItems) && data.serialItems.length > 0
       ? data.serialItems
-      : [{ type: "Moteur Principal", model: "", sn: "" }, { type: "Batterie Master", model: "", sn: "" }];
+      : [{ type: "Main Motor", model: "", sn: "" }, { type: "Master Battery", model: "", sn: "" }];
     renderSerialRows();
 
     const checksData = data.checks || {};
     [
       ['mech', mechChecks],
       ['elec', elecChecks],
-      ['pwr', powerChecks],
+      ['pwr', powerOnChecks],
+      ['op', operationChecks],
       ['hnd', handoverChecks]
     ].forEach(([prefix, list]) => {
       list.forEach((_, idx) => {
@@ -2422,7 +2688,7 @@
     checkInsulationValues();
     checkEarthValues();
     updateSeaTrial();
-    goToStep(1, false);
+    goToStep(0, false);
     markSaved();
 
     setTimeout(() => {
@@ -2452,7 +2718,7 @@
       if (asAdmin) sessionStorage.setItem('isAdminAuth', 'true');
       await loadProject(id, asAdmin || isStrictAdmin());
     } catch (err) {
-      await showMessage("Erreur lors de l'ouverture du dossier : " + err.message);
+      await showMessage("Error opening project: " + err.message);
     }
   };
 
@@ -2462,7 +2728,8 @@
     [
       ['mech', mechChecks],
       ['elec', elecChecks],
-      ['pwr', powerChecks],
+      ['pwr', powerOnChecks],
+      ['op', operationChecks],
       ['hnd', handoverChecks]
     ].forEach(([prefix, list]) => {
       list.forEach((_, idx) => {
@@ -2482,7 +2749,7 @@
     });
 
     const pctComplete = calculateCompletionPct();
-    const resolvedStatus = newStatus || (currentProjectStatus === 'Validé' ? 'Validé' : (pctComplete > 0 ? 'En cours' : 'En attente'));
+    const resolvedStatus = newStatus || (isStatusValidated(currentProjectStatus) ? 'Validated' : (pctComplete > 0 ? 'In Progress' : 'Pending'));
     currentProjectStatus = resolvedStatus;
 
     const payload = {
@@ -2507,34 +2774,34 @@
     try {
       await setDoc(doc(db, "projects", activeProjectId), payload, { merge: true });
       markSaved();
-      if (!silent) await showMessage("Enregistré avec succès !");
+      if (!silent) await showMessage("Saved successfully!");
     } catch (e) {
-      if (!silent) await showMessage("Erreur lors de la sauvegarde : " + e.message);
+      if (!silent) await showMessage("Error while saving: " + e.message);
     }
   };
 
   window.finalizeInstaller = async () => {
-    await saveForm(currentProjectStatus === 'Validé' ? 'Validé' : 'En cours', true);
-    await showMessage("Vos données et signatures ont été enregistrées et transmises à ePropulsion France.", "Dossier sauvegardé");
+    await saveForm(isStatusValidated(currentProjectStatus) ? 'Validated' : 'In Progress', true);
+    await showMessage("Your data and signatures have been saved and submitted to ePropulsion.", "Dossier Saved");
   };
 
   window.validateDossier = async () => {
     if (!document.getElementById('adminDate').value) {
       document.getElementById('adminDate').value = new Date().toISOString().split('T')[0];
     }
-    await saveForm('Validé', true);
+    await saveForm('Validated', true);
     document.getElementById('clientValidatedBanner').classList.remove('hidden');
-    await showMessage("Le dossier de commissioning est officiellement validé.", "Validation effectuée");
+    await showMessage("The commissioning dossier is now officially validated.", "Validation Complete");
   };
 
   window.checkAdminLogin = async () => {
     const pwd = document.getElementById('adminPwdInput').value;
     if (pwd === ADMIN_PASSWORD) {
       sessionStorage.setItem('isAdminAuth', 'true');
-      document.getElementById('userRoleLabel').innerText = "Administrateur";
+      document.getElementById('userRoleLabel').innerText = "Administrator";
       await loadDashboard();
     } else {
-      await showMessage("Mot de passe administrateur incorrect.", "Accès refusé");
+      await showMessage("Incorrect administrator password.", "Access Denied");
     }
   };
 
@@ -2544,12 +2811,12 @@
     document.getElementById('adminDashboard').classList.add('hidden');
     document.getElementById('projectForm').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
-    document.getElementById('userRoleLabel').innerText = "Installateur";
+    document.getElementById('userRoleLabel').innerText = "Installer";
   };
 
   window.goAdmin = async () => {
     if (isStrictAdmin()) {
-      if (hasUnsavedChanges && !(await showConfirm("Vous avez des modifications non enregistrées. Quitter quand même vers la liste des projets ?"))) {
+      if (hasUnsavedChanges && !(await showConfirm("You have unsaved changes. Return to the project list anyway?"))) {
         return;
       }
       hasUnsavedChanges = false;
@@ -2575,7 +2842,7 @@
     const name = document.getElementById('coAdminName').value.trim();
     const email = document.getElementById('coAdminEmail').value.trim();
     if (!email) {
-      await showMessage("Veuillez saisir l'adresse e-mail de l'administrateur.");
+      await showMessage("Please enter the administrator's email address.");
       return;
     }
     coAdminsList.push({ name: name || email, email });
@@ -2587,7 +2854,7 @@
     const inviteUrl = `${baseUrl}?invite=ep_admin_invite`;
     document.getElementById('coAdminName').value = "";
     document.getElementById('coAdminEmail').value = "";
-    window.copyToClipboard(inviteUrl, `Administrateur ajouté.\nLien d'accès direct copié dans le presse-papiers :\n${inviteUrl}`);
+    window.copyToClipboard(inviteUrl, `Administrator added.\nDirect access link copied to clipboard:\n${inviteUrl}`);
   };
 
   function renderCoAdmins() {
@@ -2613,7 +2880,7 @@
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('projectForm').classList.add('hidden');
     document.getElementById('adminDashboard').classList.remove('hidden');
-    document.getElementById('breadcrumbText').innerText = "Commissioning • Tableau de bord";
+    document.getElementById('breadcrumbText').innerText = "Commissioning • Dashboard";
 
     try {
       const caSnap = await getDoc(doc(db, "settings", "coAdmins"));
@@ -2631,8 +2898,8 @@
 
     allProjectsCache.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
     document.getElementById('statTotal').innerText = allProjectsCache.length;
-    document.getElementById('statPending').innerText = allProjectsCache.filter(p => p.status !== 'Validé').length;
-    document.getElementById('statDone').innerText = allProjectsCache.filter(p => p.status === 'Validé').length;
+    document.getElementById('statPending').innerText = allProjectsCache.filter(p => !isStatusValidated(p.status)).length;
+    document.getElementById('statDone').innerText = allProjectsCache.filter(p => isStatusValidated(p.status)).length;
     window.filterProjects();
   }
 
@@ -2641,20 +2908,25 @@
     const stFilter = document.getElementById('filterStatusSelect').value;
     const filtered = allProjectsCache.filter(p => {
       const matchText = (p.name || "").toLowerCase().includes(q) || (p.id || "").toLowerCase().includes(q) || (p.installerName || "").toLowerCase().includes(q);
-      const matchStatus = stFilter === "ALL" || (p.status || "En attente").includes(stFilter);
+      const st = p.status || "Pending";
+      const matchStatus =
+        stFilter === "ALL" ||
+        (stFilter === "Validated" && isStatusValidated(st)) ||
+        (stFilter === "Pending" && (st.includes("Pending") || st.includes("attente"))) ||
+        (stFilter === "In Progress" && (st.includes("In Progress") || st.includes("En cours")));
       return matchText && matchStatus;
     });
 
     const tbody = document.getElementById('projectList');
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" style="padding:20px; color:var(--ep-muted);">Aucun dossier trouvé.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="padding:20px; color:var(--ep-muted);">No dossiers found.</td></tr>`;
       return;
     }
 
     const baseUrl = window.location.href.split('?')[0];
     tbody.innerHTML = filtered.map(p => {
       const pct = p.completion || 0;
-      const status = p.status || "En attente Installateur";
+      const status = p.status || "Pending Installer";
       const clientLink = `${baseUrl}?id=${p.id}`;
       return `
         <tr>
@@ -2672,8 +2944,8 @@
           <td><strong>${esc(status)}</strong></td>
           <td>
             <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="copyToClipboard('${escAttr(clientLink)}', 'Lien installateur copié :\\n${escAttr(clientLink)}')">Lien</button>
-              <button type="button" class="btn btn-sm" onclick="openProject('${escAttr(p.id)}', true)">Ouvrir</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyToClipboard('${escAttr(clientLink)}', 'Installer link copied:\\n${escAttr(clientLink)}')">Link</button>
+              <button type="button" class="btn btn-sm" onclick="openProject('${escAttr(p.id)}', true)">Open</button>
               ${p.driveFolderUrl ? `<a href="${escAttr(p.driveFolderUrl)}" target="_blank" class="btn btn-green btn-sm">Drive</a>` : ''}
               <button type="button" class="btn btn-red" onclick="deleteProject('${escAttr(p.id)}')">×</button>
             </div>
@@ -2688,7 +2960,7 @@
     const installer = document.getElementById('newInstallerName').value.trim();
     const installerEmail = document.getElementById('newInstallerEmail').value.trim();
     if (!name) {
-      await showMessage("Veuillez indiquer le nom du bateau ou du client.");
+      await showMessage("Please enter a vessel or client name.");
       return;
     }
     const btn = document.getElementById('createProjBtn');
@@ -2712,7 +2984,7 @@
         installerName: installer,
         installerEmail,
         driveFolderUrl,
-        status: "En attente Installateur",
+        status: "Pending Installer",
         completion: 0,
         createdAt: new Date().toISOString()
       });
@@ -2721,19 +2993,19 @@
       document.getElementById('newInstallerEmail').value = "";
       await loadDashboard();
     } catch (e) {
-      await showMessage("Erreur lors de la création du projet : " + e.message);
+      await showMessage("Error while creating project: " + e.message);
     } finally {
       btn.disabled = false;
     }
   };
 
   window.deleteProject = async (id) => {
-    if (!(await showConfirm(`Supprimer définitivement le dossier ${id} ?`))) return;
+    if (!(await showConfirm(`Permanently delete dossier ${id}?`))) return;
     try {
       await deleteDoc(doc(db, "projects", id));
       await loadDashboard();
     } catch (e) {
-      await showMessage("Erreur lors de la suppression : " + e.message);
+      await showMessage("Error while deleting project: " + e.message);
     }
   };
 
@@ -2745,7 +3017,7 @@
 
     try {
       const isAuthAdmin = isStrictAdmin();
-      document.getElementById('userRoleLabel').innerText = isAuthAdmin ? "Administrateur" : "Installateur";
+      document.getElementById('userRoleLabel').innerText = isAuthAdmin ? "Administrator" : "Installer";
       if (activeProjectId) {
         await loadProject(activeProjectId, isAuthAdmin);
       } else if (isAuthAdmin) {
